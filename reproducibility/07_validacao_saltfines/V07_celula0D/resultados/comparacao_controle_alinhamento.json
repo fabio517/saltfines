@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "teste": "V07_celula0D",
+  "nome": "comparacao_controle_alinhamento",
+  "data": "2026-10-09T16:58:28",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V07_celula0D/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "id": "S0_cg0_om0_cwdecl_tau0.05_d0x",
+   "razao_dt0": 1.0049349578651772,
+   "razao_dt0_deslocado": 0.6532055102823321,
+   "eps": 0.35000000000002274,
+   "razao_fechada": 0.6532055102768122
+  },
+  {
+   "id": "S0_cg0_om0_cwdecl_tau0.05_d2x",
+   "razao_dt0": 1.0012468743653575,
+   "razao_dt0_deslocado": 0.6007476027533857,
+   "eps": 0.40000000000009095,
+   "razao_fechada": 0.6007476031377312
+  },
+  {
+   "id": "S0_cg0_om0_cwdecl_tau0.003_d0x",
+   "razao_dt0": 1.067414776919897,
+   "razao_dt0_deslocado": 0.6937948307544819,
+   "eps": 0.35000000000002274,
+   "razao_fechada": 0.6937948307486295
+  },
+  {
+   "id": "S0_cg0_om0_cwdecl_tau0.003_d2x",
+   "razao_dt0": 1.019686701564766,
+   "razao_dt0_deslocado": 0.6118042205586164,
+   "eps": 0.40000000000009095,
+   "razao_fechada": 0.6118042209511814
+  },
+  {
+   "id": "S0_cgS_omr_cwdecl_tau0.05_d0x",
+   "razao_dt0": 1.0049513019129372,
+   "razao_dt0_deslocado": 0.5969390382194724,
+   "eps": 0.40600000000017644,
+   "razao_fechada": 0.5969390382384807
+  },
+  {
+   "id": "S0_cgS_omr_cwdecl_tau0.003_d0x",
+   "razao_dt0": 1.0705983010680682,
+   "razao_dt0_deslocado": 0.6359105629450506,
+   "eps": 0.40600000000017644,
+   "razao_fechada": 0.6359105629649419
+  },
+  {
+   "id": "S0_cgS_om0_cwdecl_tau0.05_d0x",
+   "razao_dt0": 1.0049513019249277,
+   "razao_dt0_deslocado": 0.6532161192684157,
+   "eps": 0.3500000000000796,
+   "razao_fechada": 0.6532161192846468
+  },
+  {
+   "id": "S0_cgS_om0_cwdecl_tau0.003_d0x",
+   "razao_dt0": 1.0705983010807247,
+   "razao_dt0_deslocado": 0.6958617271331559,
+   "eps": 0.3500000000000796,
+   "razao_fechada": 0.6958617271503104
+  },
+  {
+   "id": "S0_cgS_omr_cwef_tau0.2_d0x",
+   "razao_dt0": 1.0672002749438991,
+   "razao_dt0_deslocado": 0.6338932226658232,
+   "eps": 0.40599999999994907,
+   "razao_fechada": 0.633893222710055
+  },
+  {
+   "id": "S0_cgS_omr_cwef_tau0.003_d0x",
+   "razao_dt0": 1.413276650843836,
+   "razao_dt0_deslocado": 0.8394728546681289,
+   "eps": 0.40599999999994907,
+   "razao_fechada": 0.8394728547269347
+  }
+ ]
+}

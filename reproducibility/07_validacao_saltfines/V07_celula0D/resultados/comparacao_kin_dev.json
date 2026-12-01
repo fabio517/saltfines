@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "teste": "V07_celula0D",
+  "nome": "comparacao_kin_dev",
+  "data": "2026-10-09T16:58:28",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V07_celula0D/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "combo": "S0_cg0_om0_cwdecl",
+   "kin_dev": [
+    0.024334237938951148,
+    0.006165901860971615,
+    0.001479816498202488
+   ],
+   "inclinacao_loglog": 0.9952447335058123
+  },
+  {
+   "combo": "S0_cgS_omr_cwdecl",
+   "kin_dev": [
+    0.031810345776364345,
+    0.008703448235114042,
+    0.002088963120702683
+   ],
+   "inclinacao_loglog": 0.9680655903544048
+  },
+  {
+   "combo": "S0_cgS_om0_cwdecl",
+   "kin_dev": [
+    0.03316009475289107,
+    0.008703958964337927,
+    0.002088963120701795
+   ],
+   "inclinacao_loglog": 0.9827638672865175
+  },
+  {
+   "combo": "S1_cg0_om0_cwdecl",
+   "kin_dev": [
+    0.010568195776936976,
+    0.0026636637567410415,
+    0.0006392793059788598
+   ],
+   "inclinacao_loglog": 0.9971181505377776
+  },
+  {
+   "combo": "S1_cgS_omr_cwdecl",
+   "kin_dev": [
+    0.010960068712810536,
+    0.0027704613544994386,
+    0.0006649107358601171
+   ],
+   "inclinacao_loglog": 0.9960917642432934
+  },
+  {
+   "combo": "S1_cgS_om0_cwdecl",
+   "kin_dev": [
+    0.010974602056113461,
+    0.0027704613623856303,
+    0.0006649107358811315
+   ],
+   "inclinacao_loglog": 0.9965604645661823
+  },
+  {
+   "combo": "S1co2_cg0_om0_cwdecl",
+   "kin_dev": [
+    0.010141386701293963,
+    0.0025545960212041002,
+    0.0006131030482282272
+   ],
+   "inclinacao_loglog": 0.9973247385667335
+  },
+  {
+   "combo": "S1co2_cgS_omr_cwdecl",
+   "kin_dev": [
+    0.01051289465622228,
+    0.0026560377727563034,
+    0.0006374490771112115
+   ],
+   "inclinacao_loglog": 0.9962765424932801
+  },
+  {
+   "combo": "S1co2_cgS_om0_cwdecl",
+   "kin_dev": [
+    0.010528518898041093,
+    0.0026560377944089483,
+    0.0006374490771111352
+   ],
+   "inclinacao_loglog": 0.9968018153036744
+  }
+ ]
+}

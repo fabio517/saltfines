@@ -1,0 +1,110 @@
+{
+  "_leia_me": [
+    "Caso do modelo saltfines para analise de sensibilidade.",
+    "Edite os valores em 'parametros' (os grupos sao apenas organizacao) e, para uma campanha, os niveis em 'fatores'.",
+    "'resposta' e o observavel devolvido: skin_k (skin pela permeabilidade absoluta, o padrao), skin_ap (skin aparente), RD, RD_ap, RP, FD, k_glob, IP_ratio ou J.",
+    "'pvi' e o horizonte em volumes porosos injetados. Com 1000 celulas um caso leva cerca de 2,5 min; com 500, cerca de 1 min (skin 2% acima).",
+    "Em 'fatores', 'baixo' e 'alto' sao os valores fisicos dos niveis -1 e +1; null usa a regra base*(1 -/+ variacao).",
+    "Rode: python -m saltfines evaluate caso.json  |  python -m saltfines campaign caso.json matriz.txt --out resultados.csv"
+  ],
+  "versao": 1,
+  "descricao": "Exemplo de campanha com tres fatores num perfil barato (250 celulas, cerca de 35 s por ensaio; o skin sai ~5% acima do da malha de 1000 celulas). Usa as constantes do caso LEGADO (secagem rapida, 0,35 PVI), e nao as do caso padrao, para que o fluxo seja experimentado em minutos; para resultados use 500 ou 1000 celulas e parta de caso_base.json.",
+  "resposta": "skin_k",
+  "pvi": 0.35,
+  "amostragem_pvi": 0.02,
+  "parametros": {
+    "dominio_e_numerica": {
+      "domain_length": 100.0,
+      "mesh_cells": 250,
+      "dt_init": 0.005,
+      "dt_min": 1e-07,
+      "dt_max": 0.02
+    },
+    "petrofisica_e_fluidos": {
+      "porosidade": 0.3,
+      "visc_gas": 0.014,
+      "visc_water": 0.55,
+      "u_darcy": 1.0
+    },
+    "equilibrio": {
+      "c_g": 0.16,
+      "c_w": 0.08,
+      "c_s": 0.26,
+      "omega_0": 0.13
+    },
+    "brooks_corey": {
+      "s_gr": 0.0,
+      "s_wr": 0.558,
+      "n_g": 3.2,
+      "n_w": 2.9,
+      "krg_max": 0.3319,
+      "krw_max": 1.0
+    },
+    "cinetica_do_sal": {
+      "tau_salt": 0.2,
+      "lambda_salt": 0.5,
+      "tau_strand": 0.05,
+      "sl_film": 0.02,
+      "chi_gas_salt": 0.0,
+      "use_stranding": true
+    },
+    "finos": {
+      "sigma_ai": 0.04,
+      "b_mrf": 1.0,
+      "tau_men": 0.1,
+      "use_meniscus": true,
+      "lambda_fines": 0.5,
+      "b_lambda": 5.0,
+      "chi_gas_fines": 1.0
+    },
+    "dissolucao_mineral": {
+      "c_e": 0.015,
+      "gamma_diss": 0.042,
+      "alpha_diss": 0.075,
+      "eps_diss": 15.0,
+      "phi_max_ratio": 1.05,
+      "phi_min_ratio": 0.2
+    },
+    "dano": {
+      "beta_a": 1000.0,
+      "beta_f": 500.0,
+      "n_kc": 3.0,
+      "use_kozeny_carman": true,
+      "gas_damage_split": 0.0
+    },
+    "geometria_do_skin": {
+      "r_w": 0.1,
+      "r_skin": 10.0,
+      "r_e": 500.0
+    },
+    "injecao": {
+      "c_inlet": 1.0
+    },
+    "salvaguardas_numericas": {
+      "s_min": 0.001,
+      "q_floor": 0.001,
+      "tiny": 1e-12
+    }
+  },
+  "variacao": 0.5,
+  "fatores": {
+    "A": {
+      "parametro": "porosidade",
+      "baixo": 0.15,
+      "alto": 0.44999999999999996,
+      "descricao": "porosidade inicial phi0"
+    },
+    "B": {
+      "parametro": "omega_0",
+      "baixo": 0.065,
+      "alto": 0.195,
+      "descricao": "salinidade inicial do aquifero"
+    },
+    "C": {
+      "parametro": "beta_a",
+      "baixo": 500.0,
+      "alto": 1500.0,
+      "descricao": "coeficiente de dano do sal retido"
+    }
+  }
+}

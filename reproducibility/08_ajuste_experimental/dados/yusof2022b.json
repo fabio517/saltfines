@@ -1,0 +1,18 @@
+{
+ "referencia": "Md Yusof et al. (2022), J. Pet. Explor. Prod. Technol. 12, 2191-2202, doi:10.1007/s13202-022-01453-w",
+ "arquivo": "remote/yusof_etal_2022b.pdf",
+ "RIC_pct": {
+  "sequencia_0ppm_2ccmin": {
+   "valor": 5.3,
+   "fonte": "texto, p. 6 (Fig. 5)"
+  },
+  "sequencia_100000ppm_2ccmin": {
+   "valor": 27.3,
+   "fonte": "texto, p. 6"
+  }
+ },
+ "protocolo": {
+  "k_f": "permeabilidade ao liquido, com a salmoura de origem, cerca de 30 VP (p. 5, passo d)",
+  "serie": "a serie sem particulas e a de Yusof et al. (2021)"
+ }
+}

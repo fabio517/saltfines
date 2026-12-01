@@ -1,0 +1,152 @@
+{
+ "meta": {
+  "teste": "V07_celula0D",
+  "nome": "comparacao_beta_tau",
+  "data": "2026-10-09T16:58:28",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V07_celula0D/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "combo": "S0_cg0_om0_cwdecl",
+   "nivel_dt": [
+    2,
+    2,
+    2
+   ],
+   "beta_interp": [
+    0.1398316317063997,
+    0.03510060021486328,
+    0.008433189999558999
+   ],
+   "inclinacao_loglog": 0.9981759193471273
+  },
+  {
+   "combo": "S0_cgS_omr_cwdecl",
+   "nivel_dt": [
+    0,
+    0,
+    0
+   ],
+   "beta_interp": [
+    0.21136541791983263,
+    0.0546257005511109,
+    0.01324659468530415
+   ],
+   "inclinacao_loglog": 0.9845564129671363
+  },
+  {
+   "combo": "S0_cgS_om0_cwdecl",
+   "nivel_dt": [
+    0,
+    0,
+    0
+   ],
+   "beta_interp": [
+    0.18023356177298808,
+    0.04590050686342535,
+    0.011120999665772067
+   ],
+   "inclinacao_loglog": 0.9900666360072828
+  },
+  {
+   "combo": "S1_cg0_om0_cwdecl",
+   "nivel_dt": [
+    0,
+    0,
+    0
+   ],
+   "beta_interp": [
+    0.13899342345855564,
+    0.034846387205355746,
+    0.008517282568800142
+   ],
+   "inclinacao_loglog": 0.9924807753986046
+  },
+  {
+   "combo": "S1_cgS_omr_cwdecl",
+   "nivel_dt": [
+    2,
+    2,
+    2
+   ],
+   "beta_interp": [
+    0.1475759632369189,
+    0.037002754590212524,
+    0.008886525442581847
+   ],
+   "inclinacao_loglog": 0.998723077959201
+  },
+  {
+   "combo": "S1_cgS_om0_cwdecl",
+   "nivel_dt": [
+    0,
+    0,
+    0
+   ],
+   "beta_interp": [
+    0.1437711888472699,
+    0.03608443123823671,
+    0.008664520335811369
+   ],
+   "inclinacao_loglog": 0.9984334819992426
+  },
+  {
+   "combo": "S1co2_cg0_om0_cwdecl",
+   "nivel_dt": [
+    0,
+    0,
+    0
+   ],
+   "beta_interp": [
+    0.13767847851713458,
+    0.034522872341277266,
+    0.008336743603712202
+   ],
+   "inclinacao_loglog": 0.9967381240952469
+  },
+  {
+   "combo": "S1co2_cgS_omr_cwdecl",
+   "nivel_dt": [
+    0,
+    0,
+    0
+   ],
+   "beta_interp": [
+    0.14615298967662949,
+    0.03667810380472744,
+    0.008798837492638475
+   ],
+   "inclinacao_loglog": 0.9988073129878297
+  },
+  {
+   "combo": "S1co2_cgS_om0_cwdecl",
+   "nivel_dt": [
+    0,
+    0,
+    0
+   ],
+   "beta_interp": [
+    0.14233721332533725,
+    0.03567668510232175,
+    0.008689024227599304
+   ],
+   "inclinacao_loglog": 0.9938403512534557
+  }
+ ]
+}

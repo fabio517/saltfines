@@ -1,0 +1,16 @@
+15 rodadas a fazer
+ok S1_cw0.00155879_cg0.0263_tau0.2_N80_dt0.16 189s steps=3778 cuts=71
+ok S1_cw0.00155879_cg0.0263_tau0.2_N80_dt0.08 316s steps=7366 cuts=15
+ok S1_cw0.00155879_cg0.0263_tau0.2_N160_dt0.16 240s steps=3860 cuts=131
+ok S1_cw0.00155879_cg0.0263_tau0.2_N80_dt0.04 611s steps=14686 cuts=0
+ok S1_cw0.00155879_cg0.0263_tau0.2_N160_dt0.08 382s steps=7365 cuts=14
+ok S1_cw0.00155879_cg0.0263_tau0.2_N320_dt0.16 386s steps=4107 cuts=290
+ok S1_cw0.00155879_cg0.0263_tau0.2_N160_dt0.04 730s steps=14686 cuts=0
+ok S1_cw0.00155879_cg0.0263_tau0.2_N320_dt0.08 510s steps=7419 cuts=55
+ok S1_cw0.00155879_cg0.0263_tau0.2_N320_dt0.04 826s steps=14687 cuts=1
+ok S1_cw0.00155879_cg0.0263_tau0.2_N640_dt0.08 605s steps=7461 cuts=87
+ok S1_cw0.08_cg0.0263_tau0.2_N320_dt0.25 67s steps=1223 cuts=0
+ok S1_cw0.08_cg0.0263_tau0.2_N320_dt0.0625 251s steps=4890 cuts=0
+ok S1_cw0.08_cg0.0263_tau0.2_N640_dt0.25 88s steps=1223 cuts=0
+ok S1_cw0.08_cg0.0263_tau0.2_N640_dt0.0625 263s steps=4890 cuts=0
+ok S1_cw0.00155879_cg0.0263_tau0.2_N640_dt0.04 858s steps=14686 cuts=0

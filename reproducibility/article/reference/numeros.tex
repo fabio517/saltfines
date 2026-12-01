@@ -1,0 +1,477 @@
+% Gerado por analise/gera_numeros.py. Nao editar a mao: rode o script.
+\nvdef{BBacci}{51}% fechamentos.json: bacci.colunas_de_porcentagem.agrupado_sem_KC.B
+\nvdef{BKamyabi}{7200}% 1000 x 0,01671 / sigmaKamyabi
+\nvdef{BMax}{95}% idem (maximo)
+\nvdef{BMin}{12}% fechamentos.json: rostami.coeficiente_agrupado.{ent,sai}_sigma_medido e bacci...B_por_ciclo (minimo)
+\nvdef{DeltaMax}{0.0060}% verificacao_sensibilidade.json: rodadas.VISC.Delta_max
+\nvdef{DeltaMaxPoro}{2}% verificacao_sensibilidade.json: rodadas.VISC.Delta_max / phi_0
+\nvdef{QporMetro}{30031}% 1 Mt/ano / rhoCO / 50 m, em m3/ano por metro
+\nvdef{SgChoque}{0.241}% verificacao_sensibilidade.json: rodadas.VISC.welge.S_g_choque
+\nvdef{SlCristaliza}{0.25}% estado_a_frente.S_l x omega/c_s: saturacao em que a salmoura a frente atinge c_s
+\nvdef{SlFrente}{0.572}% verificacao_sensibilidade.json: rodadas.VISC.estado_a_frente.S_l
+\nvdef{SlTangente}{0.573}% verificacao_sensibilidade.json: rodadas.VISC.frente_tangente.S_l
+\nvdef{VmGas}{65.7}% tempo_de_secagem.json: estados.TCB.Vm_gas
+\nvdef{aguaDefeito}{+1.3}% verificacao_sensibilidade.json: rodadas.VISC.water_err
+\nvdef{aguaDefeitoAbs}{1.3}% |rodadas.VISC.water_err|
+\nvdef{aguaFinos}{\ensuremath{-}0.7}% verificacao_sensibilidade.json: rodadas.VISC.defeito_parcelas.finos_*
+\nvdef{aguaInvDez}{\ensuremath{-}4.0}% rodadas.vSA040.water_err
+\nvdef{aguaPoroAberto}{+1.9}% verificacao_sensibilidade.json: rodadas.VISC.defeito_parcelas.poro_aberto
+\nvdef{apA}{\ensuremath{-}3.29}% skin.json: pvi10.ajustado.linear.ap_a
+\nvdef{apAGrad}{\ensuremath{-}3.34}% skin_graduada.json: pvi10.ajustado.volume.ap_a
+\nvdef{apBfGrad}{\ensuremath{1.7\times10^{-3}}}% skin_graduada.json: pvi10.ajustado.volume.ap_b_f
+\nvdef{apBfLin}{\ensuremath{2.7\times10^{-3}}}% skin.json: pvi10.ajustado.linear.ap_b_f
+\nvdef{apBfVol}{\ensuremath{1.8\times10^{-3}}}% skin.json: pvi10.ajustado.volume.ap_b_f
+\nvdef{apBsGrad}{\ensuremath{8.0\times10^{-3}}}% skin_graduada.json: pvi10.ajustado.volume.ap_b_s
+\nvdef{apBsLin}{\ensuremath{3.9\times10^{-3}}}% skin.json: pvi10.ajustado.linear.ap_b_s
+\nvdef{apBsVol}{\ensuremath{8.5\times10^{-3}}}% skin.json: pvi10.ajustado.volume.ap_b_s
+\nvdef{atenuacaoLitLin}{0.26}% idem dano_em_s_ap / s
+\nvdef{atenuacaoLitVol}{0.25}% idem dano_em_s_ap / s
+\nvdef{betaBacci}{15.1}% fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_mais_beta.beta_s
+\nvdef{betaConjMedido}{4.1}% fechamentos.json: rostami.fechamento_direto_sigma_medido.ajuste_conjunto_beta_s
+\nvdef{betaConjPoro}{2.1}% fechamentos.json: rostami.incerteza_do_porosimetro.conjunto_linear.beta
+\nvdef{betaConjPoroDp}{4.4}% fechamentos.json: rostami.incerteza_do_porosimetro.conjunto_linear.dp
+\nvdef{betaDoisPlugues}{8.9}% fechamentos.json: rostami.dois_plugues_sigma_modelo.beta_s
+\nvdef{betaDphi}{3.3}% fechamentos.json: rostami.estimativas_estruturais.dphi_medido_composto
+\nvdef{betaEntDp}{6.0}% fechamentos.json: rostami.incerteza_do_porosimetro.ent.linear.dp
+\nvdef{betaEntFaixaMax}{49}% fechamentos.json: rostami.medidas_do_sal.faixa_beta_ent[1]
+\nvdef{betaEntFaixaMin}{4}% fechamentos.json: rostami.medidas_do_sal.faixa_beta_ent[0]
+\nvdef{betaEntLimpeza}{12}% fechamentos.json: rostami.medidas_do_sal.ent.beta_s_ref_inicial.solidos_removidos_na_limpeza
+\nvdef{betaEntMedido}{7.2}% fechamentos.json: rostami.fechamento_direto_sigma_medido.beta_s_implicito.ent
+\nvdef{betaEstMax}{17}% idem
+\nvdef{betaEstMin}{3}% fechamentos.json: rostami.envelope_estrutural
+\nvdef{betaLimpo}{6.5}% fechamentos.json: rostami.estimativas_estruturais.referencia_limpa
+\nvdef{betaNdois}{14.0}% fechamentos.json: rostami.estimativas_estruturais.n_2
+\nvdef{betaNquatro}{5.1}% fechamentos.json: rostami.estimativas_estruturais.n_4
+\nvdef{betaS}{9.4}% fechamentos.json: rostami.beta_s_publicado
+\nvdef{betaSaiDp}{6.4}% fechamentos.json: rostami.incerteza_do_porosimetro.sai.linear.dp
+\nvdef{betaSaiFaixaMax}{5}% fechamentos.json: rostami.medidas_do_sal.faixa_beta_sai[1]
+\nvdef{betaSaiFaixaMin}{\ensuremath{-}5}% fechamentos.json: rostami.medidas_do_sal.faixa_beta_sai[0]
+\nvdef{betaSaiLimpeza}{\ensuremath{-}4}% fechamentos.json: rostami.medidas_do_sal.sai.beta_s_ref_inicial.solidos_removidos_na_limpeza
+\nvdef{betaSaiMedido}{\ensuremath{-}3.7}% fechamentos.json: rostami.fechamento_direto_sigma_medido.beta_s_implicito.sai
+\nvdef{betaSoNaCl}{16.6}% fechamentos.json: rostami.estimativas_estruturais.so_NaCl
+\nvdef{betaSsup}{21.5}% 08/ajuste.json: beta_a.incerteza.p97.5
+\nvdef{betaSwrMax}{13.0}% idem
+\nvdef{betaSwrMin}{6.7}% fechamentos.json: rostami.estimativas_estruturais.S_wr_*
+\nvdef{caBase}{2.35}% mrst.json: capilar_base.Ca (P.Ca de base_2p35.mat)
+\nvdef{caExemplo}{2.3}% Q mu_g / (4 pi h k Pc0): Q/h = QporMetro, mu_g = 0,060 mPa s, k = 1e-13 m2, Pc0 = 19,6 kPa
+\nvdef{capCelBaseDuasMil}{11}% mrst.json: capilar_base.malha.2p35.amostras[1,5 VP].sal_primeira_celula_N2000
+\nvdef{capCelBaseMil}{8}% mrst.json: capilar_base.malha.2p35.amostras[1,5 VP].sal_primeira_celula_N1000
+\nvdef{capCelMeioDuasMil}{37}% mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].sal_primeira_celula_N2000
+\nvdef{capCelMeioMil}{23}% mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].sal_primeira_celula_N1000
+\nvdef{capCelTresDecDuasMil}{74}% mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].sal_primeira_celula_N2000
+\nvdef{capCelTresDecMil}{45}% mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].sal_primeira_celula_N1000
+\nvdef{capCincoPct}{0.96}% mrst.json: capilar_base.Ca_correcao_5pct (interpolacao em ln Ca, de 2,35 a 0,3)
+\nvdef{capCmBase}{0.042}% mrst.json: capilar_base.rodadas.2p35.sal_1cm (fracao do poro, dez primeiras celulas)
+\nvdef{capCmDoisDec}{0.191}% mrst.json: capilar_base.rodadas.0p2.sal_1cm (fracao do poro, dez primeiras celulas)
+\nvdef{capCmInf}{0.037}% mrst.json: capilar_base.rodadas.inf.sal_1cm (fracao do poro, dez primeiras celulas)
+\nvdef{capCmMeio}{0.068}% mrst.json: capilar_base.rodadas.0p5.sal_1cm (fracao do poro, dez primeiras celulas)
+\nvdef{capCmTresDec}{0.105}% mrst.json: capilar_base.rodadas.0p3.sal_1cm (fracao do poro, dez primeiras celulas)
+\nvdef{capDezPct}{0.7}% mrst.json: capilar_base.Ca_correcao_10pct (interpolacao em ln Ca, de 2,35 a 0,3; um algarismo: em 0,5 a malha fina da 3 a 4 % mais)
+\nvdef{capEspMeio}{235}% mrst.json: capilar_base.espessura_Ca_0p5_m
+\nvdef{capEspUm}{118}% mrst.json: capilar_base.espessura_Ca_1_m = 50 m x Ca/1
+\nvdef{capLarguraDuasMil}{0.46}% mrst.json: capilar_base.malha.2p35.amostras[].largura_primeira_celula_mm_N2000
+\nvdef{capLarguraMil}{0.93}% mrst.json: capilar_base.malha.2p35.amostras[].largura_primeira_celula_mm_N1000
+\nvdef{capMalhaBase}{0.4}% mrst.json: capilar_base.malha_dif_razao_s_pct_por_Ca.2p35
+\nvdef{capMalhaCm}{2}% mrst.json: capilar_base.malha_dif_max_volumetricas_pct.sal_1cm
+\nvdef{capMalhaMeioDuasMil}{20}% mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].s_sobre_inf_N2000 - 1
+\nvdef{capMalhaMeioMax}{4}% mrst.json: capilar_base.malha.0p5.dif_s_sinal_pct (maximo)
+\nvdef{capMalhaMeioMil}{17}% mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].s_sobre_inf_N1000 - 1
+\nvdef{capMalhaMeioMin}{3}% mrst.json: capilar_base.malha.0p5.dif_s_sinal_pct (minimo)
+\nvdef{capMalhaMm}{6}% mrst.json: capilar_base.malha_dif_max_volumetricas_pct.sal_1mm
+\nvdef{capMalhaPat}{0.8}% mrst.json: capilar_base.malha_dif_max_volumetricas_pct.patamar
+\nvdef{capMalhaRD}{0.4}% mrst.json: capilar_base.malha_dif_max_volumetricas_pct.r_D
+\nvdef{capMalhaTresDuasMil}{3.9}% mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].s_sobre_inf_N2000
+\nvdef{capMalhaTresMil}{1.6}% mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].s_sobre_inf_N1000
+\nvdef{capMalhaUm}{0.3}% mrst.json: capilar_base.malha_dif_razao_s_pct_por_Ca.1
+\nvdef{capMmBase}{8}% mrst.json: capilar_base.rodadas.2p35.sal_1mm (fracao do poro, primeira celula)
+\nvdef{capMmDoisDec}{93}% mrst.json: capilar_base.rodadas.0p2.sal_1mm (fracao do poro, primeira celula)
+\nvdef{capMmInf}{4}% mrst.json: capilar_base.rodadas.inf.sal_1mm (fracao do poro, primeira celula)
+\nvdef{capMmMeio}{23}% mrst.json: capilar_base.rodadas.0p5.sal_1mm (fracao do poro, primeira celula)
+\nvdef{capMmTresDec}{45}% mrst.json: capilar_base.rodadas.0p3.sal_1mm (fracao do poro, primeira celula)
+\nvdef{capPatDoisDec}{1.78}% mrst.json: capilar_base.rodadas.0p2.C30_local_sobre_inf
+\nvdef{capPatTresDec}{1.29}% mrst.json: capilar_base.rodadas.0p3.C30_local_sobre_inf
+\nvdef{capPisoFracao}{84}% mrst.json: capilar_base.piso_Ca_0p2.fracao_do_skin_no_piso
+\nvdef{capPisoK}{\ensuremath{1.2\times10^{-3}}}% mrst.json: capilar_base.piso_Ca_0p2.k_k0_min (k/k0 no piso phi_min/phi_0 = 0,2)
+\nvdef{capPrimeiroCm}{50}% mrst.json: capilar_base.fracao_do_aumento_do_skin_no_primeiro_cm
+\nvdef{capPsiD}{51020}% mrst.json: capilar_base.psi_d = Pcd/Pc0
+\nvdef{capRExt}{1000}% mrst.json: capilar_base.r_ext_m
+\nvdef{capRaioDoisDec}{25}% mrst.json: capilar_base.1 - rodadas.0p2.r_D_sobre_inf
+\nvdef{capRaioPct}{0.4}% mrst.json: capilar_base.1 - rodadas.2p35.r_D_sobre_inf
+\nvdef{capRaioTresDec}{12}% mrst.json: capilar_base.1 - rodadas.0p3.r_D_sobre_inf
+\nvdef{capSBase}{0.778}% mrst.json: capilar_base.rodadas.2p35.s
+\nvdef{capSDoisDec}{8.97}% mrst.json: capilar_base.rodadas.0p2.s (entupimento)
+\nvdef{capSInf}{0.768}% mrst.json: capilar_base.rodadas.inf.s
+\nvdef{capSPctBase}{1.3}% mrst.json: capilar_base.rodadas.2p35.s_sobre_inf - 1
+\nvdef{capSPctMeio}{15}% mrst.json: capilar_base.rodadas.0p5.s_sobre_inf - 1
+\nvdef{capSPctTresDec}{55}% mrst.json: capilar_base.rodadas.0p3.s_sobre_inf - 1
+\nvdef{capSPctUm}{4.4}% mrst.json: capilar_base.rodadas.1.s_sobre_inf - 1
+\nvdef{capSTresDec}{1.19}% mrst.json: capilar_base.rodadas.0p3.s (depende da malha)
+\nvdef{capSapBase}{\ensuremath{-}3.234}% mrst.json: capilar_base.rodadas.2p35.s_ap_pressao
+\nvdef{capSapDoisDec}{\ensuremath{-}1.25}% mrst.json: capilar_base.rodadas.0p2.s_ap_pressao (uma so rodada)
+\nvdef{capSapInf}{\ensuremath{-}3.250}% mrst.json: capilar_base.rodadas.inf.s_ap_pressao
+\nvdef{capWebbNove}{1.8}% mrst.json: capilar_base.sensibilidades_pvi4.referencia_Ca2p35.s_sobre_inf - 1
+\nvdef{capWebbOito}{1.1}% mrst.json: capilar_base.sensibilidades_pvi4.Pcd_1e8.s_sobre_inf - 1
+\nvdef{capWebbPcd}{9}% mrst.json: capilar_base.Pcd_Pa (expoente de 10)
+\nvdef{capturaComSal}{\ensuremath{3\times10^{-2}}}% verificacao_sensibilidade.json: rodadas.VISC.captura_de_finos_em_celulas_com_sal
+\nvdef{ce}{0.00117}% tempo_de_secagem.json: estados.TCB.c_e
+\nvdef{cfPulso}{0.0037}% verificacao_sensibilidade.json: rodadas.VISC.c_f_pulso
+\nvdef{cg}{0.0263}% tempo_de_secagem.json: estados.TCB.c_g
+\nvdef{cgDeficit}{46}% tempo_de_secagem.json: estados.TCB.c_g e c_g_base_densidade_do_gas
+\nvdef{cgGas}{0.049}% tempo_de_secagem.json: estados.TCB.c_g_base_densidade_do_gas
+\nvdef{cgKMmax}{0.044}% idem
+\nvdef{cgKMmin}{0.043}% tempo_de_secagem.json: estados.KM_*.c_g_base_densidade_do_gas
+\nvdef{chegadaChoque}{0.30}% 100 / v_choque_simulada
+\nvdef{chiMedido}{2.8}% fechamentos.json: rostami.fechamento_direto_sigma_medido.chi2_min
+\nvdef{chiPlugues}{11.2}% fechamentos.json: rostami.dois_plugues_sigma_modelo.chi2_min
+\nvdef{convDt}{0.07}% s: caso base contra vDT0005 (maior dos dois mapas)
+\nvdef{convSLin}{0.07}% s linear: idem
+\nvdef{convSVol}{1.6}% s volume: idem
+\nvdef{convSigma}{0.04}% sigma_s_patamar: idem
+\nvdef{convVD}{0.7}% v_D_7a10: caso base contra vN2000
+\nvdef{convXD}{0.8}% x_D: caso base contra vN2000
+\nvdef{cortesGMax}{155}% idem, maximo
+\nvdef{cortesGMin}{32}% rodadas.vG*.cortes, minimo das cinco rodadas em malha uniforme em ln r
+\nvdef{courant}{2.2}% v_choque_simulada / 30 x dt_max / dx
+\nvdef{cs}{0.1441}% tempo_de_secagem.json: estados.TCB.c_s
+\nvdef{cw}{0.00156}% tempo_de_secagem.json: estados.TCB.c_w
+\nvdef{cwKMa}{0.0014}% tempo_de_secagem.json: estados.KM_*.c_w
+\nvdef{cwKMb}{0.0022}% tempo_de_secagem.json: estados.KM_*.c_w
+\nvdef{cwKMc}{0.0035}% tempo_de_secagem.json: estados.KM_*.c_w
+\nvdef{cwLab}{\ensuremath{2.8\times10^{-5}}}% tempo_de_secagem.json: estados.keykhosravi_22C_300psi.c_w
+\nvdef{cwMrst}{0.001634}% mrst.json: termo.mrst_spycher_pruess.c_w (termo.json: TCB_saltVar1)
+\nvdef{cwMrstDif}{4.9}% mrst.json: termo.razao_c_w - 1
+\nvdef{cwMrstSemIonDif}{9.4}% mrst.json: termo.razao_c_w_saltVar0 - 1 (opcao saltVar = 0)
+\nvdef{cwPrempeh}{0.0099}% tempo_de_secagem.json: estados.prempeh_120C_400bar.c_w
+\nvdef{cwQuatro}{0.001559}% tempo_de_secagem.json: estados.TCB.c_w (quatro algarismos, para as tabelas)
+\nvdef{cwRostami}{0.00158}% tempo_de_secagem.json: estados.rostami_50C_160bar.c_w
+\nvdef{danoApGrad}{0.19}% skin_graduada.json: pvi10.ajustado.volume.dano_em_s_ap
+\nvdef{danoApKrgGrad}{0.065}% skin_graduada.json: pvi10.ajustado.volume.dano_em_s_ap_krg_estendido
+\nvdef{danoApKrgLin}{0.036}% skin.json: pvi10.ajustado.linear.dano_em_s_ap_krg_estendido
+\nvdef{danoApKrgVol}{0.069}% skin.json: pvi10.ajustado.volume.dano_em_s_ap_krg_estendido
+\nvdef{danoApLin}{0.11}% skin.json: pvi10.ajustado.linear.dano_em_s_ap
+\nvdef{danoApLitLin}{35.3}% idem .dano_em_s_ap
+\nvdef{danoApLitVol}{30.3}% idem .dano_em_s_ap
+\nvdef{danoApVol}{0.21}% skin.json: pvi10.ajustado.volume.dano_em_s_ap
+\nvdef{danoMax}{0.22}% BMax x sigmaKamyabi
+\nvdef{danoMin}{0.03}% BMin x sigmaKamyabi
+\nvdef{danoPorMassa}{2.7}% fechamentos.json: rostami.medidas_do_sal.dano_por_unidade_de_massa_ent_sobre_sai
+\nvdef{danoSeco}{0.27}% skin.json: frente_e_forma_fechada.k0_k_menos_1
+\nvdef{degrauPVI}{0.33}% dx / v_D_7a10
+\nvdef{deltaSapDezBsGrad}{0.08}% 10 x skin_graduada.json: pvi10.ajustado.volume.ap_b_s
+\nvdef{deltaSapDezBsLin}{0.039}% 10 x skin.json: pvi10.ajustado.linear.ap_b_s
+\nvdef{deltaSapDezBsVol}{0.085}% 10 x skin.json: pvi10.ajustado.volume.ap_b_s
+\nvdef{deltaSapMilBsGrad}{8.0}% 1000 x skin_graduada.json: pvi10.ajustado.volume.ap_b_s
+\nvdef{densidadeRemovida}{2.1}% fechamentos.json: rostami.medidas_do_sal.{ent,sai}.densidade_do_removido, media
+\nvdef{desvioSerieMax}{4.4}% idem, maximo
+\nvdef{desvioSerieMin}{1.4}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.*.desvios_abaixo_do_medido, minimo dos quatro fechamentos de um parametro
+\nvdef{diasDezPVI}{11.5}% 10 pvAnel / (1 Mt/ano / rhoCO / 50 m)
+\nvdef{dissGrad}{\ensuremath{-}0.13}% skin_graduada.json: pvi10.ajustado.volume.s_kc_dissolucao
+\nvdef{dissLin}{\ensuremath{-}0.24}% skin.json: pvi10.ajustado.linear.s_kc_dissolucao
+\nvdef{dissVol}{\ensuremath{-}0.13}% skin.json: pvi10.ajustado.volume.s_kc_dissolucao
+\nvdef{dpComp}{0.031--0.044}% fechamentos.json: rostami.desvios.composto_abs_*
+\nvdef{dpCompMax}{0.044}% fechamentos.json: rostami.desvios.composto_abs_correlacionado
+\nvdef{dpCompMin}{0.031}% fechamentos.json: rostami.desvios.composto_abs_independente
+\nvdef{dpPerdaPhiEnt}{20}% fechamentos.json: rostami.incerteza_do_porosimetro.ent.dp_relativo_da_perda
+\nvdef{dpPerdaPhiSai}{34}% fechamentos.json: rostami.incerteza_do_porosimetro.sai.dp_relativo_da_perda
+\nvdef{efeitoBlambda}{0.3}% s: vBL00 contra o caso base (maior dos dois mapas)
+\nvdef{efeitoTau}{0.06}% s: vTS002 contra o caso base (maior dos dois mapas)
+\nvdef{errFinos}{\ensuremath{2.2\times10^{-14}}}% verificacao_sensibilidade.json: rodadas.VISC.fines_err
+\nvdef{errSal}{\ensuremath{4.8\times10^{-13}}}% verificacao_sensibilidade.json: rodadas.VISC.salt_err
+\nvdef{finosGrad}{0.22}% skin_graduada.json: pvi10.ajustado.volume.s_finos
+\nvdef{finosLin}{0.34}% skin.json: pvi10.ajustado.linear.s_finos
+\nvdef{finosNaRegiaoSeca}{3}% verificacao_sensibilidade.json: rodadas.VISC.fracao_dos_finos_retidos_na_regiao_seca
+\nvdef{finosSAoito}{0.45}% rodadas.vSA008.volume.s_finos
+\nvdef{finosSAquarenta}{2.7}% rodadas.vSA040.volume.s_finos
+\nvdef{finosSAum}{0.08}% rodadas.vSA001.volume.s_finos
+\nvdef{finosSensMax}{0.54}% maximo, idem
+\nvdef{finosSensMin}{0.13}% minimo de volume.s_finos nas nove variacoes dos parametros dos finos
+\nvdef{finosVol}{0.23}% skin.json: pvi10.ajustado.volume.s_finos
+\nvdef{fracDanoGrad}{14}% dano_em_s_ap / (ln(r_s/r_w) + s_ap), volume, malha graduada
+\nvdef{fracDanoKrgGrad}{8}% idem com k_rg estendido
+\nvdef{fracDanoLin}{7}% dano_em_s_ap / (ln(r_s/r_w) + s_ap), linear
+\nvdef{frenteInvDez}{17}% v_D_7a10: vSA040 contra o caso base
+\nvdef{invFinosMax}{0.0056}% verificacao_sensibilidade.json: rodadas.VISC.inventario_total_de_finos_max
+\nvdef{invFinosRazao}{1.4}% inventario_total_de_finos_max / sigma_ai
+\nvdef{itDepois}{2}% 09/newton_VISC.json: depois_0.4_a_1.its_media
+\nvdef{itDesl}{13}% 09/newton_VISC.json: deslocamento_ate_0.3.its_media
+\nvdef{jLin}{0.341}% skin.json: pvi10.ajustado.linear.J_linear
+\nvdef{jLinZero}{0.340}% skin.json: pvi10.ajustado.linear.J_linear_sem_dano
+\nvdef{kBaseMd}{100}% mrst.json: capilar_base.k0_mD
+\nvdef{kComp}{0.777}% fechamentos.json: rostami.medido.k_comp
+\nvdef{kCompLimpo}{0.800}% fechamentos.json: rostami.medido.k_comp_ref_limpo
+\nvdef{kEnt}{0.683}% fechamentos.json: rostami.medido.k_ent
+\nvdef{kEntLimpo}{0.720}% fechamentos.json: rostami.medido.k_ent_ref_limpo
+\nvdef{kEntMod}{0.778}% 08/ajuste.json: rostami.central.k_ent
+\nvdef{kGasImpl}{0.32}% rostami_gas.json: como_implementado.pvi200
+\nvdef{kGasLinA}{0.45}% rostami_gas.json: krg_linear_ate_1.pvi130
+\nvdef{kGasLinB}{0.57}% rostami_gas.json: krg_linear_ate_1.pvi200
+\nvdef{kMil}{0.073}% 08/ajuste.json: rostami.previsoes.classe_b.k_comp.modelo_beta_tese_1000
+\nvdef{kNulo}{0.855}% fechamentos.json: rostami.so_kozeny_carman.k_comp
+\nvdef{kSai}{0.891}% fechamentos.json: rostami.medido.k_sai
+\nvdef{kSaiLimpo}{0.897}% fechamentos.json: rostami.medido.k_sai_ref_limpo
+\nvdef{kSaiMod}{0.776}% 08/ajuste.json: rostami.central.k_sai
+\nvdef{kSeco}{0.79}% skin.json: frente_e_forma_fechada.k_k0_regiao_seca
+\nvdef{kSecoMax}{0.87}% k/k0 da regiao seca com beta_s = 0
+\nvdef{kSecoMin}{0.71}% k/k0 da regiao seca com beta_s no limite superior
+\nvdef{kmAcimaTresMax}{6}% mrst.json: kelly_mathias.pontos (Tabela 2 e Otway, Ca = 0,3): desvio_pct maximo
+\nvdef{kmAcimaTresMin}{3}% mrst.json: kelly_mathias.pontos (Tabela 2 e Otway, Ca = 0,3): desvio_pct minimo
+\nvdef{kmBalOtway}{0.041}% mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Otway.C30_balanco
+\nvdef{kmBalOtwayQuatro}{0.0408}% mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Otway.C30_balanco (quatro casas)
+\nvdef{kmBalRodOtway}{0.0425}% mrst.json: kelly_mathias....Otway.C30_balanco_salinidade_das_rodadas
+\nvdef{kmBalRodViking}{0.0335}% mrst.json: kelly_mathias....Viking no. 1.C30_balanco_salinidade_das_rodadas
+\nvdef{kmBalRodadasPct}{4}% mrst.json: kelly_mathias.aumento_do_balanco_com_a_salinidade_das_rodadas_pct
+\nvdef{kmBalViking}{0.032}% mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Viking no. 1.C30_balanco
+\nvdef{kmBalVikingQuatro}{0.0321}% mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Viking no. 1.C30_balanco (quatro casas)
+\nvdef{kmDenteSerra}{2}% mrst.json: kelly_mathias.dente_de_serra_C30_acumulado_pct (pico a pico, 3 a 5 VP, rodadas sem Pc)
+\nvdef{kmDesvioAlto}{2.3}% mrst.json: kelly_mathias.pontos (Tabela 2 e Otway, Ca >= 0,5): max |desvio_pct|
+\nvdef{kmDobroOtway}{0.18}% mrst.json: kelly_mathias.Ca_do_dobro_conjunto_Otway (curva rotulada Viking no. 1)
+\nvdef{kmDobroViking}{0.39}% mrst.json: kelly_mathias.Ca_do_dobro_conjunto_Viking (curva rotulada Otway)
+\nvdef{kmMrstPatOtway}{0.0425}% mrst.json: kelly_mathias.C30_mrst_sem_pc.Otway
+\nvdef{kmMrstPatViking}{0.0335}% mrst.json: kelly_mathias.C30_mrst_sem_pc.Viking no. 1
+\nvdef{kmOtMrstMeio}{1.09}% mrst.json: kelly_mathias.pontos[ot, 0.5].mrst
+\nvdef{kmOtMrstTres}{1.31}% mrst.json: kelly_mathias.pontos[ot, 0.3].mrst
+\nvdef{kmOtwayMeio}{1.09}% mrst.json: kelly_mathias.razao_conjunto_Otway_na_curva[0.5]
+\nvdef{kmOtwayTres}{1.27}% mrst.json: kelly_mathias.razao_conjunto_Otway_na_curva[0.3]
+\nvdef{kmOtwayUm}{1.03}% mrst.json: kelly_mathias.razao_conjunto_Otway_na_curva[1.0]
+\nvdef{kmPatOtway}{0.031}% mrst.json: kelly_mathias....Otway.patamar_curva_com_o_rotulo (curva rotulada Otway)
+\nvdef{kmPatOtwayQuatro}{0.0313}% mrst.json: kelly_mathias....Otway.patamar_curva_com_o_rotulo (quatro casas)
+\nvdef{kmPatViking}{0.037}% mrst.json: kelly_mathias....Viking no. 1.patamar_curva_com_o_rotulo
+\nvdef{kmPatVikingQuatro}{0.0368}% mrst.json: kelly_mathias....Viking no. 1.patamar_curva_com_o_rotulo (quatro casas)
+\nvdef{kmRazaoOtwayImpresso}{0.77}% mrst.json: kelly_mathias....Otway.razao_rotulo_impresso
+\nvdef{kmRazaoOtwayTrocado}{0.90}% mrst.json: kelly_mathias....Otway.razao_rotulos_trocados
+\nvdef{kmRazaoOutrasMax}{0.97}% mrst.json: kelly_mathias.razao_outras_quatro_max
+\nvdef{kmRazaoOutrasMin}{0.86}% mrst.json: kelly_mathias.razao_outras_quatro_min
+\nvdef{kmRazaoVikingImpresso}{1.15}% mrst.json: kelly_mathias....Viking no. 1.razao_rotulo_impresso
+\nvdef{kmRazaoVikingTrocado}{0.97}% mrst.json: kelly_mathias....Viking no. 1.razao_rotulos_trocados
+\nvdef{kmVikingMeio}{1.59}% mrst.json: kelly_mathias.razao_conjunto_Viking_na_curva[0.5]
+\nvdef{kmVikingTres}{2.86}% mrst.json: kelly_mathias.razao_conjunto_Viking_na_curva[0.3]
+\nvdef{kmVikingUm}{1.16}% mrst.json: kelly_mathias.razao_conjunto_Viking_na_curva[1.0]
+\nvdef{kmVkMeioPct}{14}% mrst.json: kelly_mathias.pontos (Viking, Ca = 0,5): desvio_pct
+\nvdef{kmVkUmPct}{5}% mrst.json: kelly_mathias.pontos (Viking, Ca = 1): desvio_pct
+\nvdef{libAquiGrande}{8.5}% S_g_choque^B, B = 1.73
+\nvdef{libAquiPequeno}{81}% S_g_choque^B, B = 0.15
+\nvdef{libPubGrande}{38}% 1 - (1 - S_g_choque)^B, B = 1.73
+\nvdef{libPubPequeno}{4}% 1 - (1 - S_g_choque)^B, B = 0.15
+\nvdef{linChoqueAnal}{331.5}% mrst.json: linear.analitico.v_choque
+\nvdef{linChoqueMrst}{332.29}% mrst.json: linear.mrst.v_choque
+\nvdef{linChoqueSf}{332.28}% mrst.json: linear.saltfines.v_choque
+\nvdef{linDifSl}{0.012}% mrst.json: linear.max_dif_S_l
+\nvdef{linVDAnal}{0.28147}% mrst.json: linear.analitico.v_D
+\nvdef{linVDMrst}{0.28111}% mrst.json: linear.mrst.v_D_7a10
+\nvdef{linVDSf}{0.28111}% mrst.json: linear.saltfines.v_D_7a10
+\nvdef{linXDMrst}{2.8014}% mrst.json: linear.mrst.x_D_10
+\nvdef{linXDSf}{2.8014}% mrst.json: linear.saltfines.x_D_10
+\nvdef{mBacci}{5.9}% fechamentos.json: bacci.colunas_de_porcentagem.lei_de_potencia.expoente
+\nvdef{mCO}{0.807}% tempo_de_secagem.json: estados.TCB.m_CO2
+\nvdef{massaEnt}{1.14}% fechamentos.json: rostami.medidas_do_sal.ent.massa_ganha_g
+\nvdef{massaSai}{1.06}% fechamentos.json: rostami.medidas_do_sal.sai.massa_ganha_g
+\nvdef{msat}{6.19}% tempo_de_secagem.json: estados.TCB.m_sat_co2
+\nvdef{nBacci}{5.4}% fechamentos.json: bacci.colunas_de_porcentagem.KC_n_livre.n
+\nvdef{nCry}{326}% idem
+\nvdef{nKamyabi}{11.3}% Eq. front com c_w = 0,05, S_wr = 0,558, theta = 0
+\nvdef{nLab}{\ensuremath{2\times10^{4}}}% idem .N_secar_S_065
+\nvdef{nLabFino}{\ensuremath{2.3\times10^{4}}}% tempo_de_secagem.json: estados.keykhosravi_22C_300psi.N_secar_S_065
+\nvdef{nPassos}{15\,052}% verificacao_sensibilidade.json: rodadas.VISC.passos
+\nvdef{nPrempeh}{53}% Eq. front, theta = 0, S_wr = 0,558, com c_w e c_g de estados.prempeh_120C_400bar
+\nvdef{nSecarSim}{333}% 100 / v_D_7a10
+\nvdef{nSol}{349}% idem, 1/v_D
+\nvdef{nZero}{5.2}% fechamentos.json: rostami.n_que_zera_beta_s
+\nvdef{omegaBifasica}{0.440}% verificacao_sensibilidade.json: rodadas.VISC.omega_bifasica_referencia_sobre_cs
+\nvdef{omegaFrente}{0.435}% verificacao_sensibilidade.json: rodadas.VISC.omega_sobre_cs_a_frente
+\nvdef{omegaZero}{0.0651}% tempo_de_secagem.json: estados.TCB.omega_0
+\nvdef{pConjPoro}{0.21}% fechamentos.json: rostami.incerteza_do_porosimetro.conjunto_linear.p_1gl
+\nvdef{pMedido}{0.09}% fechamentos.json: rostami.fechamento_direto_sigma_medido.p_1gl
+\nvdef{pcZeroBase}{19.6}% mrst.json: capilar_base.Pc0_kPa
+\nvdef{perdaAgua}{57}% 1 - omega/c_s a frente da frente
+\nvdef{perdaKEnt}{32}% fechamentos.json: rostami.medidas_do_sal.ent.perda_de_k
+\nvdef{perdaKSai}{11}% fechamentos.json: rostami.medidas_do_sal.sai.perda_de_k
+\nvdef{pesoPrimDuasMil}{19}% rodadas.vN2000.peso_primeira_celula_volume
+\nvdef{pesoPrimMil}{26}% verificacao_sensibilidade.json: rodadas.VISC.peso_primeira_celula_volume
+\nvdef{pesoPrimQuinhentas}{33}% rodadas.vN500.peso_primeira_celula_volume
+\nvdef{pesoPrimeiraCelulaLin}{2}% skin.json: frente_e_forma_fechada.linear.peso_da_primeira_celula
+\nvdef{pesoPrimeiraCelulaVol}{26}% skin.json: frente_e_forma_fechada.volume.peso_da_primeira_celula
+\nvdef{phiMin}{0.287}% verificacao_sensibilidade.json: rodadas.VISC.phi_min
+\nvdef{phirBacci}{0.58}% fechamentos.json: bacci.colunas_de_porcentagem.verma_pruess.phi_r
+\nvdef{platoSobreTeto}{1}% sigma_s_patamar / teto_celula_fechada - 1
+\nvdef{prevB}{0.582}% fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.agrupado_sem_KC
+\nvdef{prevBeta}{0.670}% fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.KC_n3_mais_beta
+\nvdef{prevKCtres}{0.812}% fechamentos.json: rostami.fechamento_direto_sigma_medido.so_KC.comp
+\nvdef{prevM}{0.715}% fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.lei_de_potencia
+\nvdef{prevN}{0.709}% fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.KC_n_livre
+\nvdef{prevVP}{0.753}% fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.verma_pruess
+\nvdef{prevVPpm}{0.205}% fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.verma_pruess_PM2009
+\nvdef{primeiraCelula}{12}% sigma_s_primeira_celula / sigma_s_patamar - 1
+\nvdef{pvAnel}{94.2}% pi (r_s^2 - r_w^2) phi_0, r_w = 0,1 m, r_s = 10 m, phi_0 = 0,30
+\nvdef{quedaAnelGrad}{1.38}% ln(r_s/r_w) + s_ap (volume, malha graduada)
+\nvdef{quedaAnelLin}{1.41}% ln(r_s/r_w) + s_ap (linear)
+\nvdef{quedaSVolA}{0.018}% s volume: vN500 menos o caso base
+\nvdef{quedaSVolB}{0.014}% s volume: caso base menos vN2000
+\nvdef{rDGrad}{17.1}% idem .volume.r_D_sobre_r_w
+\nvdef{rDLin}{4.0}% skin.json: frente_e_forma_fechada.linear.r_D_sobre_r_w
+\nvdef{rDTrintaAnos}{54}% sqrt(r_w^2 + v_D Q t / (pi h phi_0)), t = 30 anos, 1 Mt/ano por 50 m
+\nvdef{rDUmAno}{10}% sqrt(r_w^2 + v_D Q t / (pi h phi_0)), t = 1 anos, 1 Mt/ano por 50 m
+\nvdef{rDVol}{17.3}% skin.json: frente_e_forma_fechada.volume.r_D_sobre_r_w
+\nvdef{radDanoMrst}{0.1734}% mrst.json: radial.mrst.dano_em_s_ap_pressao
+\nvdef{radDanoSf}{0.1731}% mrst.json: radial.saltfines.dano_em_s_ap
+\nvdef{radDifS}{0.5}% mrst.json: radial.dif_s_entre_codigos_pct
+\nvdef{radDifSap}{0.01}% mrst.json: radial.dif_s_ap_entre_codigos_pct
+\nvdef{radDifVD}{1.3}% mrst.json: radial.dif_v_D_entre_codigos_pct
+\nvdef{radErroCO}{\ensuremath{5\times10^{-9}}}% mrst.json: radial.mrst.co2_erro_rel_max
+\nvdef{radErroSal}{\ensuremath{4\times10^{-15}}}% mrst.json: radial.mrst.sal_erro_rel_max
+\nvdef{radPesoKrgMrst}{0.074}% mrst.json: radial.peso_do_dano_krg_mrst = mrst_krg.dano_em_s_ap_pressao / mrst_krg.s
+\nvdef{radPesoMrst}{0.226}% mrst.json: radial.peso_do_dano_mrst = mrst.dano_em_s_ap_pressao / mrst.s
+\nvdef{radSAnal}{0.7674}% mrst.json: radial.analitico.s_fechado_10PVI
+\nvdef{radSMrst}{0.7677}% mrst.json: radial.mrst.s
+\nvdef{radSSf}{0.7641}% mrst.json: radial.saltfines.s
+\nvdef{radSapKrgMrst}{\ensuremath{-}3.7986}% mrst.json: radial.mrst_krg.s_ap_pressao
+\nvdef{radSapKrgSf}{\ensuremath{-}3.7962}% mrst.json: radial.saltfines_krg.s_ap
+\nvdef{radSapMrst}{\ensuremath{-}3.2499}% mrst.json: radial.mrst.s_ap_pressao
+\nvdef{radSapSf}{\ensuremath{-}3.2502}% mrst.json: radial.saltfines.s_ap
+\nvdef{radSapZeroMrst}{\ensuremath{-}3.4234}% mrst.json: radial.mrst.s_ap_sem_dano_formula (Eq. 10 nos campos da rodada com sal)
+\nvdef{radSapZeroPassivo}{\ensuremath{-}3.4230}% mrst.json: radial.mrst_agua.s_ap_pressao (rodada com sal passivo, theta = 0, sem dano)
+\nvdef{radSapZeroSf}{\ensuremath{-}3.4233}% mrst.json: radial.saltfines.s_ap_sem_dano
+\nvdef{radSigmaAnal}{0.010814}% mrst.json: radial.analitico.theta1.sigma_s
+\nvdef{radSigmaMrst}{0.01082}% mrst.json: radial.mrst.sigma_s_patamar
+\nvdef{radSigmaSf}{0.01081}% mrst.json: radial.saltfines.sigma_s_patamar
+\nvdef{radVDAnal}{0.30105}% mrst.json: radial.analitico.theta1.v_D
+\nvdef{radVDMrst}{0.30082}% mrst.json: radial.mrst.v_D_7a10
+\nvdef{radVDMrstTres}{0.3008}% mrst.json: radial.mrst{_N500,,_N2000}.v_D_7a10 (iguais com quatro casas)
+\nvdef{radVDSf}{0.29691}% mrst.json: radial.saltfines.v_D_7a10
+\nvdef{radVDSfDuasMil}{0.2935}% mrst.json: radial.saltfines_N2000.v_D_7a10
+\nvdef{radVDSfMil}{0.2969}% mrst.json: radial.saltfines.v_D_7a10
+\nvdef{radVDSfQuinhentas}{0.2990}% mrst.json: radial.saltfines_N500.v_D_7a10
+\nvdef{razaoFrentes}{\ensuremath{9.0\times10^{-4}}}% v_D_7a10 / v_choque_simulada
+\nvdef{razaoKamyabi}{32}% 0,05 / estados.TCB.c_w
+\nvdef{razaoMobMedia}{0.34}% skin.json: mobilidades.lam0_sobre_lam_media
+\nvdef{razaoMobSeca}{0.23}% skin.json: mobilidades.lam0_sobre_lam_seca_modelo
+\nvdef{razaoMobSecaUm}{0.075}% skin.json: mobilidades.lam0 / lam_seca_krg_1
+\nvdef{razaoPrempeh}{9}% 0,09 / estados.prempeh_120C_400bar.c_w
+\nvdef{razaoRD}{4.4}% r_D (volume) / r_D (linear)
+\nvdef{razaoSalLimpeza}{1.4}% fechamentos.json: rostami.medidas_do_sal.razao_ent_sobre_sai.solidos_removidos_na_limpeza
+\nvdef{razaoSalMassa}{1.1}% fechamentos.json: rostami.medidas_do_sal.razao_ent_sobre_sai.ganho_de_massa_como_halita
+\nvdef{razaoSalPoros}{1.7}% fechamentos.json: rostami.medidas_do_sal.razao_ent_sobre_sai.perda_de_porosidade
+\nvdef{resEnt}{2.3}% fechamentos.json: rostami.dois_plugues_sigma_modelo.residuo_ent_dp
+\nvdef{resSai}{\ensuremath{-}2.4}% fechamentos.json: rostami.dois_plugues_sigma_modelo.residuo_sai_dp
+\nvdef{rhoCO}{666}% tempo_de_secagem.json: estados.TCB.rho_CO2_PR
+\nvdef{rmsBacciAjustado}{0.055}% fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_beta_<ajustado>.rms
+\nvdef{rmsBacciB}{0.051}% fechamentos.json: bacci.colunas_de_porcentagem.agrupado_sem_KC.rms
+\nvdef{rmsBacciBeta}{0.032}% fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_mais_beta.rms
+\nvdef{rmsBacciM}{0.042}% fechamentos.json: bacci.colunas_de_porcentagem.lei_de_potencia.rms
+\nvdef{rmsBacciMil}{0.402}% fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_beta_1000.rms
+\nvdef{rmsBacciN}{0.041}% fechamentos.json: bacci.colunas_de_porcentagem.KC_n_livre.rms
+\nvdef{rmsBacciNulo}{0.164}% fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_beta_0.rms
+\nvdef{rmsBacciVP}{0.063}% fechamentos.json: bacci.colunas_de_porcentagem.verma_pruess.rms
+\nvdef{rmsBacciVPpm}{0.33}% fechamentos.json: bacci.colunas_de_porcentagem.verma_pruess_PM2009.rms
+\nvdef{sGrad}{0.85}% skin_graduada.json: pvi10.ajustado.volume.s
+\nvdef{sGradKC}{0.37}% skin_graduada.json: pvi10.so_kozeny_carman.volume.s
+\nvdef{sGradSup}{1.35}% skin_graduada.json: pvi10.ajustado_limite_superior.volume.s
+\nvdef{sLin}{0.47}% skin.json: pvi10.ajustado.linear.s
+\nvdef{sLinSemCe}{0.68}% rodadas.vCE0.linear.s
+\nvdef{sLinSup}{0.78}% skin.json: pvi10.ajustado_limite_superior.linear.s
+\nvdef{sLinViscAlt}{0.45}% idem .s
+\nvdef{sLitLin}{136}% skin.json: sigma_ai_004_literatura_pvi10.linear.s
+\nvdef{sLitVol}{123}% skin.json: sigma_ai_004_literatura_pvi10.volume.s
+\nvdef{sSemDissGrad}{1.00}% skin_graduada.json: pvi10.ajustado.volume.s_sem_dissolucao
+\nvdef{sSemDissGradKC}{0.51}% skin_graduada.json: pvi10.so_kozeny_carman.volume.s_sem_dissolucao
+\nvdef{sSemDissGradSup}{1.50}% idem, limite superior
+\nvdef{sSemDissLin}{0.73}% skin.json: pvi10.ajustado.linear.s_sem_dissolucao
+\nvdef{sSemDissLinSup}{1.04}% idem, limite superior
+\nvdef{sSemDissVol}{1.05}% skin.json: pvi10.ajustado.volume.s_sem_dissolucao
+\nvdef{sSemDissVolSup}{1.58}% idem, limite superior
+\nvdef{sSensMax}{1.27}% maximo, idem
+\nvdef{sSensMin}{0.80}% minimo de volume.s nas variacoes (exceto inventario)
+\nvdef{sVol}{0.91}% skin.json: pvi10.ajustado.volume.s
+\nvdef{sVolGDuasMil}{0.850}% verificacao_sensibilidade.json: rodadas.vG2000.volume.s
+\nvdef{sVolGMil}{0.852}% verificacao_sensibilidade.json: rodadas.vG1000.volume.s
+\nvdef{sVolGQuinhentas}{0.854}% verificacao_sensibilidade.json: rodadas.vG500.volume.s
+\nvdef{sVolSemCe}{1.03}% rodadas.vCE0.volume.s
+\nvdef{sVolSup}{1.43}% skin.json: pvi10.ajustado_limite_superior.volume.s
+\nvdef{salEnrDez}{15.7}% (k0/k - 1)(E sigma_s) ln(r_E/r_w), E = 10, r_E^2 - r_w^2 = (r_D^2 - r_w^2)/E
+\nvdef{salEnrDois}{1.5}% (k0/k - 1)(E sigma_s) ln(r_E/r_w), E = 2, r_E^2 - r_w^2 = (r_D^2 - r_w^2)/E
+\nvdef{salEnrTres}{2.3}% (k0/k - 1)(E sigma_s) ln(r_E/r_w), E = 3, r_E^2 - r_w^2 = (r_D^2 - r_w^2)/E
+\nvdef{salFechadoGrad}{0.76}% idem .volume.s_sal_forma_fechada
+\nvdef{salFechadoLin}{0.37}% skin.json: frente_e_forma_fechada.linear.s_sal_forma_fechada
+\nvdef{salFechadoVol}{0.76}% skin.json: frente_e_forma_fechada.volume.s_sal_forma_fechada
+\nvdef{salFechadoVolMax}{1.19}% (k0/k - 1) ln(r_D/r_w) em PVI 10, beta_s = 21.5136
+\nvdef{salFechadoVolMin}{0.43}% (k0/k - 1) ln(r_D/r_w) em PVI 10, beta_s = 0
+\nvdef{salGrad}{0.76}% skin_graduada.json: pvi10.ajustado.volume.s_sal
+\nvdef{salInSituControle}{30}% fechamentos.json: rostami.medidas_do_sal.sal_in_situ_sai_sobre_ent_pelo_controle - 1
+\nvdef{salLin}{0.37}% skin.json: pvi10.ajustado.linear.s_sal
+\nvdef{salTodoSeco}{1.23}% skin.json: frente_e_forma_fechada.linear.s_sal_dominio_todo_seco
+\nvdef{salTrintaAnos}{1.7}% (k0/k - 1) ln(r_D/r_w) em 30 anos
+\nvdef{salTrintaAnosMax}{2.6}% (k0/k - 1) ln(r_D/r_w) em 30 anos, beta_s = 21.5136
+\nvdef{salTrintaAnosMin}{0.9}% (k0/k - 1) ln(r_D/r_w) em 30 anos, beta_s = 0
+\nvdef{salUmAno}{1.2}% (k0/k - 1) ln(r_D/r_w) em 1 anos
+\nvdef{salUmAnoMax}{1.9}% idem em 1 ano
+\nvdef{salUmAnoMin}{0.7}% idem em 1 ano
+\nvdef{salVol}{0.81}% skin.json: pvi10.ajustado.volume.s_sal
+\nvdef{salVolGDuasMil}{0.759}% idem .s_sal
+\nvdef{salVolGMil}{0.761}% idem .s_sal
+\nvdef{salVolGQuinhentas}{0.762}% idem .s_sal
+\nvdef{salinidadeInvDez}{15}% vSA040: omega a frente / referencia - 1
+\nvdef{sapGrad}{\ensuremath{-}3.23}% skin_graduada.json: pvi10.ajustado.volume.s_ap
+\nvdef{sapGradIni}{\ensuremath{-}1.4}% skin_graduada.json: series.ajustado|volume|s_ap em PVI 0.02
+\nvdef{sapGradUltimoPositivo}{0.000}% ultimo PVI amostrado com s_ap > 0 (volume, malha graduada)
+\nvdef{sapGradUm}{\ensuremath{-}2.9}% skin_graduada.json: series.ajustado|volume|s_ap em PVI 1.0
+\nvdef{sapKrgGrad}{\ensuremath{-}3.79}% skin_graduada.json: pvi10.ajustado.volume.s_ap_krg_estendido
+\nvdef{sapKrgLin}{\ensuremath{-}3.47}% skin.json: pvi10.ajustado.linear.s_ap_krg_estendido
+\nvdef{sapKrgVol}{\ensuremath{-}3.79}% skin.json: pvi10.ajustado.volume.s_ap_krg_estendido
+\nvdef{sapLin}{\ensuremath{-}3.19}% skin.json: pvi10.ajustado.linear.s_ap
+\nvdef{sapLinChegada}{\ensuremath{-}1.6}% idem, na chegada do choque
+\nvdef{sapLinIni}{\ensuremath{-}0.2}% skin.json: series.ajustado|linear|s_ap em PVI 0.02
+\nvdef{sapLinUm}{\ensuremath{-}2.6}% skin.json: series.ajustado|linear|s_ap em PVI 1.0
+\nvdef{sapLinViscAlt}{\ensuremath{-}4.06}% skin.json: B0_viscosidades_da_tese_pvi10.ajustado.linear.s_ap
+\nvdef{sapLitLin}{32.0}% idem .s_ap
+\nvdef{sapLitVol}{26.8}% idem .s_ap
+\nvdef{sapVol}{\ensuremath{-}3.22}% skin.json: pvi10.ajustado.volume.s_ap
+\nvdef{sapVolIni}{\ensuremath{-}1.3}% skin.json: series.ajustado|volume|s_ap em PVI 0.02
+\nvdef{sapVolUm}{\ensuremath{-}2.9}% skin.json: series.ajustado|volume|s_ap em PVI 1.0
+\nvdef{sapZeroGrad}{\ensuremath{-}3.42}% skin_graduada.json: pvi10.ajustado.volume.s_ap_sem_dano
+\nvdef{sapZeroKrgGrad}{\ensuremath{-}3.85}% skin_graduada.json: pvi10.ajustado.volume.s_ap_sem_dano_krg_estendido
+\nvdef{sapZeroLin}{\ensuremath{-}3.30}% skin.json: pvi10.ajustado.linear.s_ap_sem_dano
+\nvdef{sapZeroVol}{\ensuremath{-}3.42}% skin.json: pvi10.ajustado.volume.s_ap_sem_dano
+\nvdef{serieB}{0.584}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.agrupado_sem_KC.serie
+\nvdef{serieBeta}{0.669}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.KC_n3_mais_beta.serie
+\nvdef{serieKCtres}{0.813}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.KC_n3.serie
+\nvdef{serieM}{0.714}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.lei_de_potencia.serie
+\nvdef{serieN}{0.708}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.KC_n_livre.serie
+\nvdef{serieVP}{0.752}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.verma_pruess.serie
+\nvdef{serieVPpm}{0.158}% fechamentos.json: bacci.previsao_em_serie_para_Rostami.verma_pruess_PM2009.serie
+\nvdef{sigmaDesvio}{0.6}% 1 - sigma_s_patamar / frente_tangente.sigma_s
+\nvdef{sigmaEntMax}{0.0204}% fechamentos.json: rostami.medidas_do_sal.faixa_sigma_ent[1]
+\nvdef{sigmaEntMin}{0.0067}% fechamentos.json: rostami.medidas_do_sal.faixa_sigma_ent[0]
+\nvdef{sigmaFAtrasMax}{0.0013}% verificacao_sensibilidade.json: rodadas.VISC.sigma_f_atras_do_pulso_pvi024[1]
+\nvdef{sigmaFAtrasMin}{0.0011}% verificacao_sensibilidade.json: rodadas.VISC.sigma_f_atras_do_pulso_pvi024[0]
+\nvdef{sigmaFLonge}{0.0020}% verificacao_sensibilidade.json: rodadas.VISC.sigma_f_longe
+\nvdef{sigmaFMax}{0.0034}% verificacao_sensibilidade.json: rodadas.VISC.sigma_f_max
+\nvdef{sigmaGtau}{0.0108}% rodadas.vG1000TS002.sigma_s_patamar
+\nvdef{sigmaKamyabi}{0.0023}% 0,01671 x 1000 x 0,30 / 2165 (Kamyabi p. 10; fracao massica; phi = 0,30)
+\nvdef{sigmaPlato}{0.0107}% verificacao_sensibilidade.json: rodadas.VISC.sigma_s_patamar
+\nvdef{sigmaRH}{0.0108}% verificacao_sensibilidade.json: rodadas.VISC.sigma_s_RH
+\nvdef{sigmaSaiMax}{0.0116}% fechamentos.json: rostami.medidas_do_sal.faixa_sigma_sai[1]
+\nvdef{sigmaSaiMin}{0.0059}% fechamentos.json: rostami.medidas_do_sal.faixa_sigma_sai[0]
+\nvdef{sigmaTangente}{0.0108}% verificacao_sensibilidade.json: rodadas.VISC.frente_tangente.sigma_s
+\nvdef{swControleEnt}{0.42}% fechamentos.json: rostami.medidas_do_sal.ent.Sw_controle
+\nvdef{swControleSai}{0.54}% fechamentos.json: rostami.medidas_do_sal.sai.Sw_controle
+\nvdef{tempoMin}{31}% verificacao_sensibilidade.json: rodadas.VISC.tempo_s
+\nvdef{tetoFechado}{0.0106}% verificacao_sensibilidade.json: rodadas.VISC.teto_celula_fechada
+\nvdef{unidadeTempoMin}{55}% diasDezPVI x 1440 / 300 (dez volumes porosos = 300 unidades de tempo)
+\nvdef{vChoque}{333}% verificacao_sensibilidade.json: rodadas.VISC.v_choque_simulada
+\nvdef{vChoqueWelge}{332}% verificacao_sensibilidade.json: rodadas.VISC.welge.velocidade_por_PVI
+\nvdef{vCry}{0.306}% idem, theta = 1
+\nvdef{vD}{0.300}% verificacao_sensibilidade.json: rodadas.VISC.v_D_7a10
+\nvdef{vDGDuasMil}{0.292}% rodadas.vG2000.v_D_7a10
+\nvdef{vDGMil}{0.295}% rodadas.vG1000.v_D_7a10
+\nvdef{vDGQuinhentas}{0.298}% rodadas.vG500.v_D_7a10
+\nvdef{vDGtau}{0.299}% rodadas.vG1000TS002.v_D_7a10
+\nvdef{vDTangente}{0.301}% verificacao_sensibilidade.json: rodadas.VISC.frente_tangente.v_D_por_PVI
+\nvdef{vDinicio}{0.298}% verificacao_sensibilidade.json: rodadas.VISC.v_D_1a4
+\nvdef{vFrenteUm}{0.299}% Eq. front, theta = 1, S_l e omega a frente da frente
+\nvdef{vRH}{0.300}% verificacao_sensibilidade.json: rodadas.VISC.v_RH_CO2
+\nvdef{vSol}{0.287}% Eq. front com S_wr = 0,558, theta = 0 e as constantes de estados.TCB
+\nvdef{xD}{2.99}% verificacao_sensibilidade.json: rodadas.VISC.x_D
+\nvdef{xDGrad}{2.91}% skin_graduada.json: frente_e_forma_fechada.x_D
+\nvdef{xSigmaFMax}{2.95}% verificacao_sensibilidade.json: rodadas.VISC.x_sigma_f_max
+\nvdef{yAgua}{0.00565}% tempo_de_secagem.json: estados.TCB.y_H2O
+\nvdef{zNuloCorr}{1.7}% fechamentos.json: rostami.nulo_composto_correlacionado.z
+\nvdef{zNuloInd}{2.4}% fechamentos.json: rostami.nulo_composto_independente.z

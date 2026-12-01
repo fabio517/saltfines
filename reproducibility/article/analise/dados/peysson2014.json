@@ -1,0 +1,15 @@
+{
+ "referencia": "Peysson, André & Azaroual (2014), Int. J. Greenhouse Gas Control 22, 291-300, doi:10.1016/j.ijggc.2013.10.031",
+ "arquivo": "remote/peysson_etal_2014.pdf",
+ "tipo": "secagem de arenitos inicialmente saturados de salmoura por injecao de N2 seco; permeabilidade final a gas, com o sal no lugar",
+ "conferencia": "notas/08_conferencia_ensaios.md, secao B",
+ "ensaios": [
+  {"rocha": "Moliere", "T_C": 90, "phi0": 0.14, "salmoura_g_L": 160, "k0_mD": 0.008, "k_final_mD": 0.003, "k_k0": 0.375,
+   "sal": "distribuicao 'rather homogeneous' (p. 299); numero de Peclet cerca de 4", "fonte": "Tab. 1, p. 292; p. 294"},
+  {"rocha": "Moliere", "T_C": 120, "phi0": 0.14, "salmoura_g_L": 160, "k0_mD": 0.012, "k_final_mD": 0.006, "k_k0": 0.50,
+   "sal": "perfil plano com pico na entrada; Peclet cerca de 15", "fonte": "Tab. 1, p. 292; p. 294"},
+  {"rocha": "Vosges", "T_C": 80, "phi0": 0.218, "salmoura_g_L": 35, "k0_mD": 74, "k_final_mD": 22, "k_k0": 0.2973,
+   "sal": "'very pronounced peak in the first 5 mm' (p. 298); Peclet cerca de 360; sais KCl e KI", "fonte": "Tab. 1, p. 292; p. 298"}
+ ],
+ "uso": "sigma_s maximo = phi0 x salmoura_g_L / 2165 (todo o sal da salmoura inicial retido; parte da salmoura sai por deslocamento, logo e um teto). O artigo da 'porosity change of about one point or less' para o Moliere (p. 294)."
+}

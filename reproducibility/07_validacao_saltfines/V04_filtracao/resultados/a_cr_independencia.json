@@ -1,0 +1,46 @@
+{
+ "meta": {
+  "teste": "V04_filtracao",
+  "nome": "a_cr_independencia",
+  "data": "2026-10-07T18:54:39",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "N": 40,
+   "dif_literal": 7.919758056827708e-14,
+   "dif_desvio_da_lei": 2.3203661214665772e-14
+  },
+  {
+   "N": 80,
+   "dif_literal": 4.3304559428376105e-14,
+   "dif_desvio_da_lei": 1.5210055437364645e-14
+  },
+  {
+   "N": 160,
+   "dif_literal": 2.2764010457459322e-14,
+   "dif_desvio_da_lei": 6.328271240363392e-15
+  },
+  {
+   "N": 320,
+   "dif_literal": 1.1752582143153417e-14,
+   "dif_desvio_da_lei": 3.9968028886505635e-15
+  }
+ ]
+}

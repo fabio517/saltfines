@@ -1,0 +1,1 @@
+import pqcli; pqcli.install()

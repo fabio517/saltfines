@@ -1,0 +1,164 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE F3 - Filtracao profunda de finos (deep-bed): dS/dt = lambda*v*c, benchmark exato para a equacao de finos do FEM
+# ID: F3 (grupo G5 - finos)
+# Objetivo: benchmark de transporte + captura de finos com solucao analitica exata (Iwasaki/Herzig):
+#   dc/dt + v dc/dx = -lambda*v*c ;  dS/dt = lambda*v*c ;  c(0,t) = c0, c(x,0) = S(x,0) = 0
+#   -> c(x,t) = c0*exp(-lambda*x)*H(t - x/v) ;  S(x,t) = lambda*v*c0*exp(-lambda*x)*(t - x/v)*H(t - x/v)
+#   (regime permanente c = c0*exp(-lambda*x) atras da frente, que chega em x no tempo x/v).
+# Finos moveis = pseudo-elemento Fn (SOLUTION_MASTER_SPECIES; gfw = 1, entao "1 mol Fn" = 1 g de finos),
+#   sem quimica. Captura por KINETICS Fines_ret (o reagente cresce = finos retidos, g por celula de 1 kgw).
+# Cenario quimico de fundo: BASE, 60 C, 150 bar (148.04 atm), NaCl 2.0 m, pitzer.dat (nao afeta Fn).
+# Coluna: 40 celulas x 0.05 m = 2 m; v = 1 m/d (time_step 4320 s); c0 = 0.1 g/kgw (100 ppm);
+#   lambda = 2 1/m (lambda*dx = 0.1; saida em regime c/c0 = exp(-4) = 0.0183); 80 shifts = 2 PV.
+#   V1: sem dispersao (benchmark exato); V2: dispersividade 0.05 m (regime permanente analitico
+#   c = c0/(1 - alfa*r)*exp(r*x), r = (1 - SQRT(1 + 4*alfa*lambda))/(2*alfa), entrada de fluxo).
+# ATENCAO (manual PHREEQC 3, p. 245): valores centrados na celula e a cinetica da celula de entrada usa dt/2.
+#   Verificado aqui: celula i >= 2 -> c_i = c0*exp(-lambda*i*dx) = valor na FACE DE SAIDA (desvio < 5e-5) e
+#   S_i = (n - i + 1)*c0*exp(-lambda*(i-1)*dx)*(1 - exp(-lambda*dx)) apos n shifts (desvio < 5e-5);
+#   celula 1 -> c_1 = c0*exp(-lambda*dx/2) (centro). Colunas: c_anal_face (compare) e c_anal_centro (nao bate).
+# Como comparar com o FEM (DG0 upwind + Euler implicito): em regime permanente o DG0 da
+#   c_i = c0/(1 + lambda*dx)^i (erro de 1a ordem em lambda*dx; independe de dt); S_i(t) = lambda*v*c_i*t.
+#   F3_comparar_DG0.py le o CSV, calcula a solucao exata e a do DG0 (varios dx e Cr) e grava os desvios.
+PRINT
+ -reset false
+ -user_print true
+SOLUTION_MASTER_SPECIES
+ Fn Fn 0 Fn 1.0
+SOLUTION_SPECIES
+ Fn = Fn
+ log_k 0
+RATES
+Fines_ret
+ -start
+ 10 lam = PARM(1)
+ 20 vel = PARM(2)
+ 30 c = TOT("Fn")
+ 40 IF c <= 0 THEN GOTO 70
+ 50 SAVE -lam * vel * c * TOT("water") * TIME
+ 60 END
+ 70 SAVE 0
+ -end
+END
+SOLUTION 0 Influente_BASE_com_finos
+ units mol/kgw
+ temp 60
+ pressure 148.04
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ Fn 0.1
+SOLUTION 1-40 Salmoura_BASE_sem_finos
+ units mol/kgw
+ temp 60
+ pressure 148.04
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+END
+KINETICS 1-40
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 2.0 1.1574074e-5
+  -tol 1e-10
+END
+COPY cell 1 200
+COPY kinetics 1 200
+END
+SELECTED_OUTPUT 1
+ -file F3.xls
+ -reset false
+USER_PUNCH 1
+ -headings variante shift t_d x_centro_m x_face_m c_Fn_g_kgw c_anal_centro c_anal_face S_retido_g S_anal_discreto
+ -start
+ 10 IF DIST <= 0 THEN GOTO 1000
+ 20 lam = 2.0
+ 30 c0 = 0.1
+ 40 dx = 0.05
+ 50 n = STEP_NO
+ 60 i = CELL_NO
+ 70 ca = 0
+ 80 cf = 0
+ 90 sd = 0
+ 100 IF n >= i THEN ca = c0 * EXP(-lam * DIST)
+ 110 IF n >= i THEN cf = c0 * EXP(-lam * i * dx)
+ 120 IF n >= i THEN sd = (n - i + 1) * c0 * EXP(-lam * (i - 1) * dx) * (1 - EXP(-lam * dx))
+ 130 PUNCH 1, n, n * dx / 1.0, DIST, i * dx, TOT("Fn"), ca, cf, KIN("Fines_ret"), sd
+ 1000 REM fim
+ -end
+USER_GRAPH 1 F3 - filtracao profunda (V1, sem dispersao)
+ -headings c_PHREEQC c_exato_centro c_exato_face S_PHREEQC S_exato_discreto
+ -chart_title "F3 V1: perfis de finos moveis (esq.) e retidos (dir.) em t = 0.5, 1 e 2 PV"
+ -axis_titles "Distancia, m" "Finos moveis c, g/kgw" "Finos retidos S, g por celula (1 kgw)"
+ -axis_scale x_axis 0 2
+ -plot_concentration_vs x
+ -start
+ 10 IF DIST <= 0 THEN GOTO 100
+ 20 IF STEP_NO <> 20 AND STEP_NO <> 40 AND STEP_NO <> 80 THEN GOTO 100
+ 30 lam = 2.0
+ 40 n = STEP_NO
+ 50 i = CELL_NO
+ 60 ca = 0
+ 70 cf = 0
+ 80 sd = 0
+ 82 IF n >= i THEN ca = 0.1 * EXP(-lam * DIST)
+ 84 IF n >= i THEN cf = 0.1 * EXP(-lam * i * 0.05)
+ 86 IF n >= i THEN sd = (n - i + 1) * 0.1 * EXP(-lam * (i - 1) * 0.05) * (1 - EXP(-lam * 0.05))
+ 90 PLOT_XY DIST, TOT("Fn"), color = Blue, symbol = Circle, symbol_size = 5, line_width = 0
+ 92 PLOT_XY DIST, ca, color = Black, symbol = XCross, symbol_size = 3, line_width = 0
+ 94 PLOT_XY DIST, cf, color = Green, symbol = Plus, symbol_size = 3, line_width = 0
+ 96 PLOT_XY DIST, KIN("Fines_ret"), color = Red, symbol = Triangle, symbol_size = 5, line_width = 0, y-axis = 2
+ 98 PLOT_XY DIST, sd, color = Magenta, symbol = Diamond, symbol_size = 3, line_width = 0, y-axis = 2
+ 100 REM fim
+ -end
+TRANSPORT
+ -cells 40
+ -lengths 40*0.05
+ -shifts 80
+ -time_step 4320
+ -flow_direction forward
+ -boundary_conditions flux flux
+ -dispersivities 40*0
+ -correct_disp false
+ -diffusion_coefficient 0
+ -punch_cells 1-40
+ -punch_frequency 1
+ -print_cells 1-40
+ -print_frequency 1
+COPY cell 200 1-40
+COPY kinetics 200 1-40
+END
+# ---------------------------------------------------------------- V2: dispersividade 0.05 m
+USER_GRAPH 1
+ -detach
+END
+USER_PUNCH 1
+ -headings variante shift t_d x_centro_m x_face_m c_Fn_g_kgw c_anal_centro c_anal_face S_retido_g S_anal_discreto
+ -start
+ 10 IF DIST <= 0 THEN GOTO 1000
+ 20 alfa = 0.05
+ 30 lam = 2.0
+ 40 r = (1 - SQRT(1 + 4 * alfa * lam)) / (2 * alfa)
+ 50 amp = 0.1 / (1 - alfa * r)
+ 60 PUNCH 2, STEP_NO, STEP_NO * 0.05, DIST, CELL_NO * 0.05, TOT("Fn"), amp * EXP(r * DIST), amp * EXP(r * CELL_NO * 0.05), KIN("Fines_ret"), 0
+ 1000 REM fim
+ -end
+USER_GRAPH 2 F3 - filtracao com dispersao (V2)
+ -headings c_PHREEQC c_regime_analitico
+ -chart_title "F3 V2 (alfa = 0.05 m): perfil em 2 PV contra o regime permanente analitico"
+ -axis_titles "Distancia, m" "Finos moveis c, g/kgw"
+ -axis_scale x_axis 0 2
+ -plot_concentration_vs x
+ -start
+ 10 IF DIST <= 0 OR STEP_NO <> 80 THEN GOTO 100
+ 20 alfa = 0.05
+ 30 lam = 2.0
+ 40 r = (1 - SQRT(1 + 4 * alfa * lam)) / (2 * alfa)
+ 50 PLOT_XY DIST, TOT("Fn"), color = Blue, symbol = Circle, symbol_size = 5, line_width = 0
+ 60 PLOT_XY DIST, 0.1 / (1 - alfa * r) * EXP(r * DIST), color = Black, symbol = None, line_width = 2
+ 100 REM fim
+ -end
+TRANSPORT
+ -dispersivities 40*0.05
+ -diffusion_coefficient 0
+END

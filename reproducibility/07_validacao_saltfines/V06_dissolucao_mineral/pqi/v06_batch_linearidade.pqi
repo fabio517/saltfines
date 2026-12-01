@@ -1,0 +1,69 @@
+# V06 linearidade: Ca em sistema fechado (calcita) contra a fracao do CO2 total dissolvido
+# Gerado por V06_dissolucao_mineral/gera_pqi.py (nao editar a mao)
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+SOLUTION 100
+ units mol/kgw
+ temp 50.0
+ pressure 150.0
+ pH 7.0
+ Na 2.5568
+ Cl 2.5568
+END
+# fracao 0.07 do CO2 total saturado (0.05649072 mol/kgw)
+USE solution 100
+REACTION 1
+ CO2 1
+ 0.05649072 moles
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+SELECTED_OUTPUT 1
+ -file v06_batch_linearidade.sel
+ -reset false
+ -high_precision true
+ -simulation true
+ -state true
+USER_PUNCH 1
+ -headings frac c4 ca ph rho vol aw
+ -start
+ 10 PUNCH 0.070000, TOT("C(4)"), TOT("Ca"), -LA("H+"), RHO, SOLN_VOL, ACT("H2O")
+ -end
+END
+# fracao 0.25 do CO2 total saturado (0.20175257 mol/kgw)
+USE solution 100
+REACTION 1
+ CO2 1
+ 0.20175257 moles
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+USER_PUNCH 1
+ -headings frac c4 ca ph rho vol aw
+ -start
+ 10 PUNCH 0.250000, TOT("C(4)"), TOT("Ca"), -LA("H+"), RHO, SOLN_VOL, ACT("H2O")
+ -end
+END
+# fracao 0.5 do CO2 total saturado (0.40350513 mol/kgw)
+USE solution 100
+REACTION 1
+ CO2 1
+ 0.40350513 moles
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+USER_PUNCH 1
+ -headings frac c4 ca ph rho vol aw
+ -start
+ 10 PUNCH 0.500000, TOT("C(4)"), TOT("Ca"), -LA("H+"), RHO, SOLN_VOL, ACT("H2O")
+ -end
+END
+# fracao 1.0 do CO2 total saturado (0.80701027 mol/kgw)
+USE solution 100
+REACTION 1
+ CO2 1
+ 0.80701027 moles
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+USER_PUNCH 1
+ -headings frac c4 ca ph rho vol aw
+ -start
+ 10 PUNCH 1.000000, TOT("C(4)"), TOT("Ca"), -LA("H+"), RHO, SOLN_VOL, ACT("H2O")
+ -end
+END

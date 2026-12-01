@@ -1,0 +1,72 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE V08 pre: cimento (calcita) na chegada do CO2 e na secagem de uma celula de salmoura imovel
+#====================================================================================================
+# ID: pre   (V08_cimento_secagem; gerado por gera_pqi.py - nao edite a mao)
+# OBJETIVO: dn_bruto (calcita dissolvida na chegada do CO2), dn_liq (saldo apos secar a 99 %) e o saldo
+#   previsto pela alcalinidade, +ALK0*W0/2 (B4/D4 da bateria), em 1 kgw de salmoura residual imovel.
+# CENARIO: 60 C, 148.04 atm, NaCl 2 mol/kgw, pitzer.dat. Calcita n0 = 23.8 mol/kgw.
+# COLUNAS (USER_PUNCH): sim = numero da simulacao; rxn = mol de CO2 do pacote (0 fora dos pacotes);
+#   W = kg de agua; aw; ph; alk = ALK (eq/kgw); ca = TOT(Ca) (mol/kgw); c4 = TOT(C(4)) (mol/kgw);
+#   cal = EQUI(Calcite) (mol); hal = EQUI(Halite) (mol); vol = SOLN_VOL (cm3); yh2o = fracao molar de H2O no gas.
+#====================================================================================================
+KNOBS
+ -iterations 800
+ -step_size 10
+ -diagonal_scale true
+SELECTED_OUTPUT 1
+ -file pre.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings sim rxn W aw ph alk ca c4 cal hal vol yh2o
+ -start
+ 10 ng = GAS("CO2(g)") + GAS("H2O(g)")
+ 20 y = 0
+ 30 IF ng > 0 THEN y = GAS("H2O(g)") / ng
+ 40 PUNCH SIM_NO, RXN, TOT("water"), ACT("H2O"), -LA("H+"), ALK, TOT("Ca"), TOT("C(4)")
+ 50 PUNCH EQUI("Calcite"), EQUI("Halite"), SOLN_VOL, y
+ -end
+# ---- sim 1: formacao (salmoura em equilibrio com calcita e CO2(g) SI = -1) ----
+SOLUTION 1 formacao
+ units mol/kgw
+ temp 60
+ pressure 148.04
+ pH 7.0 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 0.001
+EQUILIBRIUM_PHASES 1
+ CO2(g) -1.0 10
+ Calcite 0 23.8
+SAVE solution 1
+END
+# ---- sim 2: chegada do CO2 (SI = log10 P), calcita e halita ----
+USE solution 1
+EQUILIBRIUM_PHASES 2
+ CO2(g) 2.170379 50
+ Calcite 0 23.8
+ Halite 0 0
+SAVE solution 2
+END
+# ---- sim 3: estado de partida da secagem (ja em equilibrio; calcita n0 = referencia desde a chegada) ----
+USE solution 2
+EQUILIBRIUM_PHASES 3
+ Calcite 0 23.8
+ Halite 0 0
+SAVE solution 3
+SAVE equilibrium_phases 3
+END
+USE solution 3
+USE equilibrium_phases 3
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 20 moles
+SAVE solution 3
+SAVE equilibrium_phases 3
+END

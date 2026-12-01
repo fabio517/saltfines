@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "checagem_pqi",
+  "data": "2026-10-07T17:35:17",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "A1_solubilidade_CO2_60C.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/A1_solubilidade_CO2_60C.pqi  (CRLF: nao)"
+  },
+  "A2_solubilidade_halita.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/A2_solubilidade_halita.pqi  (CRLF: nao)"
+  },
+  "m3_01_co2_pitzer_60C_148p04atm_ponte_bateria.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/m3_01_co2_pitzer_60C_148p04atm_ponte_bateria.pqi  (CRLF: nao)"
+  },
+  "m3_03_gas_umido_pitzer_60C_148p04atm_ponte_bateria.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/m3_03_gas_umido_pitzer_60C_148p04atm_ponte_bateria.pqi  (CRLF: nao)"
+  },
+  "v01_ancoras_50C_148p04atm.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/v01_ancoras_50C_148p04atm.pqi  (CRLF: nao)"
+  },
+  "v01_ancoras_50C_150atm.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/v01_ancoras_50C_150atm.pqi  (CRLF: nao)"
+  },
+  "v01_ancoras_phreeqcdat_50C_148p04atm.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/v01_ancoras_phreeqcdat_50C_148p04atm.pqi  (CRLF: nao)"
+  },
+  "v01_ancoras_phreeqcdat_50C_150atm.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/v01_ancoras_phreeqcdat_50C_150atm.pqi  (CRLF: nao)"
+  },
+  "v01_caminho_101passos.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/v01_caminho_101passos.pqi  (CRLF: nao)"
+  },
+  "v01_caminho_dm0p025.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/v01_caminho_dm0p025.pqi  (CRLF: nao)"
+  },
+  "v01_caminho_dm0p100.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/v01_caminho_dm0p100.pqi  (CRLF: nao)"
+  }
+ }
+}

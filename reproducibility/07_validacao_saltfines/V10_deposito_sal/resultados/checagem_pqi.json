@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "teste": "V10_deposito_sal",
+  "nome": "checagem_pqi",
+  "data": "2026-10-07T18:26:04",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V10_deposito_sal/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "v10_teto_50C.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V10_deposito_sal/pqi/v10_teto_50C.pqi  (CRLF: nao)"
+  }
+ }
+}

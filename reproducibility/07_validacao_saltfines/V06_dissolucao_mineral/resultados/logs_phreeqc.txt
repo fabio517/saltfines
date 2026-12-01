@@ -1,0 +1,11 @@
+C2_frente_calcita_eq_acelerada         1000 linhas      6.5 s  WARNING=1
+C2_frente_calcita_eq                    500 linhas     12.2 s  WARNING=1
+v06_C2_50C_N200_2sims                 27200 linhas    196.9 s  WARNING=1
+v06_batch_linearidade                     4 linhas      0.0 s  WARNING=1
+v06_C2_50C_lin25_N100_a0               6800 linhas      7.4 s  WARNING=1
+v06_C2_50C_N200_adx                   13600 linhas    112.5 s  WARNING=1
+v06_C2_50C_N100_adx                    6800 linhas     33.5 s  WARNING=1
+v06_C2_50C_N100_a0                     6800 linhas      4.2 s  WARNING=1
+v06_C2_50C_N200_a0                    13600 linhas     15.8 s  WARNING=1
+v06_C2_50C_N050_adx                    3400 linhas      7.6 s  WARNING=1
+v06_C2_50C_N050_a0                     3400 linhas      1.2 s  WARNING=1

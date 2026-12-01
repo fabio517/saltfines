@@ -1,0 +1,2 @@
+{"nota": "Repeticoes em que o Newton esgotou (RuntimeError: Newton falhou com dt < dt_min) com o nivel de tolerancia indicado; t = instante da falha. Evidencia: logs fila_<nivel>.log.",
+ "B_S3": {"L13": {"t": 7.9225}, "L12": {"t": 8.2675}}}

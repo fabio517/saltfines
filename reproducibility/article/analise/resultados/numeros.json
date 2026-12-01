@@ -1,0 +1,2475 @@
+{
+ "BBacci": {
+  "bruto": 51.19568301193443,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.agrupado_sem_KC.B",
+  "texto": "51"
+ },
+ "BKamyabi": {
+  "bruto": 7216.666666666668,
+  "origem": "1000 x 0,01671 / sigmaKamyabi",
+  "texto": "7200"
+ },
+ "BMax": {
+  "bruto": 95.48733497505128,
+  "origem": "idem (maximo)",
+  "texto": "95"
+ },
+ "BMin": {
+  "bruto": 11.706042782505842,
+  "origem": "fechamentos.json: rostami.coeficiente_agrupado.{ent,sai}_sigma_medido e bacci...B_por_ciclo (minimo)",
+  "texto": "12"
+ },
+ "DeltaMax": {
+  "bruto": 0.005995031862150606,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.Delta_max",
+  "texto": "0.0060"
+ },
+ "DeltaMaxPoro": {
+  "bruto": 1.9983439540502022,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.Delta_max / phi_0",
+  "texto": "2"
+ },
+ "QporMetro": {
+  "bruto": 30030.573158014322,
+  "origem": "1 Mt/ano / rhoCO / 50 m, em m3/ano por metro",
+  "texto": "30031"
+ },
+ "SgChoque": {
+  "bruto": 0.24079851099999997,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.welge.S_g_choque",
+  "texto": "0.241"
+ },
+ "SlCristaliza": {
+  "bruto": 0.24870261095902618,
+  "origem": "estado_a_frente.S_l x omega/c_s: saturacao em que a salmoura a frente atinge c_s",
+  "texto": "0.25"
+ },
+ "SlFrente": {
+  "bruto": 0.5723856051345777,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.estado_a_frente.S_l",
+  "texto": "0.572"
+ },
+ "SlTangente": {
+  "bruto": 0.5730756555000001,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.frente_tangente.S_l",
+  "texto": "0.573"
+ },
+ "VmGas": {
+  "bruto": 65.70791047876,
+  "origem": "tempo_de_secagem.json: estados.TCB.Vm_gas",
+  "texto": "65.7"
+ },
+ "aguaDefeito": {
+  "bruto": 1.348273615051303,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.water_err",
+  "texto": "+1.3"
+ },
+ "aguaDefeitoAbs": {
+  "bruto": 1.348273615051303,
+  "origem": "|rodadas.VISC.water_err|",
+  "texto": "1.3"
+ },
+ "aguaFinos": {
+  "bruto": -0.7231403296221248,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.defeito_parcelas.finos_*",
+  "texto": "\\ensuremath{-}0.7"
+ },
+ "aguaInvDez": {
+  "bruto": -3.960024527200625,
+  "origem": "rodadas.vSA040.water_err",
+  "texto": "\\ensuremath{-}4.0"
+ },
+ "aguaPoroAberto": {
+  "bruto": 2.0345015250406036,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.defeito_parcelas.poro_aberto",
+  "texto": "+2.0"
+ },
+ "apA": {
+  "bruto": -3.2904893467580925,
+  "origem": "skin.json: pvi10.ajustado.linear.ap_a",
+  "texto": "\\ensuremath{-}3.29"
+ },
+ "apAGrad": {
+  "bruto": -3.3443546952542587,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.ap_a",
+  "texto": "\\ensuremath{-}3.34"
+ },
+ "apBfGrad": {
+  "bruto": 0.0017226875293999866,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.ap_b_f",
+  "texto": "\\ensuremath{1.7\\times10^{-3}}"
+ },
+ "apBfLin": {
+  "bruto": 0.002689973468599272,
+  "origem": "skin.json: pvi10.ajustado.linear.ap_b_f",
+  "texto": "\\ensuremath{2.7\\times10^{-3}}"
+ },
+ "apBfVol": {
+  "bruto": 0.0017880463189923206,
+  "origem": "skin.json: pvi10.ajustado.volume.ap_b_f",
+  "texto": "\\ensuremath{1.8\\times10^{-3}}"
+ },
+ "apBsGrad": {
+  "bruto": 0.008015226267603322,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.ap_b_s",
+  "texto": "\\ensuremath{8.0\\times10^{-3}}"
+ },
+ "apBsLin": {
+  "bruto": 0.0039011611914890453,
+  "origem": "skin.json: pvi10.ajustado.linear.ap_b_s",
+  "texto": "\\ensuremath{3.9\\times10^{-3}}"
+ },
+ "apBsVol": {
+  "bruto": 0.008511250538654806,
+  "origem": "skin.json: pvi10.ajustado.volume.ap_b_s",
+  "texto": "\\ensuremath{8.5\\times10^{-3}}"
+ },
+ "atenuacaoLitLin": {
+  "bruto": 0.2589570639568619,
+  "origem": "idem dano_em_s_ap / s",
+  "texto": "0.26"
+ },
+ "atenuacaoLitVol": {
+  "bruto": 0.2452188654272124,
+  "origem": "idem dano_em_s_ap / s",
+  "texto": "0.25"
+ },
+ "betaBacci": {
+  "bruto": 15.139292615165857,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_mais_beta.beta_s",
+  "texto": "15.1"
+ },
+ "betaConjMedido": {
+  "bruto": 4.135422762314864,
+  "origem": "fechamentos.json: rostami.fechamento_direto_sigma_medido.ajuste_conjunto_beta_s",
+  "texto": "4.1"
+ },
+ "betaConjPoro": {
+  "bruto": 2.052528066892527,
+  "origem": "fechamentos.json: rostami.incerteza_do_porosimetro.conjunto_linear.beta",
+  "texto": "2.1"
+ },
+ "betaConjPoroDp": {
+  "bruto": 4.371166358914914,
+  "origem": "fechamentos.json: rostami.incerteza_do_porosimetro.conjunto_linear.dp",
+  "texto": "4.4"
+ },
+ "betaDoisPlugues": {
+  "bruto": 8.931700357573256,
+  "origem": "fechamentos.json: rostami.dois_plugues_sigma_modelo.beta_s",
+  "texto": "8.9"
+ },
+ "betaDphi": {
+  "bruto": 3.2594689374547756,
+  "origem": "fechamentos.json: rostami.estimativas_estruturais.dphi_medido_composto",
+  "texto": "3.3"
+ },
+ "betaEntDp": {
+  "bruto": 6.016248565686068,
+  "origem": "fechamentos.json: rostami.incerteza_do_porosimetro.ent.linear.dp",
+  "texto": "6.0"
+ },
+ "betaEntFaixaMax": {
+  "bruto": 48.66438098100508,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_beta_ent[1]",
+  "texto": "49"
+ },
+ "betaEntFaixaMin": {
+  "bruto": 3.965541547442793,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_beta_ent[0]",
+  "texto": "4"
+ },
+ "betaEntLimpeza": {
+  "bruto": 11.704823618532446,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.ent.beta_s_ref_inicial.solidos_removidos_na_limpeza",
+  "texto": "12"
+ },
+ "betaEntMedido": {
+  "bruto": 7.18743956734728,
+  "origem": "fechamentos.json: rostami.fechamento_direto_sigma_medido.beta_s_implicito.ent",
+  "texto": "7.2"
+ },
+ "betaEstMax": {
+  "bruto": 16.643220943417738,
+  "origem": "idem",
+  "texto": "17"
+ },
+ "betaEstMin": {
+  "bruto": 3.2594689374547756,
+  "origem": "fechamentos.json: rostami.envelope_estrutural",
+  "texto": "3"
+ },
+ "betaLimpo": {
+  "bruto": 6.49565473389129,
+  "origem": "fechamentos.json: rostami.estimativas_estruturais.referencia_limpa",
+  "texto": "6.5"
+ },
+ "betaNdois": {
+  "bruto": 13.956721095714535,
+  "origem": "fechamentos.json: rostami.estimativas_estruturais.n_2",
+  "texto": "14.0"
+ },
+ "betaNquatro": {
+  "bruto": 5.122124092566876,
+  "origem": "fechamentos.json: rostami.estimativas_estruturais.n_4",
+  "texto": "5.1"
+ },
+ "betaS": {
+  "bruto": 9.445039518784661,
+  "origem": "fechamentos.json: rostami.beta_s_publicado",
+  "texto": "9.4"
+ },
+ "betaSDados": {
+  "bruto": 50.0,
+  "origem": "limite superior arredondado da faixa dos dados: fechamentos.json: rostami.medidas_do_sal.faixa_beta_ent[1] arredondado a dezena (macro betaEntFaixaMax = 49)",
+  "texto": "50"
+ },
+ "betaSaiDp": {
+  "bruto": 6.361734846382262,
+  "origem": "fechamentos.json: rostami.incerteza_do_porosimetro.sai.linear.dp",
+  "texto": "6.4"
+ },
+ "betaSaiFaixaMax": {
+  "bruto": 4.842934605708117,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_beta_sai[1]",
+  "texto": "5"
+ },
+ "betaSaiFaixaMin": {
+  "bruto": -4.764009080072356,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_beta_sai[0]",
+  "texto": "\\ensuremath{-}5"
+ },
+ "betaSaiLimpeza": {
+  "bruto": -4.125946721644081,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.sai.beta_s_ref_inicial.solidos_removidos_na_limpeza",
+  "texto": "\\ensuremath{-}4"
+ },
+ "betaSaiMedido": {
+  "bruto": -3.6890668492338974,
+  "origem": "fechamentos.json: rostami.fechamento_direto_sigma_medido.beta_s_implicito.sai",
+  "texto": "\\ensuremath{-}3.7"
+ },
+ "betaSoNaCl": {
+  "bruto": 16.643220943417738,
+  "origem": "fechamentos.json: rostami.estimativas_estruturais.so_NaCl",
+  "texto": "16.6"
+ },
+ "betaSsup": {
+  "bruto": 21.513600997313645,
+  "origem": "08/ajuste.json: beta_a.incerteza.p97.5",
+  "texto": "21.5"
+ },
+ "betaSwrMax": {
+  "bruto": 13.010848690565295,
+  "origem": "idem",
+  "texto": "13.0"
+ },
+ "betaSwrMin": {
+  "bruto": 6.742045324201189,
+  "origem": "fechamentos.json: rostami.estimativas_estruturais.S_wr_*",
+  "texto": "6.7"
+ },
+ "caBase": {
+  "bruto": 2.35,
+  "origem": "mrst.json: capilar_base.Ca (P.Ca de base_2p35.mat)",
+  "texto": "2.35"
+ },
+ "caExemplo": {
+  "bruto": 2.3181683337741066,
+  "origem": "Q mu_g / (4 pi h k Pc0): Q/h = QporMetro, mu_g = 0,060 mPa s, k = 1e-13 m2, Pc0 = 19,6 kPa",
+  "texto": "2.3"
+ },
+ "capCelBaseDuasMil": {
+  "bruto": 10.59771031678179,
+  "origem": "mrst.json: capilar_base.malha.2p35.amostras[1,5 VP].sal_primeira_celula_N2000",
+  "texto": "11"
+ },
+ "capCelBaseMil": {
+  "bruto": 8.0631542071361,
+  "origem": "mrst.json: capilar_base.malha.2p35.amostras[1,5 VP].sal_primeira_celula_N1000",
+  "texto": "8"
+ },
+ "capCelMeioDuasMil": {
+  "bruto": 36.95572768238263,
+  "origem": "mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].sal_primeira_celula_N2000",
+  "texto": "37"
+ },
+ "capCelMeioMil": {
+  "bruto": 23.179178469466557,
+  "origem": "mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].sal_primeira_celula_N1000",
+  "texto": "23"
+ },
+ "capCelTresDecDuasMil": {
+  "bruto": 73.67051072254601,
+  "origem": "mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].sal_primeira_celula_N2000",
+  "texto": "74"
+ },
+ "capCelTresDecMil": {
+  "bruto": 44.83403665740074,
+  "origem": "mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].sal_primeira_celula_N1000",
+  "texto": "45"
+ },
+ "capCincoPct": {
+  "bruto": 0.962023702626813,
+  "origem": "mrst.json: capilar_base.Ca_correcao_5pct (interpolacao em ln Ca, de 2,35 a 0,3)",
+  "texto": "0.96"
+ },
+ "capCmBase": {
+  "bruto": 0.042387018001988234,
+  "origem": "mrst.json: capilar_base.rodadas.2p35.sal_1cm (fracao do poro, dez primeiras celulas)",
+  "texto": "0.042"
+ },
+ "capCmDoisDec": {
+  "bruto": 0.1910167616036973,
+  "origem": "mrst.json: capilar_base.rodadas.0p2.sal_1cm (fracao do poro, dez primeiras celulas)",
+  "texto": "0.191"
+ },
+ "capCmInf": {
+  "bruto": 0.0366545116973994,
+  "origem": "mrst.json: capilar_base.rodadas.inf.sal_1cm (fracao do poro, dez primeiras celulas)",
+  "texto": "0.037"
+ },
+ "capCmMeio": {
+  "bruto": 0.06832819586667206,
+  "origem": "mrst.json: capilar_base.rodadas.0p5.sal_1cm (fracao do poro, dez primeiras celulas)",
+  "texto": "0.068"
+ },
+ "capCmTresDec": {
+  "bruto": 0.10520265159804991,
+  "origem": "mrst.json: capilar_base.rodadas.0p3.sal_1cm (fracao do poro, dez primeiras celulas)",
+  "texto": "0.105"
+ },
+ "capDezPct": {
+  "bruto": 0.7012765351894891,
+  "origem": "mrst.json: capilar_base.Ca_correcao_10pct (interpolacao em ln Ca, de 2,35 a 0,3; um algarismo: em 0,5 a malha fina da 3 a 4 % mais)",
+  "texto": "0.7"
+ },
+ "capEspMeio": {
+  "bruto": 235.0,
+  "origem": "mrst.json: capilar_base.espessura_Ca_0p5_m",
+  "texto": "235"
+ },
+ "capEspUm": {
+  "bruto": 117.5,
+  "origem": "mrst.json: capilar_base.espessura_Ca_1_m = 50 m x Ca/1",
+  "texto": "118"
+ },
+ "capLarguraDuasMil": {
+  "bruto": 0.461579027839526,
+  "origem": "mrst.json: capilar_base.malha.2p35.amostras[].largura_primeira_celula_mm_N2000",
+  "texto": "0.46"
+ },
+ "capLarguraMil": {
+  "bruto": 0.9252886076684536,
+  "origem": "mrst.json: capilar_base.malha.2p35.amostras[].largura_primeira_celula_mm_N1000",
+  "texto": "0.93"
+ },
+ "capMalhaBase": {
+  "bruto": 0.3796209109766302,
+  "origem": "mrst.json: capilar_base.malha_dif_razao_s_pct_por_Ca.2p35",
+  "texto": "0.4"
+ },
+ "capMalhaCm": {
+  "bruto": 2.0785404521899364,
+  "origem": "mrst.json: capilar_base.malha_dif_max_volumetricas_pct.sal_1cm",
+  "texto": "2"
+ },
+ "capMalhaMeioDuasMil": {
+  "bruto": 20.420985780600674,
+  "origem": "mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].s_sobre_inf_N2000 - 1",
+  "texto": "20"
+ },
+ "capMalhaMeioMax": {
+  "bruto": 3.5618424312946706,
+  "origem": "mrst.json: capilar_base.malha.0p5.dif_s_sinal_pct (maximo)",
+  "texto": "4"
+ },
+ "capMalhaMeioMil": {
+  "bruto": 17.208516862860957,
+  "origem": "mrst.json: capilar_base.malha.0p5.amostras[1,5 VP].s_sobre_inf_N1000 - 1",
+  "texto": "17"
+ },
+ "capMalhaMeioMin": {
+  "bruto": 2.6062339512997967,
+  "origem": "mrst.json: capilar_base.malha.0p5.dif_s_sinal_pct (minimo)",
+  "texto": "3"
+ },
+ "capMalhaMm": {
+  "bruto": 6.1487782005847595,
+  "origem": "mrst.json: capilar_base.malha_dif_max_volumetricas_pct.sal_1mm",
+  "texto": "6"
+ },
+ "capMalhaPat": {
+  "bruto": 0.7808525521017406,
+  "origem": "mrst.json: capilar_base.malha_dif_max_volumetricas_pct.patamar",
+  "texto": "0.8"
+ },
+ "capMalhaRD": {
+  "bruto": 0.4052089037380524,
+  "origem": "mrst.json: capilar_base.malha_dif_max_volumetricas_pct.r_D",
+  "texto": "0.4"
+ },
+ "capMalhaTresDuasMil": {
+  "bruto": 3.9323471422049114,
+  "origem": "mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].s_sobre_inf_N2000",
+  "texto": "3.9"
+ },
+ "capMalhaTresMil": {
+  "bruto": 1.6436469145188528,
+  "origem": "mrst.json: capilar_base.malha.0p3.amostras[1,5 VP].s_sobre_inf_N1000",
+  "texto": "1.6"
+ },
+ "capMalhaUm": {
+  "bruto": 0.2919863963625202,
+  "origem": "mrst.json: capilar_base.malha_dif_razao_s_pct_por_Ca.1",
+  "texto": "0.3"
+ },
+ "capMmBase": {
+  "bruto": 8.0631542071361,
+  "origem": "mrst.json: capilar_base.rodadas.2p35.sal_1mm (fracao do poro, primeira celula)",
+  "texto": "8"
+ },
+ "capMmDoisDec": {
+  "bruto": 92.88846195104948,
+  "origem": "mrst.json: capilar_base.rodadas.0p2.sal_1mm (fracao do poro, primeira celula)",
+  "texto": "93"
+ },
+ "capMmInf": {
+  "bruto": 4.052280711661318,
+  "origem": "mrst.json: capilar_base.rodadas.inf.sal_1mm (fracao do poro, primeira celula)",
+  "texto": "4"
+ },
+ "capMmMeio": {
+  "bruto": 23.179178469466557,
+  "origem": "mrst.json: capilar_base.rodadas.0p5.sal_1mm (fracao do poro, primeira celula)",
+  "texto": "23"
+ },
+ "capMmTresDec": {
+  "bruto": 44.83403665740074,
+  "origem": "mrst.json: capilar_base.rodadas.0p3.sal_1mm (fracao do poro, primeira celula)",
+  "texto": "45"
+ },
+ "capPatDoisDec": {
+  "bruto": 1.778119748520792,
+  "origem": "mrst.json: capilar_base.rodadas.0p2.C30_local_sobre_inf",
+  "texto": "1.78"
+ },
+ "capPatTresDec": {
+  "bruto": 1.29409698059153,
+  "origem": "mrst.json: capilar_base.rodadas.0p3.C30_local_sobre_inf",
+  "texto": "1.29"
+ },
+ "capPisoFracao": {
+  "bruto": 83.96430703135852,
+  "origem": "mrst.json: capilar_base.piso_Ca_0p2.fracao_do_skin_no_piso",
+  "texto": "84"
+ },
+ "capPisoK": {
+  "bruto": 0.0012214729464176532,
+  "origem": "mrst.json: capilar_base.piso_Ca_0p2.k_k0_min (k/k0 no piso phi_min/phi_0 = 0,2)",
+  "texto": "\\ensuremath{1.2\\times10^{-3}}"
+ },
+ "capPrimeiroCm": {
+  "bruto": 50.0794650162673,
+  "origem": "mrst.json: capilar_base.fracao_do_aumento_do_skin_no_primeiro_cm",
+  "texto": "50"
+ },
+ "capPsiD": {
+  "bruto": 51020.4081632653,
+  "origem": "mrst.json: capilar_base.psi_d = Pcd/Pc0",
+  "texto": "51020"
+ },
+ "capRExt": {
+  "bruto": 1000.0,
+  "origem": "mrst.json: capilar_base.r_ext_m",
+  "texto": "1000"
+ },
+ "capRaioDoisDec": {
+  "bruto": 24.994441121460987,
+  "origem": "mrst.json: capilar_base.1 - rodadas.0p2.r_D_sobre_inf",
+  "texto": "25"
+ },
+ "capRaioPct": {
+  "bruto": 0.3875604835591795,
+  "origem": "mrst.json: capilar_base.1 - rodadas.2p35.r_D_sobre_inf",
+  "texto": "0.4"
+ },
+ "capRaioTresDec": {
+  "bruto": 12.103351178131682,
+  "origem": "mrst.json: capilar_base.1 - rodadas.0p3.r_D_sobre_inf",
+  "texto": "12"
+ },
+ "capSBase": {
+  "bruto": 0.778456354657127,
+  "origem": "mrst.json: capilar_base.rodadas.2p35.s",
+  "texto": "0.778"
+ },
+ "capSDoisDec": {
+  "bruto": 8.969460388668665,
+  "origem": "mrst.json: capilar_base.rodadas.0p2.s (entupimento)",
+  "texto": "8.97"
+ },
+ "capSInf": {
+  "bruto": 0.7681668760588514,
+  "origem": "mrst.json: capilar_base.rodadas.inf.s",
+  "texto": "0.768"
+ },
+ "capSPctBase": {
+  "bruto": 1.3394848071381027,
+  "origem": "mrst.json: capilar_base.rodadas.2p35.s_sobre_inf - 1",
+  "texto": "1.3"
+ },
+ "capSPctMeio": {
+  "bruto": 15.350440137094878,
+  "origem": "mrst.json: capilar_base.rodadas.0p5.s_sobre_inf - 1",
+  "texto": "15"
+ },
+ "capSPctTresDec": {
+  "bruto": 54.64415925919566,
+  "origem": "mrst.json: capilar_base.rodadas.0p3.s_sobre_inf - 1",
+  "texto": "55"
+ },
+ "capSPctUm": {
+  "bruto": 4.387667134373618,
+  "origem": "mrst.json: capilar_base.rodadas.1.s_sobre_inf - 1",
+  "texto": "4.4"
+ },
+ "capSTresDec": {
+  "bruto": 1.1879252071888382,
+  "origem": "mrst.json: capilar_base.rodadas.0p3.s (depende da malha)",
+  "texto": "1.19"
+ },
+ "capSapBase": {
+  "bruto": -3.2343474442328826,
+  "origem": "mrst.json: capilar_base.rodadas.2p35.s_ap_pressao",
+  "texto": "\\ensuremath{-}3.234"
+ },
+ "capSapBaseArr": {
+  "bruto": -3.2343474442328826,
+  "origem": "mrst.json: capilar_base.rodadas.2p35.s_ap_pressao (macro capSapBase)",
+  "texto": "\\ensuremath{-}3.23"
+ },
+ "capSapDoisDec": {
+  "bruto": -1.2487429348086543,
+  "origem": "mrst.json: capilar_base.rodadas.0p2.s_ap_pressao (uma so rodada)",
+  "texto": "\\ensuremath{-}1.25"
+ },
+ "capSapInf": {
+  "bruto": -3.2500118060491205,
+  "origem": "mrst.json: capilar_base.rodadas.inf.s_ap_pressao",
+  "texto": "\\ensuremath{-}3.250"
+ },
+ "capWebbNove": {
+  "bruto": 1.7656564754882087,
+  "origem": "mrst.json: capilar_base.sensibilidades_pvi4.referencia_Ca2p35.s_sobre_inf - 1",
+  "texto": "1.8"
+ },
+ "capWebbOito": {
+  "bruto": 1.0767613617924,
+  "origem": "mrst.json: capilar_base.sensibilidades_pvi4.Pcd_1e8.s_sobre_inf - 1",
+  "texto": "1.1"
+ },
+ "capWebbPcd": {
+  "bruto": 8.999808809883469,
+  "origem": "mrst.json: capilar_base.Pcd_Pa (expoente de 10)",
+  "texto": "9"
+ },
+ "capturaComSal": {
+  "bruto": 0.03014552852877175,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.captura_de_finos_em_celulas_com_sal",
+  "texto": "\\ensuremath{3\\times10^{-2}}"
+ },
+ "ce": {
+  "bruto": 0.0011719917970174425,
+  "origem": "tempo_de_secagem.json: estados.TCB.c_e",
+  "texto": "0.00117"
+ },
+ "cfPulso": {
+  "bruto": 0.003702211665332385,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.c_f_pulso",
+  "texto": "0.0037"
+ },
+ "cg": {
+  "bruto": 0.02630219901331243,
+  "origem": "tempo_de_secagem.json: estados.TCB.c_g",
+  "texto": "0.0263"
+ },
+ "cgDeficit": {
+  "bruto": 46.32561548723033,
+  "origem": "tempo_de_secagem.json: estados.TCB.c_g e c_g_base_densidade_do_gas",
+  "texto": "46"
+ },
+ "cgGas": {
+  "bruto": 0.04900326152236525,
+  "origem": "tempo_de_secagem.json: estados.TCB.c_g_base_densidade_do_gas",
+  "texto": "0.049"
+ },
+ "cgKMmax": {
+  "bruto": 0.04435291683766844,
+  "origem": "idem",
+  "texto": "0.044"
+ },
+ "cgKMmin": {
+  "bruto": 0.042751515006953594,
+  "origem": "tempo_de_secagem.json: estados.KM_*.c_g_base_densidade_do_gas",
+  "texto": "0.043"
+ },
+ "chegadaChoque": {
+  "bruto": 0.3000873633946103,
+  "origem": "100 / v_choque_simulada",
+  "texto": "0.30"
+ },
+ "chiMedido": {
+  "bruto": 2.8157134675992115,
+  "origem": "fechamentos.json: rostami.fechamento_direto_sigma_medido.chi2_min",
+  "texto": "2.8"
+ },
+ "chiPlugues": {
+  "bruto": 11.200411341741965,
+  "origem": "fechamentos.json: rostami.dois_plugues_sigma_modelo.chi2_min",
+  "texto": "11.2"
+ },
+ "convDt": {
+  "bruto": 0.07406380627719145,
+  "origem": "s: caso base contra vDT0005 (maior dos dois mapas)",
+  "texto": "0.07"
+ },
+ "convSLin": {
+  "bruto": 0.06960869911823986,
+  "origem": "s linear: idem",
+  "texto": "0.07"
+ },
+ "convSVol": {
+  "bruto": 1.5967098075661879,
+  "origem": "s volume: idem",
+  "texto": "1.6"
+ },
+ "convSigma": {
+  "bruto": 0.04032447545132545,
+  "origem": "sigma_s_patamar: idem",
+  "texto": "0.04"
+ },
+ "convVD": {
+  "bruto": 0.6525429615351408,
+  "origem": "v_D_7a10: caso base contra vN2000",
+  "texto": "0.7"
+ },
+ "convXD": {
+  "bruto": 0.8295694175028512,
+  "origem": "x_D: caso base contra vN2000",
+  "texto": "0.8"
+ },
+ "cortesGMax": {
+  "bruto": 155,
+  "origem": "idem, maximo",
+  "texto": "155"
+ },
+ "cortesGMin": {
+  "bruto": 32,
+  "origem": "rodadas.vG*.cortes, minimo das cinco rodadas em malha uniforme em ln r",
+  "texto": "32"
+ },
+ "courant": {
+  "bruto": 2.2215752743643864,
+  "origem": "v_choque_simulada / 30 x dt_max / dx",
+  "texto": "2.2"
+ },
+ "cs": {
+  "bruto": 0.1441043664854804,
+  "origem": "tempo_de_secagem.json: estados.TCB.c_s",
+  "texto": "0.1441"
+ },
+ "cw": {
+  "bruto": 0.0015587918200960975,
+  "origem": "tempo_de_secagem.json: estados.TCB.c_w",
+  "texto": "0.00156"
+ },
+ "cwKMa": {
+  "bruto": 0.0014006518597923468,
+  "origem": "tempo_de_secagem.json: estados.KM_*.c_w",
+  "texto": "0.0014"
+ },
+ "cwKMb": {
+  "bruto": 0.0021962908315971605,
+  "origem": "tempo_de_secagem.json: estados.KM_*.c_w",
+  "texto": "0.0022"
+ },
+ "cwKMc": {
+  "bruto": 0.003451811754050395,
+  "origem": "tempo_de_secagem.json: estados.KM_*.c_w",
+  "texto": "0.0035"
+ },
+ "cwLab": {
+  "bruto": 2.7683512909334338e-05,
+  "origem": "tempo_de_secagem.json: estados.keykhosravi_22C_300psi.c_w",
+  "texto": "\\ensuremath{2.8\\times10^{-5}}"
+ },
+ "cwMrst": {
+  "bruto": 0.001634435767864694,
+  "origem": "mrst.json: termo.mrst_spycher_pruess.c_w (termo.json: TCB_saltVar1)",
+  "texto": "0.001634"
+ },
+ "cwMrstDif": {
+  "bruto": 4.85272932494174,
+  "origem": "mrst.json: termo.razao_c_w - 1",
+  "texto": "4.9"
+ },
+ "cwMrstSemIonDif": {
+  "bruto": 9.407227184095056,
+  "origem": "mrst.json: termo.razao_c_w_saltVar0 - 1 (opcao saltVar = 0)",
+  "texto": "9.4"
+ },
+ "cwPrempeh": {
+  "bruto": 0.009935080738159144,
+  "origem": "tempo_de_secagem.json: estados.prempeh_120C_400bar.c_w",
+  "texto": "0.0099"
+ },
+ "cwQuatro": {
+  "bruto": 0.0015587918200960975,
+  "origem": "tempo_de_secagem.json: estados.TCB.c_w (quatro algarismos, para as tabelas)",
+  "texto": "0.001559"
+ },
+ "cwRostami": {
+  "bruto": 0.0015817768219105561,
+  "origem": "tempo_de_secagem.json: estados.rostami_50C_160bar.c_w",
+  "texto": "0.00158"
+ },
+ "danoApGrad": {
+  "bruto": 0.19286950995126365,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.dano_em_s_ap",
+  "texto": "0.19"
+ },
+ "danoApKrgGrad": {
+  "bruto": 0.0649347308848065,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.dano_em_s_ap_krg_estendido",
+  "texto": "0.065"
+ },
+ "danoApKrgLin": {
+  "bruto": 0.03607990312301141,
+  "origem": "skin.json: pvi10.ajustado.linear.dano_em_s_ap_krg_estendido",
+  "texto": "0.036"
+ },
+ "danoApKrgVol": {
+  "bruto": 0.0691792384925276,
+  "origem": "skin.json: pvi10.ajustado.volume.dano_em_s_ap_krg_estendido",
+  "texto": "0.069"
+ },
+ "danoApLin": {
+  "bruto": 0.10557013982322191,
+  "origem": "skin.json: pvi10.ajustado.linear.dano_em_s_ap",
+  "texto": "0.11"
+ },
+ "danoApLitLin": {
+  "bruto": 35.319656590258596,
+  "origem": "idem .dano_em_s_ap",
+  "texto": "35.3"
+ },
+ "danoApLitVol": {
+  "bruto": 30.2605427510441,
+  "origem": "idem .dano_em_s_ap",
+  "texto": "30.3"
+ },
+ "danoApVol": {
+  "bruto": 0.20579962083495185,
+  "origem": "skin.json: pvi10.ajustado.volume.dano_em_s_ap",
+  "texto": "0.21"
+ },
+ "danoMax": {
+  "bruto": 0.2210983880969663,
+  "origem": "BMax x sigmaKamyabi",
+  "texto": "0.22"
+ },
+ "danoMin": {
+  "bruto": 0.027105031163372647,
+  "origem": "BMin x sigmaKamyabi",
+  "texto": "0.03"
+ },
+ "danoPorMassa": {
+  "bruto": 2.713373476978138,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.dano_por_unidade_de_massa_ent_sobre_sai",
+  "texto": "2.7"
+ },
+ "danoSeco": {
+  "bruto": 0.266939990166158,
+  "origem": "skin.json: frente_e_forma_fechada.k0_k_menos_1",
+  "texto": "0.27"
+ },
+ "degrauPVI": {
+  "bruto": 0.33307084537910964,
+  "origem": "dx / v_D_7a10",
+  "texto": "0.33"
+ },
+ "deltaSapDezBsGrad": {
+  "bruto": 0.08015226267603322,
+  "origem": "10 x skin_graduada.json: pvi10.ajustado.volume.ap_b_s",
+  "texto": "0.08"
+ },
+ "deltaSapDezBsLin": {
+  "bruto": 0.03901161191489046,
+  "origem": "10 x skin.json: pvi10.ajustado.linear.ap_b_s",
+  "texto": "0.039"
+ },
+ "deltaSapDezBsVol": {
+  "bruto": 0.08511250538654806,
+  "origem": "10 x skin.json: pvi10.ajustado.volume.ap_b_s",
+  "texto": "0.085"
+ },
+ "deltaSapMilBsGrad": {
+  "bruto": 8.015226267603321,
+  "origem": "1000 x skin_graduada.json: pvi10.ajustado.volume.ap_b_s",
+  "texto": "8.0"
+ },
+ "densidadeRemovida": {
+  "bruto": 2.0559829059828862,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.{ent,sai}.densidade_do_removido, media",
+  "texto": "2.1"
+ },
+ "desvioSerieMax": {
+  "bruto": 4.399996347721644,
+  "origem": "idem, maximo",
+  "texto": "4.4"
+ },
+ "desvioSerieMin": {
+  "bruto": 1.427179990330429,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.*.desvios_abaixo_do_medido, minimo dos quatro fechamentos de um parametro",
+  "texto": "1.4"
+ },
+ "diasDezPVI": {
+  "bruto": 11.46183888014608,
+  "origem": "10 pvAnel / (1 Mt/ano / rhoCO / 50 m)",
+  "texto": "11.5"
+ },
+ "dissGrad": {
+  "bruto": -0.13249593268718848,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_kc_dissolucao",
+  "texto": "\\ensuremath{-}0.13"
+ },
+ "dissLin": {
+  "bruto": -0.23620399087336505,
+  "origem": "skin.json: pvi10.ajustado.linear.s_kc_dissolucao",
+  "texto": "\\ensuremath{-}0.24"
+ },
+ "dissVol": {
+  "bruto": -0.13133842906822263,
+  "origem": "skin.json: pvi10.ajustado.volume.s_kc_dissolucao",
+  "texto": "\\ensuremath{-}0.13"
+ },
+ "dpComp": {
+  "bruto": [
+   0.031151293403094384,
+   0.043949050230220596
+  ],
+  "origem": "fechamentos.json: rostami.desvios.composto_abs_*",
+  "texto": "0.031--0.044"
+ },
+ "dpCompMax": {
+  "bruto": 0.043949050230220596,
+  "origem": "fechamentos.json: rostami.desvios.composto_abs_correlacionado",
+  "texto": "0.044"
+ },
+ "dpCompMin": {
+  "bruto": 0.031151293403094384,
+  "origem": "fechamentos.json: rostami.desvios.composto_abs_independente",
+  "texto": "0.031"
+ },
+ "dpPerdaPhiEnt": {
+  "bruto": 19.851023700845342,
+  "origem": "fechamentos.json: rostami.incerteza_do_porosimetro.ent.dp_relativo_da_perda",
+  "texto": "20"
+ },
+ "dpPerdaPhiSai": {
+  "bruto": 33.60604172941559,
+  "origem": "fechamentos.json: rostami.incerteza_do_porosimetro.sai.dp_relativo_da_perda",
+  "texto": "34"
+ },
+ "efeitoBlambda": {
+  "bruto": 0.31431388154397055,
+  "origem": "s: vBL00 contra o caso base (maior dos dois mapas)",
+  "texto": "0.3"
+ },
+ "efeitoTau": {
+  "bruto": 0.05945557374680277,
+  "origem": "s: vTS002 contra o caso base (maior dos dois mapas)",
+  "texto": "0.06"
+ },
+ "errFinos": {
+  "bruto": 2.178812685826873e-14,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.fines_err",
+  "texto": "\\ensuremath{2.2\\times10^{-14}}"
+ },
+ "errSal": {
+  "bruto": 4.848753029540412e-13,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.salt_err",
+  "texto": "\\ensuremath{4.8\\times10^{-13}}"
+ },
+ "finosGrad": {
+  "bruto": 0.2248032619046989,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_finos",
+  "texto": "0.22"
+ },
+ "finosLin": {
+  "bruto": 0.34039774107560783,
+  "origem": "skin.json: pvi10.ajustado.linear.s_finos",
+  "texto": "0.34"
+ },
+ "finosNaRegiaoSeca": {
+  "bruto": 3.014552852877175,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.fracao_dos_finos_retidos_na_regiao_seca",
+  "texto": "3"
+ },
+ "finosSAoito": {
+  "bruto": 0.449404632473066,
+  "origem": "rodadas.vSA008.volume.s_finos",
+  "texto": "0.45"
+ },
+ "finosSAquarenta": {
+  "bruto": 2.6629124443711527,
+  "origem": "rodadas.vSA040.volume.s_finos",
+  "texto": "2.7"
+ },
+ "finosSAum": {
+  "bruto": 0.08130060287533475,
+  "origem": "rodadas.vSA001.volume.s_finos",
+  "texto": "0.08"
+ },
+ "finosSensMax": {
+  "bruto": 0.5447218641393612,
+  "origem": "maximo, idem",
+  "texto": "0.54"
+ },
+ "finosSensMin": {
+  "bruto": 0.12962736302851552,
+  "origem": "minimo de volume.s_finos nas nove variacoes dos parametros dos finos",
+  "texto": "0.13"
+ },
+ "finosVol": {
+  "bruto": 0.2347686973471416,
+  "origem": "skin.json: pvi10.ajustado.volume.s_finos",
+  "texto": "0.23"
+ },
+ "fracDanoGrad": {
+  "bruto": 14.022324588668885,
+  "origem": "dano_em_s_ap / (ln(r_s/r_w) + s_ap), volume, malha graduada",
+  "texto": "14"
+ },
+ "fracDanoKrgGrad": {
+  "bruto": 7.9402177938690714,
+  "origem": "idem com k_rg estendido",
+  "texto": "8"
+ },
+ "fracDanoLin": {
+  "bruto": 7.474992315189039,
+  "origem": "dano_em_s_ap / (ln(r_s/r_w) + s_ap), linear",
+  "texto": "7"
+ },
+ "frenteInvDez": {
+  "bruto": 16.897886443160772,
+  "origem": "v_D_7a10: vSA040 contra o caso base",
+  "texto": "17"
+ },
+ "invFinosMax": {
+  "bruto": 0.005600171825432348,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.inventario_total_de_finos_max",
+  "texto": "0.0056"
+ },
+ "invFinosRazao": {
+  "bruto": 1.400042956358087,
+  "origem": "inventario_total_de_finos_max / sigma_ai",
+  "texto": "1.4"
+ },
+ "itDepois": {
+  "bruto": 2.0233333333333334,
+  "origem": "09/newton_VISC.json: depois_0.4_a_1.its_media",
+  "texto": "2"
+ },
+ "itDesl": {
+  "bruto": 12.759381898454746,
+  "origem": "09/newton_VISC.json: deslocamento_ate_0.3.its_media",
+  "texto": "13"
+ },
+ "jLin": {
+  "bruto": 0.34089477800733253,
+  "origem": "skin.json: pvi10.ajustado.linear.J_linear",
+  "texto": "0.341"
+ },
+ "jLinZero": {
+  "bruto": 0.34022954128013816,
+  "origem": "skin.json: pvi10.ajustado.linear.J_linear_sem_dano",
+  "texto": "0.340"
+ },
+ "kBaseMd": {
+  "bruto": 99.99999662750012,
+  "origem": "mrst.json: capilar_base.k0_mD",
+  "texto": "100"
+ },
+ "kComp": {
+  "bruto": 0.7769167861124295,
+  "origem": "fechamentos.json: rostami.medido.k_comp",
+  "texto": "0.777"
+ },
+ "kCompLimpo": {
+  "bruto": 0.7997426446123522,
+  "origem": "fechamentos.json: rostami.medido.k_comp_ref_limpo",
+  "texto": "0.800"
+ },
+ "kEnt": {
+  "bruto": 0.6832922435046463,
+  "origem": "fechamentos.json: rostami.medido.k_ent",
+  "texto": "0.683"
+ },
+ "kEntLimpo": {
+  "bruto": 0.7201199200532978,
+  "origem": "fechamentos.json: rostami.medido.k_ent_ref_limpo",
+  "texto": "0.720"
+ },
+ "kEntMod": {
+  "bruto": 0.7776450560043774,
+  "origem": "08/ajuste.json: rostami.central.k_ent",
+  "texto": "0.778"
+ },
+ "kGasImpl": {
+  "bruto": 0.3198003947740856,
+  "origem": "rostami_gas.json: como_implementado.pvi200",
+  "texto": "0.32"
+ },
+ "kGasLinA": {
+  "bruto": 0.45267126629268367,
+  "origem": "rostami_gas.json: krg_linear_ate_1.pvi130",
+  "texto": "0.45"
+ },
+ "kGasLinB": {
+  "bruto": 0.5677237610133534,
+  "origem": "rostami_gas.json: krg_linear_ate_1.pvi200",
+  "texto": "0.57"
+ },
+ "kMil": {
+  "bruto": 0.0733930210278739,
+  "origem": "08/ajuste.json: rostami.previsoes.classe_b.k_comp.modelo_beta_tese_1000",
+  "texto": "0.073"
+ },
+ "kNulo": {
+  "bruto": 0.8550707996510046,
+  "origem": "fechamentos.json: rostami.so_kozeny_carman.k_comp",
+  "texto": "0.855"
+ },
+ "kSai": {
+  "bruto": 0.8914699162223915,
+  "origem": "fechamentos.json: rostami.medido.k_sai",
+  "texto": "0.891"
+ },
+ "kSaiLimpo": {
+  "bruto": 0.8971640265712826,
+  "origem": "fechamentos.json: rostami.medido.k_sai_ref_limpo",
+  "texto": "0.897"
+ },
+ "kSaiMod": {
+  "bruto": 0.776232185794477,
+  "origem": "08/ajuste.json: rostami.central.k_sai",
+  "texto": "0.776"
+ },
+ "kSeco": {
+  "bruto": 0.7893033669801921,
+  "origem": "skin.json: frente_e_forma_fechada.k_k0_regiao_seca",
+  "texto": "0.79"
+ },
+ "kSecoCinquenta": {
+  "bruto": 0.5655257601414408,
+  "origem": "kc0/(1 + beta_s sigma_s_patamar), beta_s = macro betaSDados; kc0 = KC(phi_0 - sigma_s_patamar), skin.json: frente_e_forma_fechada.sigma_s_patamar (mesma conta de kSecoMin)",
+  "texto": "0.57"
+ },
+ "kSecoMax": {
+  "bruto": 0.869426292721999,
+  "origem": "k/k0 da regiao seca com beta_s = 0",
+  "texto": "0.87"
+ },
+ "kSecoMin": {
+  "bruto": 0.706151219302521,
+  "origem": "k/k0 da regiao seca com beta_s no limite superior",
+  "texto": "0.71"
+ },
+ "kmAcimaTresMax": {
+  "bruto": 6.206764539248888,
+  "origem": "mrst.json: kelly_mathias.pontos (Tabela 2 e Otway, Ca = 0,3): desvio_pct maximo",
+  "texto": "6"
+ },
+ "kmAcimaTresMin": {
+  "bruto": 3.1227336621212354,
+  "origem": "mrst.json: kelly_mathias.pontos (Tabela 2 e Otway, Ca = 0,3): desvio_pct minimo",
+  "texto": "3"
+ },
+ "kmBalOtway": {
+  "bruto": 0.04077893544940926,
+  "origem": "mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Otway.C30_balanco",
+  "texto": "0.041"
+ },
+ "kmBalOtwayQuatro": {
+  "bruto": 0.04077893544940926,
+  "origem": "mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Otway.C30_balanco (quatro casas)",
+  "texto": "0.0408"
+ },
+ "kmBalRodOtway": {
+  "bruto": 0.0425233941835166,
+  "origem": "mrst.json: kelly_mathias....Otway.C30_balanco_salinidade_das_rodadas",
+  "texto": "0.0425"
+ },
+ "kmBalRodViking": {
+  "bruto": 0.03348419294089096,
+  "origem": "mrst.json: kelly_mathias....Viking no. 1.C30_balanco_salinidade_das_rodadas",
+  "texto": "0.0335"
+ },
+ "kmBalRodadasPct": {
+  "bruto": 4.277842751122152,
+  "origem": "mrst.json: kelly_mathias.aumento_do_balanco_com_a_salinidade_das_rodadas_pct",
+  "texto": "4"
+ },
+ "kmBalViking": {
+  "bruto": 0.03211009392944718,
+  "origem": "mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Viking no. 1.C30_balanco",
+  "texto": "0.032"
+ },
+ "kmBalVikingQuatro": {
+  "bruto": 0.03211009392944718,
+  "origem": "mrst.json: kelly_mathias.balanco_sem_pressao_capilar.Viking no. 1.C30_balanco (quatro casas)",
+  "texto": "0.0321"
+ },
+ "kmDenteSerra": {
+  "bruto": 1.9412402853372868,
+  "origem": "mrst.json: kelly_mathias.dente_de_serra_C30_acumulado_pct (pico a pico, 3 a 5 VP, rodadas sem Pc)",
+  "texto": "2"
+ },
+ "kmDesvioAlto": {
+  "bruto": 2.294523325280884,
+  "origem": "mrst.json: kelly_mathias.pontos (Tabela 2 e Otway, Ca >= 0,5): max |desvio_pct|",
+  "texto": "2.3"
+ },
+ "kmDobroOtway": {
+  "bruto": 0.17593690678068916,
+  "origem": "mrst.json: kelly_mathias.Ca_do_dobro_conjunto_Otway (curva rotulada Viking no. 1)",
+  "texto": "0.18"
+ },
+ "kmDobroViking": {
+  "bruto": 0.3885534768631688,
+  "origem": "mrst.json: kelly_mathias.Ca_do_dobro_conjunto_Viking (curva rotulada Otway)",
+  "texto": "0.39"
+ },
+ "kmMrstPatOtway": {
+  "bruto": 0.04254988613876859,
+  "origem": "mrst.json: kelly_mathias.C30_mrst_sem_pc.Otway",
+  "texto": "0.0425"
+ },
+ "kmMrstPatViking": {
+  "bruto": 0.03351794751776426,
+  "origem": "mrst.json: kelly_mathias.C30_mrst_sem_pc.Viking no. 1",
+  "texto": "0.0335"
+ },
+ "kmOtMrstMeio": {
+  "bruto": 1.0937592353493535,
+  "origem": "mrst.json: kelly_mathias.pontos[ot, 0.5].mrst",
+  "texto": "1.09"
+ },
+ "kmOtMrstTres": {
+  "bruto": 1.3129572786260468,
+  "origem": "mrst.json: kelly_mathias.pontos[ot, 0.3].mrst",
+  "texto": "1.31"
+ },
+ "kmOtwayMeio": {
+  "bruto": 1.092076049412245,
+  "origem": "mrst.json: kelly_mathias.razao_conjunto_Otway_na_curva[0.5]",
+  "texto": "1.09"
+ },
+ "kmOtwayTres": {
+  "bruto": 1.2731986750156516,
+  "origem": "mrst.json: kelly_mathias.razao_conjunto_Otway_na_curva[0.3]",
+  "texto": "1.27"
+ },
+ "kmOtwayUm": {
+  "bruto": 1.0278260454301154,
+  "origem": "mrst.json: kelly_mathias.razao_conjunto_Otway_na_curva[1.0]",
+  "texto": "1.03"
+ },
+ "kmPatOtway": {
+  "bruto": 0.031307170146528215,
+  "origem": "mrst.json: kelly_mathias....Otway.patamar_curva_com_o_rotulo (curva rotulada Otway)",
+  "texto": "0.031"
+ },
+ "kmPatOtwayQuatro": {
+  "bruto": 0.031307170146528215,
+  "origem": "mrst.json: kelly_mathias....Otway.patamar_curva_com_o_rotulo (quatro casas)",
+  "texto": "0.0313"
+ },
+ "kmPatViking": {
+  "bruto": 0.036777891216326956,
+  "origem": "mrst.json: kelly_mathias....Viking no. 1.patamar_curva_com_o_rotulo",
+  "texto": "0.037"
+ },
+ "kmPatVikingQuatro": {
+  "bruto": 0.036777891216326956,
+  "origem": "mrst.json: kelly_mathias....Viking no. 1.patamar_curva_com_o_rotulo (quatro casas)",
+  "texto": "0.0368"
+ },
+ "kmRazaoOtwayImpresso": {
+  "bruto": 0.767728970889105,
+  "origem": "mrst.json: kelly_mathias....Otway.razao_rotulo_impresso",
+  "texto": "0.77"
+ },
+ "kmRazaoOtwayTrocado": {
+  "bruto": 0.9018845345277333,
+  "origem": "mrst.json: kelly_mathias....Otway.razao_rotulos_trocados",
+  "texto": "0.90"
+ },
+ "kmRazaoOutrasMax": {
+  "bruto": 0.968767525056392,
+  "origem": "mrst.json: kelly_mathias.razao_outras_quatro_max",
+  "texto": "0.97"
+ },
+ "kmRazaoOutrasMin": {
+  "bruto": 0.85710322413954,
+  "origem": "mrst.json: kelly_mathias.razao_outras_quatro_min",
+  "texto": "0.86"
+ },
+ "kmRazaoVikingImpresso": {
+  "bruto": 1.145368534179188,
+  "origem": "mrst.json: kelly_mathias....Viking no. 1.razao_rotulo_impresso",
+  "texto": "1.15"
+ },
+ "kmRazaoVikingTrocado": {
+  "bruto": 0.9749946610345283,
+  "origem": "mrst.json: kelly_mathias....Viking no. 1.razao_rotulos_trocados",
+  "texto": "0.97"
+ },
+ "kmVikingMeio": {
+  "bruto": 1.5949176538644525,
+  "origem": "mrst.json: kelly_mathias.razao_conjunto_Viking_na_curva[0.5]",
+  "texto": "1.59"
+ },
+ "kmVikingTres": {
+  "bruto": 2.8585956701157325,
+  "origem": "mrst.json: kelly_mathias.razao_conjunto_Viking_na_curva[0.3]",
+  "texto": "2.86"
+ },
+ "kmVikingUm": {
+  "bruto": 1.1625159679890906,
+  "origem": "mrst.json: kelly_mathias.razao_conjunto_Viking_na_curva[1.0]",
+  "texto": "1.16"
+ },
+ "kmVkMeioPct": {
+  "bruto": 13.773627405657418,
+  "origem": "mrst.json: kelly_mathias.pontos (Viking, Ca = 0,5): desvio_pct",
+  "texto": "14"
+ },
+ "kmVkUmPct": {
+  "bruto": 5.151825124114273,
+  "origem": "mrst.json: kelly_mathias.pontos (Viking, Ca = 1): desvio_pct",
+  "texto": "5"
+ },
+ "libAquiGrande": {
+  "bruto": 8.516498396254313,
+  "origem": "S_g_choque^B, B = 1.73",
+  "texto": "8.5"
+ },
+ "libAquiPequeno": {
+  "bruto": 80.76962556452952,
+  "origem": "S_g_choque^B, B = 0.15",
+  "texto": "81"
+ },
+ "libPubGrande": {
+  "bruto": 37.9105663329578,
+  "origem": "1 - (1 - S_g_choque)^B, B = 1.73",
+  "texto": "38"
+ },
+ "libPubPequeno": {
+  "bruto": 4.048104683580645,
+  "origem": "1 - (1 - S_g_choque)^B, B = 0.15",
+  "texto": "4"
+ },
+ "linChoqueAnal": {
+  "bruto": 331.5447309836387,
+  "origem": "mrst.json: linear.analitico.v_choque",
+  "texto": "331.5"
+ },
+ "linChoqueMrst": {
+  "bruto": 332.28666531229095,
+  "origem": "mrst.json: linear.mrst.v_choque",
+  "texto": "332.29"
+ },
+ "linChoqueSf": {
+  "bruto": 332.2837860633462,
+  "origem": "mrst.json: linear.saltfines.v_choque",
+  "texto": "332.28"
+ },
+ "linDifSl": {
+  "bruto": 0.01195613210727986,
+  "origem": "mrst.json: linear.max_dif_S_l",
+  "texto": "0.012"
+ },
+ "linVDAnal": {
+  "bruto": 0.28146962571131323,
+  "origem": "mrst.json: linear.analitico.v_D",
+  "texto": "0.28147"
+ },
+ "linVDAnalArr": {
+  "bruto": 0.28146962571131323,
+  "origem": "mrst.json: linear.analitico.v_D",
+  "texto": "0.2815"
+ },
+ "linVDArr": {
+  "bruto": 0.2811089704221661,
+  "origem": "mrst.json: linear.saltfines.v_D_7a10 = linear.mrst.v_D_7a10",
+  "texto": "0.2811"
+ },
+ "linVDMrst": {
+  "bruto": 0.2811096918313799,
+  "origem": "mrst.json: linear.mrst.v_D_7a10",
+  "texto": "0.28111"
+ },
+ "linVDSf": {
+  "bruto": 0.2811089704221661,
+  "origem": "mrst.json: linear.saltfines.v_D_7a10",
+  "texto": "0.28111"
+ },
+ "linXDArr": {
+  "bruto": 2.801396056696143,
+  "origem": "mrst.json: linear.saltfines.x_D_10 = linear.mrst.x_D_10",
+  "texto": "2.801"
+ },
+ "linXDMrst": {
+  "bruto": 2.801388627731865,
+  "origem": "mrst.json: linear.mrst.x_D_10",
+  "texto": "2.8014"
+ },
+ "linXDSf": {
+  "bruto": 2.801396056696143,
+  "origem": "mrst.json: linear.saltfines.x_D_10",
+  "texto": "2.8014"
+ },
+ "mBacci": {
+  "bruto": 5.913631184724297,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.lei_de_potencia.expoente",
+  "texto": "5.9"
+ },
+ "mCO": {
+  "bruto": 0.8070102659766,
+  "origem": "tempo_de_secagem.json: estados.TCB.m_CO2",
+  "texto": "0.807"
+ },
+ "massaEnt": {
+  "bruto": 1.1400000000000148,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.ent.massa_ganha_g",
+  "texto": "1.14"
+ },
+ "massaSai": {
+  "bruto": 1.0600000000000023,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.sai.massa_ganha_g",
+  "texto": "1.06"
+ },
+ "msat": {
+  "bruto": 6.191062526441,
+  "origem": "tempo_de_secagem.json: estados.TCB.m_sat_co2",
+  "texto": "6.19"
+ },
+ "nBacci": {
+  "bruto": 5.394655855137606,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.KC_n_livre.n",
+  "texto": "5.4"
+ },
+ "nCry": {
+  "bruto": 326.29419184341845,
+  "origem": "idem",
+  "texto": "326"
+ },
+ "nKamyabi": {
+  "bruto": 11.308467459011435,
+  "origem": "Eq. front com c_w = 0,05, S_wr = 0,558, theta = 0",
+  "texto": "11.3"
+ },
+ "nLab": {
+  "bruto": 22995.27398998391,
+  "origem": "idem .N_secar_S_065",
+  "texto": "\\ensuremath{2\\times10^{4}}"
+ },
+ "nLabFino": {
+  "bruto": 22995.27398998391,
+  "origem": "tempo_de_secagem.json: estados.keykhosravi_22C_300psi.N_secar_S_065",
+  "texto": "\\ensuremath{2.3\\times10^{4}}"
+ },
+ "nPassos": {
+  "bruto": 15052,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.passos",
+  "texto": "15\\,052"
+ },
+ "nPrempeh": {
+  "bruto": 53.44851034933558,
+  "origem": "Eq. front, theta = 0, S_wr = 0,558, com c_w e c_g de estados.prempeh_120C_400bar",
+  "texto": "53"
+ },
+ "nSecarSim": {
+  "bruto": 333.0708453791096,
+  "origem": "100 / v_D_7a10",
+  "texto": "333"
+ },
+ "nSol": {
+  "bruto": 348.996159667759,
+  "origem": "idem, 1/v_D",
+  "texto": "349"
+ },
+ "nZero": {
+  "bruto": 5.243004531553754,
+  "origem": "fechamentos.json: rostami.n_que_zera_beta_s",
+  "texto": "5.2"
+ },
+ "omegaBifasica": {
+  "bruto": 0.44008876587686335,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.omega_bifasica_referencia_sobre_cs",
+  "texto": "0.440"
+ },
+ "omegaFrente": {
+  "bruto": 0.43450186155634,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.omega_sobre_cs_a_frente",
+  "texto": "0.435"
+ },
+ "omegaZero": {
+  "bruto": 0.06513456988788671,
+  "origem": "tempo_de_secagem.json: estados.TCB.omega_0",
+  "texto": "0.0651"
+ },
+ "pConjPoro": {
+  "bruto": 0.21416922015591455,
+  "origem": "fechamentos.json: rostami.incerteza_do_porosimetro.conjunto_linear.p_1gl",
+  "texto": "0.21"
+ },
+ "pMedido": {
+  "bruto": 0.09334538489712996,
+  "origem": "fechamentos.json: rostami.fechamento_direto_sigma_medido.p_1gl",
+  "texto": "0.09"
+ },
+ "pcZeroBase": {
+  "bruto": 19.59137336135825,
+  "origem": "mrst.json: capilar_base.Pc0_kPa",
+  "texto": "19.6"
+ },
+ "perdaAgua": {
+  "bruto": 56.54981384436599,
+  "origem": "1 - omega/c_s a frente da frente",
+  "texto": "57"
+ },
+ "perdaKEnt": {
+  "bruto": 31.670775649535365,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.ent.perda_de_k",
+  "texto": "32"
+ },
+ "perdaKSai": {
+  "bruto": 10.853008377760853,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.sai.perda_de_k",
+  "texto": "11"
+ },
+ "pesoPrimDuasMil": {
+  "bruto": 19.45287644171919,
+  "origem": "rodadas.vN2000.peso_primeira_celula_volume",
+  "texto": "19"
+ },
+ "pesoPrimMil": {
+  "bruto": 26.033830051174355,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.peso_primeira_celula_volume",
+  "texto": "26"
+ },
+ "pesoPrimQuinhentas": {
+  "bruto": 33.05444828462439,
+  "origem": "rodadas.vN500.peso_primeira_celula_volume",
+  "texto": "33"
+ },
+ "pesoPrimeiraCelulaLin": {
+  "bruto": 2.049884621174528,
+  "origem": "skin.json: frente_e_forma_fechada.linear.peso_da_primeira_celula",
+  "texto": "2"
+ },
+ "pesoPrimeiraCelulaVol": {
+  "bruto": 26.033830051174355,
+  "origem": "skin.json: frente_e_forma_fechada.volume.peso_da_primeira_celula",
+  "texto": "26"
+ },
+ "phiMin": {
+  "bruto": 0.28679106700888235,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.phi_min",
+  "texto": "0.287"
+ },
+ "phirBacci": {
+  "bruto": 0.5832422349843281,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.verma_pruess.phi_r",
+  "texto": "0.58"
+ },
+ "platoSobreTeto": {
+  "bruto": 1.232012833288465,
+  "origem": "sigma_s_patamar / teto_celula_fechada - 1",
+  "texto": "1"
+ },
+ "prevB": {
+  "bruto": 0.5816322806972251,
+  "origem": "fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.agrupado_sem_KC",
+  "texto": "0.582"
+ },
+ "prevBeta": {
+  "bruto": 0.6699854686461866,
+  "origem": "fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.KC_n3_mais_beta",
+  "texto": "0.670"
+ },
+ "prevKCtres": {
+  "bruto": 0.8124961087574849,
+  "origem": "fechamentos.json: rostami.fechamento_direto_sigma_medido.so_KC.comp",
+  "texto": "0.812"
+ },
+ "prevM": {
+  "bruto": 0.7148435867161966,
+  "origem": "fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.lei_de_potencia",
+  "texto": "0.715"
+ },
+ "prevN": {
+  "bruto": 0.7092277954004954,
+  "origem": "fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.KC_n_livre",
+  "texto": "0.709"
+ },
+ "prevVP": {
+  "bruto": 0.7527052999060904,
+  "origem": "fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.verma_pruess",
+  "texto": "0.753"
+ },
+ "prevVPpm": {
+  "bruto": 0.2049921142859041,
+  "origem": "fechamentos.json: bacci.previsao_para_o_composto_de_Rostami.sigma_medido.verma_pruess_PM2009",
+  "texto": "0.205"
+ },
+ "primeiraCelula": {
+  "bruto": 12.051561998140192,
+  "origem": "sigma_s_primeira_celula / sigma_s_patamar - 1",
+  "texto": "12"
+ },
+ "pvAnel": {
+  "bruto": 94.23835482973301,
+  "origem": "pi (r_s^2 - r_w^2) phi_0, r_w = 0,1 m, r_s = 10 m, phi_0 = 0,30",
+  "texto": "94.2"
+ },
+ "quedaAnelGrad": {
+  "bruto": 1.3754460519842553,
+  "origem": "ln(r_s/r_w) + s_ap (volume, malha graduada)",
+  "texto": "1.38"
+ },
+ "quedaAnelLin": {
+  "bruto": 1.4123110148047302,
+  "origem": "ln(r_s/r_w) + s_ap (linear)",
+  "texto": "1.41"
+ },
+ "quedaSVolA": {
+  "bruto": 0.01848223281806094,
+  "origem": "s volume: vN500 menos o caso base",
+  "texto": "0.018"
+ },
+ "quedaSVolB": {
+  "bruto": 0.014294237007335342,
+  "origem": "s volume: caso base menos vN2000",
+  "texto": "0.014"
+ },
+ "rDGrad": {
+  "bruto": 17.07966963979721,
+  "origem": "idem .volume.r_D_sobre_r_w",
+  "texto": "17.1"
+ },
+ "rDLin": {
+  "bruto": 3.9556664287530383,
+  "origem": "skin.json: frente_e_forma_fechada.linear.r_D_sobre_r_w",
+  "texto": "4.0"
+ },
+ "rDTrintaAnos": {
+  "bruto": 53.572180221307285,
+  "origem": "sqrt(r_w^2 + v_D Q t / (pi h phi_0)), t = 30 anos, 1 Mt/ano por 50 m",
+  "texto": "54"
+ },
+ "rDUmAno": {
+  "bruto": 9.781391335360949,
+  "origem": "sqrt(r_w^2 + v_D Q t / (pi h phi_0)), t = 1 anos, 1 Mt/ano por 50 m",
+  "texto": "10"
+ },
+ "rDVol": {
+  "bruto": 17.30671283935967,
+  "origem": "skin.json: frente_e_forma_fechada.volume.r_D_sobre_r_w",
+  "texto": "17.3"
+ },
+ "radDanoMrst": {
+  "bruto": 0.17342160321311173,
+  "origem": "mrst.json: radial.mrst.dano_em_s_ap_pressao",
+  "texto": "0.1734"
+ },
+ "radDanoSf": {
+  "bruto": 0.17308757954521825,
+  "origem": "mrst.json: radial.saltfines.dano_em_s_ap",
+  "texto": "0.1731"
+ },
+ "radDifS": {
+  "bruto": 0.48242083944611824,
+  "origem": "mrst.json: radial.dif_s_entre_codigos_pct",
+  "texto": "0.5"
+ },
+ "radDifSap": {
+  "bruto": 0.0071078926282441834,
+  "origem": "mrst.json: radial.dif_s_ap_entre_codigos_pct",
+  "texto": "0.01"
+ },
+ "radDifVD": {
+  "bruto": 1.3027273266845496,
+  "origem": "mrst.json: radial.dif_v_D_entre_codigos_pct",
+  "texto": "1.3"
+ },
+ "radErroCO": {
+  "bruto": 4.905067331110715e-09,
+  "origem": "mrst.json: radial.mrst.co2_erro_rel_max",
+  "texto": "\\ensuremath{5\\times10^{-9}}"
+ },
+ "radErroSal": {
+  "bruto": 3.552713678800501e-15,
+  "origem": "mrst.json: radial.mrst.sal_erro_rel_max",
+  "texto": "\\ensuremath{4\\times10^{-15}}"
+ },
+ "radPesoKrgMrst": {
+  "bruto": 0.07409000183621238,
+  "origem": "mrst.json: radial.peso_do_dano_krg_mrst = mrst_krg.dano_em_s_ap_pressao / mrst_krg.s",
+  "texto": "0.074"
+ },
+ "radPesoMrst": {
+  "bruto": 0.22588547676603973,
+  "origem": "mrst.json: radial.peso_do_dano_mrst = mrst.dano_em_s_ap_pressao / mrst.s",
+  "texto": "0.226"
+ },
+ "radSAnal": {
+  "bruto": 0.7674264313871765,
+  "origem": "mrst.json: radial.analitico.s_fechado_10PVI",
+  "texto": "0.7674"
+ },
+ "radSAnalArr": {
+  "bruto": 0.7674264313871765,
+  "origem": "mrst.json: radial.analitico.s_fechado_10PVI",
+  "texto": "0.767"
+ },
+ "radSMrst": {
+  "bruto": 0.7677412717982426,
+  "origem": "mrst.json: radial.mrst.s",
+  "texto": "0.7677"
+ },
+ "radSMrstArr": {
+  "bruto": 0.7677412717982426,
+  "origem": "mrst.json: radial.mrst.s",
+  "texto": "0.768"
+ },
+ "radSSf": {
+  "bruto": 0.7640553097590702,
+  "origem": "mrst.json: radial.saltfines.s",
+  "texto": "0.7641"
+ },
+ "radSSfArr": {
+  "bruto": 0.7640553097590702,
+  "origem": "mrst.json: radial.saltfines.s",
+  "texto": "0.764"
+ },
+ "radSapArr": {
+  "bruto": -3.249944529853423,
+  "origem": "mrst.json: radial.mrst.s_ap_pressao; radial.saltfines.s_ap; capilar_base.rodadas.inf.s_ap_pressao (iguais com duas casas)",
+  "texto": "\\ensuremath{-}3.25"
+ },
+ "radSapKrgMrst": {
+  "bruto": -3.7985931828194497,
+  "origem": "mrst.json: radial.mrst_krg.s_ap_pressao",
+  "texto": "\\ensuremath{-}3.7986"
+ },
+ "radSapKrgSf": {
+  "bruto": -3.7961739369441774,
+  "origem": "mrst.json: radial.saltfines_krg.s_ap",
+  "texto": "\\ensuremath{-}3.7962"
+ },
+ "radSapMrst": {
+  "bruto": -3.249944529853423,
+  "origem": "mrst.json: radial.mrst.s_ap_pressao",
+  "texto": "\\ensuremath{-}3.2499"
+ },
+ "radSapSf": {
+  "bruto": -3.250175548841664,
+  "origem": "mrst.json: radial.saltfines.s_ap",
+  "texto": "\\ensuremath{-}3.2502"
+ },
+ "radSapZeroMrst": {
+  "bruto": -3.423366133066535,
+  "origem": "mrst.json: radial.mrst.s_ap_sem_dano_formula (Eq. 10 nos campos da rodada com sal)",
+  "texto": "\\ensuremath{-}3.4234"
+ },
+ "radSapZeroPassivo": {
+  "bruto": -3.4229711497796687,
+  "origem": "mrst.json: radial.mrst_agua.s_ap_pressao (rodada com sal passivo, theta = 0, sem dano)",
+  "texto": "\\ensuremath{-}3.4230"
+ },
+ "radSapZeroSf": {
+  "bruto": -3.4232631283868824,
+  "origem": "mrst.json: radial.saltfines.s_ap_sem_dano",
+  "texto": "\\ensuremath{-}3.4233"
+ },
+ "radSigmaAnal": {
+  "bruto": 0.010814127747574401,
+  "origem": "mrst.json: radial.analitico.theta1.sigma_s",
+  "texto": "0.010814"
+ },
+ "radSigmaArr": {
+  "bruto": 0.010814127747574401,
+  "origem": "mrst.json: radial.analitico.theta1.sigma_s (saltfines e MRST iguais com quatro casas: radSigmaSf, radSigmaMrst)",
+  "texto": "0.0108"
+ },
+ "radSigmaMrst": {
+  "bruto": 0.010818634972160936,
+  "origem": "mrst.json: radial.mrst.sigma_s_patamar",
+  "texto": "0.01082"
+ },
+ "radSigmaSf": {
+  "bruto": 0.010814936234080842,
+  "origem": "mrst.json: radial.saltfines.sigma_s_patamar",
+  "texto": "0.01081"
+ },
+ "radVDAnal": {
+  "bruto": 0.3010544965899742,
+  "origem": "mrst.json: radial.analitico.theta1.v_D",
+  "texto": "0.30105"
+ },
+ "radVDAnalArr": {
+  "bruto": 0.3010544965899742,
+  "origem": "mrst.json: radial.analitico.theta1.v_D",
+  "texto": "0.301"
+ },
+ "radVDMrst": {
+  "bruto": 0.3008242411456083,
+  "origem": "mrst.json: radial.mrst.v_D_7a10",
+  "texto": "0.30082"
+ },
+ "radVDMrstArr": {
+  "bruto": 0.3008242411456083,
+  "origem": "mrst.json: radial.mrst.v_D_7a10",
+  "texto": "0.301"
+ },
+ "radVDMrstTres": {
+  "bruto": 0.3008242411456083,
+  "origem": "mrst.json: radial.mrst{_N500,,_N2000}.v_D_7a10 (iguais com quatro casas)",
+  "texto": "0.3008"
+ },
+ "radVDSf": {
+  "bruto": 0.29690532155091304,
+  "origem": "mrst.json: radial.saltfines.v_D_7a10",
+  "texto": "0.29691"
+ },
+ "radVDSfArr": {
+  "bruto": 0.29690532155091304,
+  "origem": "mrst.json: radial.saltfines.v_D_7a10",
+  "texto": "0.297"
+ },
+ "radVDSfDuasMil": {
+  "bruto": 0.29353028160548905,
+  "origem": "mrst.json: radial.saltfines_N2000.v_D_7a10",
+  "texto": "0.2935"
+ },
+ "radVDSfMil": {
+  "bruto": 0.29690532155091304,
+  "origem": "mrst.json: radial.saltfines.v_D_7a10",
+  "texto": "0.2969"
+ },
+ "radVDSfQuinhentas": {
+  "bruto": 0.2989885058365529,
+  "origem": "mrst.json: radial.saltfines_N500.v_D_7a10",
+  "texto": "0.2990"
+ },
+ "razaoFrentes": {
+  "bruto": 0.0009009715727386565,
+  "origem": "v_D_7a10 / v_choque_simulada",
+  "texto": "\\ensuremath{9.0\\times10^{-4}}"
+ },
+ "razaoKamyabi": {
+  "bruto": 32.076124185022714,
+  "origem": "0,05 / estados.TCB.c_w",
+  "texto": "32"
+ },
+ "razaoMobMedia": {
+  "bruto": 0.34022954128013816,
+  "origem": "skin.json: mobilidades.lam0_sobre_lam_media",
+  "texto": "0.34"
+ },
+ "razaoMobSeca": {
+  "bruto": 0.22653802327451653,
+  "origem": "skin.json: mobilidades.lam0_sobre_lam_seca_modelo",
+  "texto": "0.23"
+ },
+ "razaoMobSecaUm": {
+  "bruto": 0.07518796992481203,
+  "origem": "skin.json: mobilidades.lam0 / lam_seca_krg_1",
+  "texto": "0.075"
+ },
+ "razaoPrempeh": {
+  "bruto": 9.058809120123563,
+  "origem": "0,09 / estados.prempeh_120C_400bar.c_w",
+  "texto": "9"
+ },
+ "razaoRD": {
+  "bruto": 4.375169936868347,
+  "origem": "r_D (volume) / r_D (linear)",
+  "texto": "4.4"
+ },
+ "razaoSalLimpeza": {
+  "bruto": 1.3790697674418704,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.razao_ent_sobre_sai.solidos_removidos_na_limpeza",
+  "texto": "1.4"
+ },
+ "razaoSalMassa": {
+  "bruto": 1.1408850035440767,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.razao_ent_sobre_sai.ganho_de_massa_como_halita",
+  "texto": "1.1"
+ },
+ "razaoSalPoros": {
+  "bruto": 1.7019230769230782,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.razao_ent_sobre_sai.perda_de_porosidade",
+  "texto": "1.7"
+ },
+ "resEnt": {
+  "bruto": 2.286563131301126,
+  "origem": "fechamentos.json: rostami.dois_plugues_sigma_modelo.residuo_ent_dp",
+  "texto": "2.3"
+ },
+ "resSai": {
+  "bruto": -2.4469431521133345,
+  "origem": "fechamentos.json: rostami.dois_plugues_sigma_modelo.residuo_sai_dp",
+  "texto": "\\ensuremath{-}2.4"
+ },
+ "rhoCO": {
+  "bruto": 665.9879548340408,
+  "origem": "tempo_de_secagem.json: estados.TCB.rho_CO2_PR",
+  "texto": "666"
+ },
+ "rmsBacciAjustado": {
+  "bruto": 0.05472140022200079,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_beta_<ajustado>.rms",
+  "texto": "0.055"
+ },
+ "rmsBacciB": {
+  "bruto": 0.05067564559701962,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.agrupado_sem_KC.rms",
+  "texto": "0.051"
+ },
+ "rmsBacciBeta": {
+  "bruto": 0.03178174744360082,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_mais_beta.rms",
+  "texto": "0.032"
+ },
+ "rmsBacciM": {
+  "bruto": 0.04214557402953774,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.lei_de_potencia.rms",
+  "texto": "0.042"
+ },
+ "rmsBacciMil": {
+  "bruto": 0.40223196212795775,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_beta_1000.rms",
+  "texto": "0.402"
+ },
+ "rmsBacciN": {
+  "bruto": 0.041226685146841274,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.KC_n_livre.rms",
+  "texto": "0.041"
+ },
+ "rmsBacciNulo": {
+  "bruto": 0.1639257626658709,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.KC_n3_beta_0.rms",
+  "texto": "0.164"
+ },
+ "rmsBacciVP": {
+  "bruto": 0.06330947989959189,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.verma_pruess.rms",
+  "texto": "0.063"
+ },
+ "rmsBacciVPpm": {
+  "bruto": 0.32994204891782547,
+  "origem": "fechamentos.json: bacci.colunas_de_porcentagem.verma_pruess_PM2009.rms",
+  "texto": "0.33"
+ },
+ "sGrad": {
+  "bruto": 0.8524097181288792,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s",
+  "texto": "0.85"
+ },
+ "sGradKC": {
+  "bruto": 0.37399047369954985,
+  "origem": "skin_graduada.json: pvi10.so_kozeny_carman.volume.s",
+  "texto": "0.37"
+ },
+ "sGradSup": {
+  "bruto": 1.3460071511750809,
+  "origem": "skin_graduada.json: pvi10.ajustado_limite_superior.volume.s",
+  "texto": "1.35"
+ },
+ "sLin": {
+  "bruto": 0.4686092947205696,
+  "origem": "skin.json: pvi10.ajustado.linear.s",
+  "texto": "0.47"
+ },
+ "sLinSemCe": {
+  "bruto": 0.680757501845309,
+  "origem": "rodadas.vCE0.linear.s",
+  "texto": "0.68"
+ },
+ "sLinSup": {
+  "bruto": 0.7763910884544993,
+  "origem": "skin.json: pvi10.ajustado_limite_superior.linear.s",
+  "texto": "0.78"
+ },
+ "sLinViscAlt": {
+  "bruto": 0.4518889692071647,
+  "origem": "idem .s",
+  "texto": "0.45"
+ },
+ "sLitLin": {
+  "bruto": 136.3919410058738,
+  "origem": "skin.json: sigma_ai_004_literatura_pvi10.linear.s",
+  "texto": "136"
+ },
+ "sLitVol": {
+  "bruto": 123.40218073485153,
+  "origem": "skin.json: sigma_ai_004_literatura_pvi10.volume.s",
+  "texto": "123"
+ },
+ "sSemDissGrad": {
+  "bruto": 0.9987341144678528,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_sem_dissolucao",
+  "texto": "1.00"
+ },
+ "sSemDissGradKC": {
+  "bruto": 0.5124552620063909,
+  "origem": "skin_graduada.json: pvi10.so_kozeny_carman.volume.s_sem_dissolucao",
+  "texto": "0.51"
+ },
+ "sSemDissGradSup": {
+  "bruto": 1.4967874704963426,
+  "origem": "idem, limite superior",
+  "texto": "1.50"
+ },
+ "sSemDissLin": {
+  "bruto": 0.7272109427386362,
+  "origem": "skin.json: pvi10.ajustado.linear.s_sem_dissolucao",
+  "texto": "0.73"
+ },
+ "sSemDissLinSup": {
+  "bruto": 1.041786630490658,
+  "origem": "idem, limite superior",
+  "texto": "1.04"
+ },
+ "sSemDissVol": {
+  "bruto": 1.05433332472542,
+  "origem": "skin.json: pvi10.ajustado.volume.s_sem_dissolucao",
+  "texto": "1.05"
+ },
+ "sSemDissVolSup": {
+  "bruto": 1.581745767331405,
+  "origem": "idem, limite superior",
+  "texto": "1.58"
+ },
+ "sSensMax": {
+  "bruto": 1.2655349541683711,
+  "origem": "maximo, idem",
+  "texto": "1.27"
+ },
+ "sSensMin": {
+  "bruto": 0.7968710409871556,
+  "origem": "minimo de volume.s nas variacoes (exceto inventario)",
+  "texto": "0.80"
+ },
+ "sVol": {
+  "bruto": 0.9095249758429446,
+  "origem": "skin.json: pvi10.ajustado.volume.s",
+  "texto": "0.91"
+ },
+ "sVolGDuasMil": {
+  "bruto": 0.8496535297125294,
+  "origem": "verificacao_sensibilidade.json: rodadas.vG2000.volume.s",
+  "texto": "0.850"
+ },
+ "sVolGMil": {
+  "bruto": 0.8524097181288792,
+  "origem": "verificacao_sensibilidade.json: rodadas.vG1000.volume.s",
+  "texto": "0.852"
+ },
+ "sVolGQuinhentas": {
+  "bruto": 0.8538117515819514,
+  "origem": "verificacao_sensibilidade.json: rodadas.vG500.volume.s",
+  "texto": "0.854"
+ },
+ "sVolSemCe": {
+  "bruto": 1.0290898147482452,
+  "origem": "rodadas.vCE0.volume.s",
+  "texto": "1.03"
+ },
+ "sVolSup": {
+  "bruto": 1.4326508480079658,
+  "origem": "skin.json: pvi10.ajustado_limite_superior.volume.s",
+  "texto": "1.43"
+ },
+ "salEnrDez": {
+  "bruto": 15.68062558355695,
+  "origem": "(k0/k - 1)(E sigma_s) ln(r_E/r_w), E = 10, r_E^2 - r_w^2 = (r_D^2 - r_w^2)/E",
+  "texto": "15.7"
+ },
+ "salEnrDois": {
+  "bruto": 1.4971563529900642,
+  "origem": "(k0/k - 1)(E sigma_s) ln(r_E/r_w), E = 2, r_E^2 - r_w^2 = (r_D^2 - r_w^2)/E",
+  "texto": "1.5"
+ },
+ "salEnrTres": {
+  "bruto": 2.322966789605357,
+  "origem": "(k0/k - 1)(E sigma_s) ln(r_E/r_w), E = 3, r_E^2 - r_w^2 = (r_D^2 - r_w^2)/E",
+  "texto": "2.3"
+ },
+ "salFechadoGrad": {
+  "bruto": 0.757718542592956,
+  "origem": "idem .volume.s_sal_forma_fechada",
+  "texto": "0.76"
+ },
+ "salFechadoLin": {
+  "bruto": 0.36708228452686587,
+  "origem": "skin.json: frente_e_forma_fechada.linear.s_sal_forma_fechada",
+  "texto": "0.37"
+ },
+ "salFechadoVol": {
+  "bruto": 0.761071124882998,
+  "origem": "skin.json: frente_e_forma_fechada.volume.s_sal_forma_fechada",
+  "texto": "0.76"
+ },
+ "salFechadoVolCinquenta": {
+  "bruto": 2.1903990621585536,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em PVI 10, beta_s = macro betaSDados (skin.json, como salFechadoVolMax)",
+  "texto": "2.2"
+ },
+ "salFechadoVolMax": {
+  "bruto": 1.1864181571401013,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em PVI 10, beta_s = 21.5136",
+  "texto": "1.19"
+ },
+ "salFechadoVolMin": {
+  "bruto": 0.428188076972652,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em PVI 10, beta_s = 0",
+  "texto": "0.43"
+ },
+ "salFechadoVolMinUm": {
+  "bruto": 0.428188076972652,
+  "origem": "salFechadoVolMin (beta_s = 0) com uma casa, para o destaque 4",
+  "texto": "0.4"
+ },
+ "salGrad": {
+  "bruto": 0.76077955770224,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_sal",
+  "texto": "0.76"
+ },
+ "salInSituControle": {
+  "bruto": 30.174682938502052,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.sal_in_situ_sai_sobre_ent_pelo_controle - 1",
+  "texto": "30"
+ },
+ "salLin": {
+  "bruto": 0.36818415845648217,
+  "origem": "skin.json: pvi10.ajustado.linear.s_sal",
+  "texto": "0.37"
+ },
+ "salTodoSeco": {
+  "bruto": 1.2293040841611451,
+  "origem": "skin.json: frente_e_forma_fechada.linear.s_sal_dominio_todo_seco",
+  "texto": "1.23"
+ },
+ "salTrintaAnos": {
+  "bruto": 1.677348126470342,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em 30 anos",
+  "texto": "1.7"
+ },
+ "salTrintaAnosCinquenta": {
+  "bruto": 4.827488053365406,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em 30 anos, beta_s = macro betaSDados (como salTrintaAnosMax)",
+  "texto": "4.8"
+ },
+ "salTrintaAnosMax": {
+  "bruto": 2.614783570189028,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em 30 anos, beta_s = 21.5136",
+  "texto": "2.6"
+ },
+ "salTrintaAnosMin": {
+  "bruto": 0.9436969097959549,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em 30 anos, beta_s = 0",
+  "texto": "0.9"
+ },
+ "salUmAno": {
+  "bruto": 1.2234038145982187,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em 1 anos",
+  "texto": "1.2"
+ },
+ "salUmAnoCinquenta": {
+  "bruto": 3.52101463388077,
+  "origem": "(k0/k - 1) ln(r_D/r_w) em 1 ano, beta_s = macro betaSDados (como salUmAnoMax)",
+  "texto": "3.5"
+ },
+ "salUmAnoMax": {
+  "bruto": 1.9071390986971528,
+  "origem": "idem em 1 ano",
+  "texto": "1.9"
+ },
+ "salUmAnoMin": {
+  "bruto": 0.6883021962163535,
+  "origem": "idem em 1 ano",
+  "texto": "0.7"
+ },
+ "salVol": {
+  "bruto": 0.8059230240725646,
+  "origem": "skin.json: pvi10.ajustado.volume.s_sal",
+  "texto": "0.81"
+ },
+ "salVolGDuasMil": {
+  "bruto": 0.7588378317760258,
+  "origem": "idem .s_sal",
+  "texto": "0.759"
+ },
+ "salVolGMil": {
+  "bruto": 0.76077955770224,
+  "origem": "idem .s_sal",
+  "texto": "0.761"
+ },
+ "salVolGQuinhentas": {
+  "bruto": 0.7615210491484965,
+  "origem": "idem .s_sal",
+  "texto": "0.762"
+ },
+ "salinidadeInvDez": {
+  "bruto": 15.126517246283576,
+  "origem": "vSA040: omega a frente / referencia - 1",
+  "texto": "15"
+ },
+ "sapGrad": {
+  "bruto": -3.2297241340038365,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_ap",
+  "texto": "\\ensuremath{-}3.23"
+ },
+ "sapGradIni": {
+  "bruto": -1.4274886206041186,
+  "origem": "skin_graduada.json: series.ajustado|volume|s_ap em PVI 0.02",
+  "texto": "\\ensuremath{-}1.4"
+ },
+ "sapGradUltimoPositivo": {
+  "bruto": 0.0,
+  "origem": "ultimo PVI amostrado com s_ap > 0 (volume, malha graduada)",
+  "texto": "0.000"
+ },
+ "sapGradUm": {
+  "bruto": -2.9222627398910754,
+  "origem": "skin_graduada.json: series.ajustado|volume|s_ap em PVI 1.0",
+  "texto": "\\ensuremath{-}2.9"
+ },
+ "sapKrgGrad": {
+  "bruto": -3.787374848750051,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_ap_krg_estendido",
+  "texto": "\\ensuremath{-}3.79"
+ },
+ "sapKrgLin": {
+  "bruto": -3.470603109192371,
+  "origem": "skin.json: pvi10.ajustado.linear.s_ap_krg_estendido",
+  "texto": "\\ensuremath{-}3.47"
+ },
+ "sapKrgVol": {
+  "bruto": -3.7858581102124385,
+  "origem": "skin.json: pvi10.ajustado.volume.s_ap_krg_estendido",
+  "texto": "\\ensuremath{-}3.79"
+ },
+ "sapLin": {
+  "bruto": -3.1928591711833616,
+  "origem": "skin.json: pvi10.ajustado.linear.s_ap",
+  "texto": "\\ensuremath{-}3.19"
+ },
+ "sapLinChegada": {
+  "bruto": -1.6412844760080647,
+  "origem": "idem, na chegada do choque",
+  "texto": "\\ensuremath{-}1.6"
+ },
+ "sapLinIni": {
+  "bruto": -0.18342984968133103,
+  "origem": "skin.json: series.ajustado|linear|s_ap em PVI 0.02",
+  "texto": "\\ensuremath{-}0.2"
+ },
+ "sapLinUm": {
+  "bruto": -2.5746931187436104,
+  "origem": "skin.json: series.ajustado|linear|s_ap em PVI 1.0",
+  "texto": "\\ensuremath{-}2.6"
+ },
+ "sapLinViscAlt": {
+  "bruto": -4.061094818593019,
+  "origem": "skin.json: B0_viscosidades_da_tese_pvi10.ajustado.linear.s_ap",
+  "texto": "\\ensuremath{-}4.06"
+ },
+ "sapLitLin": {
+  "bruto": 31.989192921938436,
+  "origem": "idem .s_ap",
+  "texto": "32.0"
+ },
+ "sapLitVol": {
+  "bruto": 26.818907546392126,
+  "origem": "idem .s_ap",
+  "texto": "26.8"
+ },
+ "sapVol": {
+  "bruto": -3.217642267039245,
+  "origem": "skin.json: pvi10.ajustado.volume.s_ap",
+  "texto": "\\ensuremath{-}3.22"
+ },
+ "sapVolIni": {
+  "bruto": -1.299001775681044,
+  "origem": "skin.json: series.ajustado|volume|s_ap em PVI 0.02",
+  "texto": "\\ensuremath{-}1.3"
+ },
+ "sapVolUm": {
+  "bruto": -2.9227995369607154,
+  "origem": "skin.json: series.ajustado|volume|s_ap em PVI 1.0",
+  "texto": "\\ensuremath{-}2.9"
+ },
+ "sapZeroGrad": {
+  "bruto": -3.4225936439551,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_ap_sem_dano",
+  "texto": "\\ensuremath{-}3.42"
+ },
+ "sapZeroKrgGrad": {
+  "bruto": -3.8523095796348574,
+  "origem": "skin_graduada.json: pvi10.ajustado.volume.s_ap_sem_dano_krg_estendido",
+  "texto": "\\ensuremath{-}3.85"
+ },
+ "sapZeroLin": {
+  "bruto": -3.298429311006584,
+  "origem": "skin.json: pvi10.ajustado.linear.s_ap_sem_dano",
+  "texto": "\\ensuremath{-}3.30"
+ },
+ "sapZeroVol": {
+  "bruto": -3.423441887874197,
+  "origem": "skin.json: pvi10.ajustado.volume.s_ap_sem_dano",
+  "texto": "\\ensuremath{-}3.42"
+ },
+ "serieB": {
+  "bruto": 0.5835411256136238,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.agrupado_sem_KC.serie",
+  "texto": "0.584"
+ },
+ "serieBeta": {
+  "bruto": 0.6694584777588393,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.KC_n3_mais_beta.serie",
+  "texto": "0.669"
+ },
+ "serieKCtres": {
+  "bruto": 0.8127236646607986,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.KC_n3.serie",
+  "texto": "0.813"
+ },
+ "serieM": {
+  "bruto": 0.7141935810298318,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.lei_de_potencia.serie",
+  "texto": "0.714"
+ },
+ "serieN": {
+  "bruto": 0.7084754415278921,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.KC_n_livre.serie",
+  "texto": "0.708"
+ },
+ "serieVP": {
+  "bruto": 0.7517117675706576,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.verma_pruess.serie",
+  "texto": "0.752"
+ },
+ "serieVPpm": {
+  "bruto": 0.1575161089600389,
+  "origem": "fechamentos.json: bacci.previsao_em_serie_para_Rostami.verma_pruess_PM2009.serie",
+  "texto": "0.158"
+ },
+ "sigmaDesvio": {
+  "bruto": 0.6157489949323081,
+  "origem": "1 - sigma_s_patamar / frente_tangente.sigma_s",
+  "texto": "0.6"
+ },
+ "sigmaEntMax": {
+  "bruto": 0.02044467160746232,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_sigma_ent[1]",
+  "texto": "0.0204"
+ },
+ "sigmaEntMin": {
+  "bruto": 0.006728327261116434,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_sigma_ent[0]",
+  "texto": "0.0067"
+ },
+ "sigmaFAtrasMax": {
+  "bruto": 0.0013447555538800232,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.sigma_f_atras_do_pulso_pvi024[1]",
+  "texto": "0.0013"
+ },
+ "sigmaFAtrasMin": {
+  "bruto": 0.0010659074535975365,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.sigma_f_atras_do_pulso_pvi024[0]",
+  "texto": "0.0011"
+ },
+ "sigmaFLonge": {
+  "bruto": 0.0019573752857969156,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.sigma_f_longe",
+  "texto": "0.0020"
+ },
+ "sigmaFMax": {
+  "bruto": 0.0033861672437205765,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.sigma_f_max",
+  "texto": "0.0034"
+ },
+ "sigmaGtau": {
+  "bruto": 0.010753255559274514,
+  "origem": "rodadas.vG1000TS002.sigma_s_patamar",
+  "texto": "0.0108"
+ },
+ "sigmaKamyabi": {
+  "bruto": 0.002315473441108545,
+  "origem": "0,01671 x 1000 x 0,30 / 2165 (Kamyabi p. 10; fracao massica; phi = 0,30)",
+  "texto": "0.0023"
+ },
+ "sigmaPlato": {
+  "bruto": 0.010747539864658016,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.sigma_s_patamar",
+  "texto": "0.0107"
+ },
+ "sigmaRH": {
+  "bruto": 0.010833568553867355,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.sigma_s_RH",
+  "texto": "0.0108"
+ },
+ "sigmaSaiMax": {
+  "bruto": 0.011563478679836195,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_sigma_sai[1]",
+  "texto": "0.0116"
+ },
+ "sigmaSaiMin": {
+  "bruto": 0.00589746314502809,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.faixa_sigma_sai[0]",
+  "texto": "0.0059"
+ },
+ "sigmaTangente": {
+  "bruto": 0.010814127747574401,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.frente_tangente.sigma_s",
+  "texto": "0.0108"
+ },
+ "swControleEnt": {
+  "bruto": 0.4179,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.ent.Sw_controle",
+  "texto": "0.42"
+ },
+ "swControleSai": {
+  "bruto": 0.544,
+  "origem": "fechamentos.json: rostami.medidas_do_sal.sai.Sw_controle",
+  "texto": "0.54"
+ },
+ "tempoMin": {
+  "bruto": 31.074773490428925,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.tempo_s",
+  "texto": "31"
+ },
+ "tetoFechado": {
+  "bruto": 0.010616740262151406,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.teto_celula_fechada",
+  "texto": "0.0106"
+ },
+ "unidadeTempoMin": {
+  "bruto": 55.01682662470118,
+  "origem": "diasDezPVI x 1440 / 300 (dez volumes porosos = 300 unidades de tempo)",
+  "texto": "55"
+ },
+ "vChoque": {
+  "bruto": 333.236291154658,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.v_choque_simulada",
+  "texto": "333"
+ },
+ "vChoqueWelge": {
+  "bruto": 331.5447309712366,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.welge.velocidade_por_PVI",
+  "texto": "332"
+ },
+ "vCry": {
+  "bruto": 0.3064718971399523,
+  "origem": "idem, theta = 1",
+  "texto": "0.306"
+ },
+ "vD": {
+  "bruto": 0.30023642533520906,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.v_D_7a10",
+  "texto": "0.300"
+ },
+ "vDGDuasMil": {
+  "bruto": 0.29162050639687964,
+  "origem": "rodadas.vG2000.v_D_7a10",
+  "texto": "0.292"
+ },
+ "vDGMil": {
+  "bruto": 0.2952707419622901,
+  "origem": "rodadas.vG1000.v_D_7a10",
+  "texto": "0.295"
+ },
+ "vDGQuinhentas": {
+  "bruto": 0.2983489455201802,
+  "origem": "rodadas.vG500.v_D_7a10",
+  "texto": "0.298"
+ },
+ "vDGtau": {
+  "bruto": 0.29917684057432486,
+  "origem": "rodadas.vG1000TS002.v_D_7a10",
+  "texto": "0.299"
+ },
+ "vDTangente": {
+  "bruto": 0.3010544965899742,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.frente_tangente.v_D_por_PVI",
+  "texto": "0.301"
+ },
+ "vDinicio": {
+  "bruto": 0.2977886799779798,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.v_D_1a4",
+  "texto": "0.298"
+ },
+ "vFrenteUm": {
+  "bruto": 0.2985287435263134,
+  "origem": "Eq. front, theta = 1, S_l e omega a frente da frente",
+  "texto": "0.299"
+ },
+ "vRH": {
+  "bruto": 0.3002467189416728,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.v_RH_CO2",
+  "texto": "0.300"
+ },
+ "vSol": {
+  "bruto": 0.2865361042803424,
+  "origem": "Eq. front com S_wr = 0,558, theta = 0 e as constantes de estados.TCB",
+  "texto": "0.287"
+ },
+ "xD": {
+  "bruto": 2.9855216452050897,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.x_D",
+  "texto": "2.99"
+ },
+ "xDGrad": {
+  "bruto": 2.907441894235531,
+  "origem": "skin_graduada.json: frente_e_forma_fechada.x_D",
+  "texto": "2.91"
+ },
+ "xSigmaFMax": {
+  "bruto": 2.95,
+  "origem": "verificacao_sensibilidade.json: rodadas.VISC.x_sigma_f_max",
+  "texto": "2.95"
+ },
+ "yAgua": {
+  "bruto": 0.005653849369622304,
+  "origem": "tempo_de_secagem.json: estados.TCB.y_H2O",
+  "texto": "0.00565"
+ },
+ "zNuloCorr": {
+  "bruto": 1.6944227239799312,
+  "origem": "fechamentos.json: rostami.nulo_composto_correlacionado.z",
+  "texto": "1.7"
+ },
+ "zNuloInd": {
+  "bruto": 2.3905353926660386,
+  "origem": "fechamentos.json: rostami.nulo_composto_independente.z",
+  "texto": "2.4"
+ }
+}

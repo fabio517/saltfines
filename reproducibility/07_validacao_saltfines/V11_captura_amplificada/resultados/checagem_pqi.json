@@ -1,0 +1,441 @@
+{
+ "meta": {
+  "teste": "V11_captura_amplificada",
+  "nome": "checagem_pqi",
+  "data": "2026-10-09T11:32:41",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "v11_F3amp_S1_full_l0.5_b5_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l0.5_b5_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_full_l2.5_b20_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l2.5_b20_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N80_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N80_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N80_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N80_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N80_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N80_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N80_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N80_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N80_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N80_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N80_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N80_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N80_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N80_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b0_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b0_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b5_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b5_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b20_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b20_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b0_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b0_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b5_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b5_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b20_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b20_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b0_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b0_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b5_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b5_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b20_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b20_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b0_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b0_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b5_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b5_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b20_N80_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b20_N80_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_full_l0.5_b5_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l0.5_b5_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_full_l2.5_b20_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l2.5_b20_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N160_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N160_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N160_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N160_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N160_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N160_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N160_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N160_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N160_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N160_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N160_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N160_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N160_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N160_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b0_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b0_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b5_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b5_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b20_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b20_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b0_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b0_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b5_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b5_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b20_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b20_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b0_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b0_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b5_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b5_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b20_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b20_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b0_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b0_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b5_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b5_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b20_N160_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b20_N160_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_full_l0.5_b5_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l0.5_b5_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_full_l2.5_b20_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l2.5_b20_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N320_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N320_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N320_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N320_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N320_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N320_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N320_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N320_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N320_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N320_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N320_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N320_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N320_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N320_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b0_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b0_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b5_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b5_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b20_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b20_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b0_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b0_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b5_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b5_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b20_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b20_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b0_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b0_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b5_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b5_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b20_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b20_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b0_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b0_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b5_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b5_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b20_N320_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b20_N320_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_full_l0.5_b5_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l0.5_b5_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_full_l2.5_b20_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_full_l2.5_b20_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b0_N640_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b0_N640_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b5_N640_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b5_N640_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l0.5_b20_N640_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l0.5_b20_N640_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b0_N640_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b0_N640_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b5_N640_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b5_N640_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N640_c1e-05.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N640_c1e-05.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_full_l2.5_b20_N640_c0.001.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_full_l2.5_b20_N640_c0.001.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b0_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b0_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b5_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b5_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l0.5_b20_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l0.5_b20_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b0_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b0_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b5_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b5_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_S1_sal_l2.5_b20_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_S1_sal_l2.5_b20_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b0_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b0_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b5_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b5_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l0.5_b20_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l0.5_b20_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b0_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b0_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b5_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b5_N640_c1.pqi  (CRLF: nao)"
+  },
+  "v11_F3amp_v3_sal_l2.5_b20_N640_c1.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/pqi/v11_F3amp_v3_sal_l2.5_b20_N640_c1.pqi  (CRLF: nao)"
+  }
+ }
+}

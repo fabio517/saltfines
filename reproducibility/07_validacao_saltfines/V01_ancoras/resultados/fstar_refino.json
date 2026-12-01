@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "fstar_refino",
+  "data": "2026-10-09T11:41:27",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.9"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "caminho": "v01_caminho_dm0p100",
+   "ramo": "seco",
+   "m_sat_passo_saturado": 6.317914454359,
+   "f_W_exato": 0.5953094935883543,
+   "f_V_exato": 0.5618595803611142,
+   "m_star_grade": 6.318323526618435,
+   "f_W_grade": 0.5953356947885828,
+   "f_V_grade": 0.5618848071717204,
+   "dm_local": 0.10001497948000004,
+   "m_ultimo_insaturado": 6.257151816956
+  },
+  {
+   "caminho": "v01_caminho_dm0p100",
+   "ramo": "com_co2",
+   "m_sat_passo_saturado": 6.191063304206,
+   "f_W_exato": 0.5870176293847624,
+   "f_V_exato": 0.5598972295459486,
+   "m_star_grade": 6.191259419363858,
+   "f_W_grade": 0.5870307110693309,
+   "f_V_grade": 0.5599102504295689,
+   "dm_local": 0.10001453771999991,
+   "m_ultimo_insaturado": 6.157200497374
+  },
+  {
+   "caminho": "v01_caminho_dm0p025",
+   "ramo": "seco",
+   "m_sat_passo_saturado": 6.317914453857,
+   "f_W_exato": 0.5953094935561989,
+   "f_V_exato": 0.5618595803588834,
+   "m_star_grade": 6.317930346454099,
+   "f_W_grade": 0.5953105115451314,
+   "f_V_grade": 0.561860560457135,
+   "dm_local": 0.02500381175800026,
+   "m_ultimo_insaturado": 6.307159421035
+  },
+  {
+   "caminho": "v01_caminho_dm0p025",
+   "ramo": "com_co2",
+   "m_sat_passo_saturado": 6.191063296581,
+   "f_W_exato": 0.5870176288761275,
+   "f_V_exato": 0.5598972292957761,
+   "m_star_grade": 6.191076151191495,
+   "f_W_grade": 0.5870184863567,
+   "f_V_grade": 0.5598980827264495,
+   "dm_local": 0.025003677822999393,
+   "m_ultimo_insaturado": 6.182204175197
+  },
+  {
+   "caminho": "v01_caminho_101passos",
+   "ramo": "seco",
+   "m_sat_passo_saturado": 6.317914455218,
+   "f_W_exato": 0.5953094936433772,
+   "f_V_exato": 0.5618595803647927,
+   "m_star_grade": 6.317974913552402,
+   "f_W_grade": 0.5953133662313974,
+   "f_V_grade": 0.5618633089183629,
+   "dm_local": 0.0928968513720001,
+   "m_ultimo_insaturado": 6.304259462197
+  },
+  {
+   "caminho": "v01_caminho_101passos",
+   "ramo": "com_co2",
+   "m_sat_passo_saturado": 6.191063297224,
+   "f_W_exato": 0.5870176289190197,
+   "f_V_exato": 0.5598972293168549,
+   "m_star_grade": 6.191541129532112,
+   "f_W_grade": 0.587049500841608,
+   "f_V_grade": 0.5599289546073722,
+   "dm_local": 0.08761655266900004,
+   "m_ultimo_insaturado": 6.12122749123
+  }
+ ]
+}

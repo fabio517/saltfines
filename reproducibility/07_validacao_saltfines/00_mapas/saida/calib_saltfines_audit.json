@@ -1,0 +1,14 @@
+{
+  "_convencao": "volume de cristal para omega_0 e c_s; ver chemistry/README.md",
+  "_gerado_por": "python -m saltfines chemistry --calibration ARQ",
+  "_proveniencia": {
+    "database": "pitzer.dat",
+    "fugacidade_co2_bar": 72.1129888079513,
+    "log10_p_co2_bar": 2.1760912590556813,
+    "pressure_bar": 150.0,
+    "temperature_c": 50.0
+  },
+  "c_g": 0.026302484367808097,
+  "c_s": 0.14866117705079387,
+  "omega_0": 0.06513405589264168
+}

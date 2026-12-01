@@ -1,0 +1,5 @@
+70 rodadas a fazer
+ok S1_cw0.005_cg0.0263_tau0.2_N160 264s steps=1001 cuts=361
+ok S1_cw0.005_cg0_tau0.2_N320 469s steps=1288 cuts=462
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

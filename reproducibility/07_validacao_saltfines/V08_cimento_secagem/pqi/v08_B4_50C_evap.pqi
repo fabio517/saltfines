@@ -1,0 +1,64 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE V08 v08_B4_50C_evap: cimento (calcita) na chegada do CO2 e na secagem de uma celula de salmoura imovel
+#====================================================================================================
+# ID: v08_B4_50C_evap   (V08_cimento_secagem; gerado por gera_pqi.py - nao edite a mao)
+# OBJETIVO: dn_bruto (calcita dissolvida na chegada do CO2), dn_liq (saldo apos secar a 99 %) e o saldo
+#   previsto pela alcalinidade, +ALK0*W0/2 (B4/D4 da bateria), em 1 kgw de salmoura residual imovel.
+# CENARIO: 50 C, 150 atm, NaCl 2.5568 mol/kgw, pitzer.dat. Calcita n0 = 4.8 mol/kgw.
+# COLUNAS (USER_PUNCH): sim = numero da simulacao; rxn = mol de CO2 do pacote (0 fora dos pacotes);
+#   W = kg de agua; aw; ph; alk = ALK (eq/kgw); ca = TOT(Ca) (mol/kgw); c4 = TOT(C(4)) (mol/kgw);
+#   cal = EQUI(Calcite) (mol); hal = EQUI(Halite) (mol); vol = SOLN_VOL (cm3); yh2o = fracao molar de H2O no gas.
+# SECAGEM: REACTION H2O -1 em 100 passos (0 a 99 %), sem troca de CO2 (B4 original)
+#====================================================================================================
+KNOBS
+ -iterations 800
+ -step_size 10
+ -diagonal_scale true
+SELECTED_OUTPUT 1
+ -file v08_B4_50C_evap.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings sim rxn W aw ph alk ca c4 cal hal vol yh2o
+ -start
+ 10 ng = GAS("CO2(g)") + GAS("H2O(g)")
+ 20 y = 0
+ 30 IF ng > 0 THEN y = GAS("H2O(g)") / ng
+ 40 PUNCH SIM_NO, RXN, TOT("water"), ACT("H2O"), -LA("H+"), ALK, TOT("Ca"), TOT("C(4)")
+ 50 PUNCH EQUI("Calcite"), EQUI("Halite"), SOLN_VOL, y
+ -end
+# ---- sim 1: formacao (salmoura em equilibrio com calcita e CO2(g) SI = -1) ----
+SOLUTION 1 formacao
+ units mol/kgw
+ temp 50
+ pressure 150
+ pH 7.0
+ Na 2.5568
+ Cl 2.5568
+EQUILIBRIUM_PHASES 1
+ CO2(g) -1.0 10
+ Calcite 0 4.8
+SAVE solution 1
+END
+# ---- sim 2: chegada do CO2 (SI = log10 P), calcita e halita ----
+USE solution 1
+EQUILIBRIUM_PHASES 2
+ CO2(g) 2.176091 50
+ Calcite 0 4.8
+ Halite 0 0
+SAVE solution 2
+END
+# ---- sim 3: estado de partida da secagem (ja em equilibrio; calcita n0 = referencia desde a chegada) ----
+USE solution 2
+EQUILIBRIUM_PHASES 3
+ Calcite 0 4.8
+ Halite 0 0
+SAVE solution 3
+SAVE equilibrium_phases 3
+END
+USE solution 3
+USE equilibrium_phases 3
+REACTION 1
+ H2O -1
+ 0.0000 0.5551 1.1102 1.6653 2.2203 2.7754 3.3305 3.8856 4.4407 4.9958 5.5508 6.1059 6.6610 7.2161 7.7712 8.3263 8.8813 9.4364 9.9915 10.5466 11.1017 11.6568 12.2119 12.7669 13.3220 13.8771 14.4322 14.9873 15.5424 16.0974 16.6525 17.2076 17.7627 18.3178 18.8729 19.4280 19.9830 20.5381 21.0932 21.6483 22.2034 22.7585 23.3135 23.8686 24.4237 24.9788 25.5339 26.0890 26.6440 27.1991 27.7542 28.3093 28.8644 29.4195 29.9746 30.5296 31.0847 31.6398 32.1949 32.7500 33.3051 33.8601 34.4152 34.9703 35.5254 36.0805 36.6356 37.1907 37.7457 38.3008 38.8559 39.4110 39.9661 40.5212 41.0762 41.6313 42.1864 42.7415 43.2966 43.8517 44.4067 44.9618 45.5169 46.0720 46.6271 47.1822 47.7373 48.2923 48.8474 49.4025 49.9576 50.5127 51.0678 51.6228 52.1779 52.7330 53.2881 53.8432 54.3983 54.9534 moles
+END

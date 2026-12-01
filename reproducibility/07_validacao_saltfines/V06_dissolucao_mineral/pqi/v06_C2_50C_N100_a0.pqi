@@ -1,0 +1,59 @@
+# V06 frente de calcita em equilibrio, 50 C, 150 atm, NaCl 2.5568 m, N = 100, CO2 influente = 1.00 do total saturado
+# Gerado por V06_dissolucao_mineral/gera_pqi.py (nao editar a mao)
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+# n_cal = 4.786088 mol/kgw; shifts = 1340 (t = 20.100); alphas = [0.0]
+SOLUTION 100 NaCl 2.5568
+ units mol/kgw
+ temp 50.0
+ pressure 150.0
+ pH 7.0
+ Na 2.5568
+ Cl 2.5568
+END
+USE solution 100
+EQUILIBRIUM_PHASES 101
+ Calcite 0 10
+ CO2(g) -1.00 10
+SAVE solution 102
+END
+USE solution 100
+EQUILIBRIUM_PHASES 100
+ CO2(g) 2.176091 50
+SAVE solution 0
+END
+PRINT
+ -reset false
+ -user_print true
+END
+# ---------------- sim 1: alpha = 0.000000 m
+COPY solution 102 1-100
+EQUILIBRIUM_PHASES 1-100
+ Calcite 0 4.786088
+REACTION_PRESSURE 1-100
+ 150.0
+END
+SELECTED_OUTPUT 1
+ -file v06_C2_50C_N100_a0.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s pH Ca_mol/kgw C4_mol/kgw calcita_mol/kgw SI_calcita
+ -start
+ 10 alpha = 0.00000000
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, -LA("H+"), TOT("Ca"), TOT("C(4)"), EQUI("Calcite"), SI("Calcite")
+ -end
+TRANSPORT
+ -cells 100
+ -lengths 100*0.05000000
+ -shifts 1340
+ -time_step 0.01500000
+ -initial_time 0
+ -dispersivities 100*0.00000000
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-100
+ -punch_frequency 20
+ -print_cells 1
+ -print_frequency 1340
+END

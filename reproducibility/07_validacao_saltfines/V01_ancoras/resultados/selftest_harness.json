@@ -1,0 +1,32 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "selftest_harness",
+  "data": "2026-10-07T17:36:49",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/roda_saltfines.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "comando": "OMP_NUM_THREADS=1 /home/labmec/Documentos/venv-firedrake/bin/python /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/selftest_harness.py",
+  "returncode": 0,
+  "tempo_s": 24.4,
+  "stdout": "[1] traçador: max|Y-erfc| = 1.56e-03 (Cr=0.667)\n[2a] Y injetado: salt_err do Model = 2.67 ; com influxo = -2.5e-16\n[2b] P injetado: fines_err com influxo = 2.2e-14; Sf_max = 4.031e-03\n[3] Sa inicial nao uniforme: salt_err = 2.0e-14\n[4] celula 0: |2 celulas - 20 celulas| = 0.0e+00\n[5] reator fechado: erro(dt=0.02)=+2.31e-03, erro(dt=0.005)=+5.86e-04 (ordem 1)\nOK (22 s)\n",
+  "stderr": "",
+  "selftest_md5": "cd001a7788517377410e6b9b70601f5a",
+  "harness_md5": "1f2d719797c49b35cdc82f685fcb49ba"
+ }
+}

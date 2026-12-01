@@ -1,0 +1,137 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "razoes",
+  "data": "2026-10-09T11:41:27",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.9"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "constante": "c_s",
+   "declarado": 0.26,
+   "fisico_central": 0.1486614034574348,
+   "razao": 1.7489408410868663,
+   "razao_min": 1.7424780242495925,
+   "razao_max": 1.8043130211599698,
+   "fisico_min": 0.14409916513978785,
+   "fisico_max": 0.14921278568891588
+  },
+  {
+   "constante": "omega_0",
+   "declarado": 0.13,
+   "fisico_central": 0.06513456988788671,
+   "razao": 1.9958679426879355,
+   "razao_min": 1.9958679426879355,
+   "razao_max": 2.0511935772799825,
+   "fisico_min": 0.06337773354984298,
+   "fisico_max": 0.06513456988788671
+  },
+  {
+   "constante": "c_g_aparente",
+   "declarado": 0.16,
+   "fisico_central": 0.02630219901331243,
+   "razao": 6.083141562384903,
+   "razao_min": 5.932110977463847,
+   "razao_max": 12.241462492934996,
+   "fisico_min": 0.013070333719712163,
+   "fisico_max": 0.026971848741171853
+  },
+  {
+   "constante": "c_g_gas",
+   "declarado": 0.16,
+   "fisico_central": 0.048649227736172106,
+   "razao": 3.288849740178617,
+   "razao_min": 3.1461487317028896,
+   "razao_max": 7.020840628349416,
+   "fisico_min": 0.022789293828140298,
+   "fisico_max": 0.05085582839352866
+  },
+  {
+   "constante": "c_w_volume",
+   "declarado": 0.08,
+   "fisico_central": 0.0015587918200960975,
+   "razao": 51.32179869603633,
+   "razao_min": 47.773204160424335,
+   "razao_max": 63.760397505596785,
+   "fisico_min": 0.001254697322001133,
+   "fisico_max": 0.0016745789068565884
+  },
+  {
+   "constante": "c_w_massa",
+   "declarado": 0.08,
+   "fisico_central": 0.0023221593979755838,
+   "razao": 34.45069277748226,
+   "razao_min": 34.12872860829386,
+   "razao_max": 42.38199825234313,
+   "fisico_min": 0.001887593867652928,
+   "fisico_max": 0.002344066224036211
+  },
+  {
+   "constante": "c_e_calcita_abs",
+   "declarado": 0.015,
+   "fisico_central": 0.0013465569300054653,
+   "razao": 11.139521594485513,
+   "razao_min": 8.606275246293643,
+   "razao_max": 16.528570988352243,
+   "fisico_min": 0.0009075194710160101,
+   "fisico_max": 0.001742914277167682
+  },
+  {
+   "constante": "c_e_dolomita_abs",
+   "declarado": 0.015,
+   "fisico_central": 0.0012483778355580955,
+   "razao": 12.01559301418881,
+   "razao_min": 8.161205290906212,
+   "razao_max": 18.84005129149354,
+   "fisico_min": 0.0007961761763765813,
+   "fisico_max": 0.0018379638135943047
+  },
+  {
+   "constante": "c_e_dCa_calcita",
+   "declarado": 0.015,
+   "fisico_central": 0.0011719917970174425,
+   "razao": 12.798724392246541,
+   "razao_min": 8.753694652301439,
+   "razao_max": 12.818216864746425,
+   "fisico_min": 0.001170209566453355,
+   "fisico_max": 0.0017135621695527547
+  },
+  {
+   "constante": "c_e_dCa_dolomita",
+   "declarado": 0.015,
+   "fisico_central": 0.0010905364960730958,
+   "razao": 13.754697851941113,
+   "razao_min": 8.289680904010716,
+   "razao_max": 13.775356856466466,
+   "fisico_min": 0.0010889010104270843,
+   "fisico_max": 0.0018094785762794191
+  },
+  {
+   "constante": "c_s (com CO2)",
+   "declarado": 0.26,
+   "fisico_central": 0.1441043664854804,
+   "razao": 1.804247895751285,
+   "razao_min": null,
+   "razao_max": null,
+   "fisico_min": null,
+   "fisico_max": null
+  }
+ ]
+}

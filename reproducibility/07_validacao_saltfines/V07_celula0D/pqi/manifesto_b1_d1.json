@@ -1,0 +1,26 @@
+{
+ "v07_B1_evap_50C": {
+  "sim": {
+   "2": "a_sem_co2_halita",
+   "3": "b_co2_halita",
+   "4": "c_sem_co2_sem_halita",
+   "5": "d_co2_sem_halita"
+  },
+  "n_pontos": 101,
+  "db": "pitzer.dat"
+ },
+ "v07_B1_evap_50C_401": {
+  "sim": {
+   "2": "a_sem_co2_halita",
+   "3": "b_co2_halita",
+   "4": "c_sem_co2_sem_halita",
+   "5": "d_co2_sem_halita"
+  },
+  "n_pontos": 401,
+  "db": "pitzer.dat"
+ },
+ "v07_D1_50C": {
+  "db": "pitzer.dat",
+  "nota": "TRANSPORT 2 celulas, 40 dias, 1 linha por dia (celula 1)"
+ }
+}

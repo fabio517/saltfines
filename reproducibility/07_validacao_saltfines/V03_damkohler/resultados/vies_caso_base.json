@@ -1,0 +1,22 @@
+{
+ "entradas": {
+  "L": 100.0,
+  "N": 800,
+  "dx": 0.125,
+  "u": 1.0,
+  "phi0": 0.3,
+  "v": 3.3333333333333335,
+  "tau_salt": 0.2,
+  "c_s": 0.26
+ },
+ "aviso": "Valido para salmoura monofasica (f = 0, S_l ~ 1), que e o que V03(b) mediu. No caso base bifasico o Da local e phi S_l dx/(u (1 - f) tau) (portador psi_l = (1 - f)/S_l) e nao foi medido em V03.",
+ "Da_Sl1": 0.18749999999999997,
+ "vies_Sl1_forma_exata": 0.09106616046561777,
+ "vies_Sl1_aprox_Da_sobre_2": 0.09374999999999999,
+ "Da_Sl_0p9948": 0.18653004377238358,
+ "vies_Sl_0p9948": 0.09060774922481474,
+ "A_eq_V03": 0.005173099880620754,
+ "matriz_Da_1mcs": 0.13874999999999998,
+ "matriz_vies_forma_exata": 0.06787309338982395,
+ "razao_Da_matriz_sobre_Sl1": 0.74
+}

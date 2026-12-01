@@ -1,0 +1,98 @@
+{
+  "_leia_me": [
+    "Caso termodinamicamente consistente (TC), proposto em 16/10/2026 a partir da validacao contra o PHREEQC.",
+    "NAO FOI RODADO. Ver PROPOSTA.md (fontes de cada constante, previsoes a priori e criterios).",
+    "Rodar depois com: python -m saltfines evaluate caso_TC_A.json (ou TC_B); OMP_NUM_THREADS=1."
+  ],
+  "versao": 1,
+  "resposta": "skin_k",
+  "pvi": 10.0,
+  "amostragem_pvi": 0.25,
+  "parametros": {
+    "dominio_e_numerica": {
+      "_nota": "dx = 0.1: resolve l_cry = u tau_s/phi0 = 0.67 (dx <= l_cry/5) e mantem tau_s v_D/dx = 0.02 << 1 (sal fantasma pequeno)",
+      "domain_length": 100.0,
+      "mesh_cells": 1000,
+      "dt_init": 0.005,
+      "dt_min": 1e-07,
+      "dt_max": 0.02
+    },
+    "petrofisica_e_fluidos": {
+      "_nota": "mantidos do caso base (Kamyabi); ver a variante de viscosidades em PROPOSTA.md, secao 5",
+      "porosidade": 0.3,
+      "visc_gas": 0.014,
+      "visc_water": 0.55,
+      "u_darcy": 1.0
+    },
+    "equilibrio": {
+      "_fonte": "PHREEQC 3.8.6, pitzer.dat, 50 C, 150 atm, NaCl 2.5568 mol/kgw (V01_ancoras/resultados/ancoras.json, mapa_unidades.json)",
+      "_c_g": "aparente (inchamento da salmoura); dilui a salinidade da salmoura saturada em CO2 para omega_0 (1 - c_w - c_g)/(1 - c_w) = 0.063419 (PHREEQC: 0.063421)",
+      "c_g": 0.02630219901331243,
+      "_c_w": "y0 V_w / V_m (gas umido sobre a salmoura do aquifero); reproduz a velocidade da frente seca a 1 % (V09)",
+      "c_w": 0.0015587918200960975,
+      "_c_s": "solubilidade da halita na salmoura SATURADA EM CO2 (cristal): e onde a precipitacao acontece",
+      "c_s": 0.1441043664854804,
+      "_omega_0": "salinidade inicial na salmoura SEM CO2 (cristal): o modelo aplica a diluicao por c_g; base mista coerente",
+      "omega_0": 0.06513456988788671
+    },
+    "brooks_corey": {
+      "s_gr": 0.0,
+      "s_wr": 0.558,
+      "n_g": 3.2,
+      "n_w": 2.9,
+      "krg_max": 0.3319,
+      "krw_max": 1.0
+    },
+    "cinetica_do_sal": {
+      "_nota": "nao termodinamicos; tau_salt dentro da janela tau_s v_D << dx << u tau_s/phi0",
+      "tau_salt": 0.2,
+      "lambda_salt": 0.5,
+      "tau_strand": 0.05,
+      "sl_film": 0.02,
+      "chi_gas_salt": 0.0,
+      "use_stranding": true
+    },
+    "finos": {
+      "sigma_ai": 0.0,
+      "b_mrf": 1.0,
+      "tau_men": 0.1,
+      "use_meniscus": true,
+      "lambda_fines": 0.5,
+      "b_lambda": 5.0,
+      "chi_gas_fines": 1.0,
+      "_nota": "desligados no TC-A: sigma_ai = 0 (sem inventario aderido)"
+    },
+    "dissolucao_mineral": {
+      "c_e": 0.0,
+      "gamma_diss": 0.042,
+      "alpha_diss": 0.075,
+      "eps_diss": 15.0,
+      "phi_max_ratio": 1.05,
+      "phi_min_ratio": 0.2,
+      "_nota": "desligada no TC-A: c_e = 0 (sem dissolucao, sem poro criado, phi constante exceto pelo sal)"
+    },
+    "dano": {
+      "_nota": "provisorios: o skin nao e resultado validado",
+      "beta_a": 1000.0,
+      "beta_f": 500.0,
+      "n_kc": 3.0,
+      "use_kozeny_carman": true,
+      "gas_damage_split": 0.0
+    },
+    "geometria_do_skin": {
+      "r_w": 0.1,
+      "r_skin": 10.0,
+      "r_e": 500.0
+    },
+    "injecao": {
+      "_nota": "CO2 puro e seco, como os pacotes do PHREEQC",
+      "c_inlet": 1.0
+    },
+    "salvaguardas_numericas": {
+      "s_min": 0.001,
+      "q_floor": 0.001,
+      "tiny": 1e-12
+    }
+  },
+  "descricao": "TC-A, nucleo termodinamico: sal e secagem com fechamentos do PHREEQC; sem dissolucao mineral (c_e = 0) e sem finos (sigma_ai = 0), para comparacao direta com B1, D1, D3 e com as formas fechadas."
+}

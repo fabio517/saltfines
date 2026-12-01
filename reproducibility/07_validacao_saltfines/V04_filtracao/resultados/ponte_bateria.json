@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "teste": "V04_filtracao",
+  "nome": "ponte_bateria",
+  "data": "2026-10-07T18:54:39",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "c_saida_c0_bateria": 0.018316,
+  "c_saida_c0_local": 0.018316,
+  "exp_m4": 0.01831563888873418,
+  "massa_retida_bateria": 6.9886639,
+  "massa_retida_local": 6.9886639,
+  "massa_retida_M2": 6.98866,
+  "dif_cenario_c": 4.7169668999924586e-06,
+  "dif_cenario_S": 3.668384811690426e-05
+ }
+}

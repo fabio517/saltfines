@@ -1,0 +1,38 @@
+# M3.3 Fase CO2 umida (GAS_PHASE CO2(g)+H2O(g), pressao fixa), 60 C, 148.043 atm, pitzer.dat
+# Gerado por ferramentas/gerar_pqi_m3.py (nao editar a mao)
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+SELECTED_OUTPUT 1
+ -file m3_03_gas_umido_pitzer_60C_148p04atm_ponte_bateria.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings  gas_p  n_co2g  n_h2og  gas_vm  mco2aq  mw  aw  rho  vol  ph  na
+ 10 PUNCH GAS_P
+ 20 PUNCH GAS("CO2(g)")
+ 30 PUNCH GAS("H2O(g)")
+ 40 PUNCH GAS_VM*1000
+ 50 PUNCH TOT("C(4)")
+ 60 PUNCH TOT("water")
+ 70 PUNCH ACT("H2O")
+ 80 PUNCH RHO
+ 90 PUNCH SOLN_VOL
+ 100 PUNCH -LA("H+")
+ 110 PUNCH TOT("Na")
+END
+SOLUTION 1
+ units mol/kgw
+ temp 60
+ pressure 148.043
+ pH 7.0
+ Na 2.000000
+ Cl 2.000000
+END
+USE SOLUTION 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.043
+ -volume 2
+ -temperature 60
+ CO2(g) 148.043
+ H2O(g) 0
+END

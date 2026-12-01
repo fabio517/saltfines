@@ -1,0 +1,25 @@
+{
+ "v3": {
+  "n_celulas": 64,
+  "dx": 0.125,
+  "x_max": 7.9375,
+  "plato_mediana_1_4p5": 0.021168304345969023,
+  "Sa_max": 0.027037063564972548,
+  "x_ultima_celula_Sa_gt_1e-6": 5.4375,
+  "integral_Sa": 0.11423271820567728,
+  "fonte": "resultados_v3/v3_campos snapshot 18",
+  "pvi": 0.34999999999999537,
+  "arquivo": "/home/labmec/Documentos/co2-injection/participants/fabio_martins/resultados_v3/v3_campos/v3_campos_18.vtu"
+ },
+ "S1": {
+  "n_celulas": 64,
+  "dx": 0.125,
+  "x_max": 7.9375,
+  "plato_mediana_1_4p5": 0.012284950371507024,
+  "Sa_max": 0.015446027821910506,
+  "x_ultima_celula_Sa_gt_1e-6": 4.4375,
+  "integral_Sa": 0.05514100111113336,
+  "fonte": "V10_deposito_sal/resultados/saltfines/b_S1_N800.npz",
+  "pvi": 0.35
+ }
+}

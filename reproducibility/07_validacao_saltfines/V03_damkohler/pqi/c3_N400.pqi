@@ -1,0 +1,150 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE V03 - C3 taxa linear no deficit, N = 400 celulas (Da por celula 0.0125/0.125/1.25)
+# Gerado por V03_damkohler/gera_c3.py a partir de 03_transporte_reativo_1D/C3_taxa_linear.pqi.
+# Coluna fisica fixa: L = 1 m, v = 1e-4 m/s, k = 5e-4 / 5e-3 / 5e-2 1/s, Ca_eq = 0.036053 mol/kgw.
+# dx = 0.0025 m; time_step = dx/v = 25 s; shifts = 410 (estacionario em N shifts).
+# Da por celula = k dx/v; face de saida da celula i em x = i dx; solucao analitica Ca_eq (1 - exp(-Da i)).
+RATES
+Calcite_lin
+ -start
+ 1 REM taxa linear no deficit de Ca (so para teste com solucao analitica)
+ 2 REM PARM(1) = k (1/s), PARM(2) = Ca_eq (mol/kgw)
+ 10 rate = PARM(1) * (PARM(2) - TOT("Ca")) * TOT("water")
+ 20 SAVE rate * TIME
+ -end
+END
+SOLUTION 1000 salmoura de formacao NaCl 2 m (base)
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-3
+END
+USE solution 1000
+EQUILIBRIUM_PHASES 1000   # influente saturado em CO2 a 150 bar (numero 1000 > celulas)
+ CO2(g) 2.1704 50         # log10(148.04 atm)
+SAVE solution 0
+END
+USE solution 1000
+EQUILIBRIUM_PHASES 1001   # agua inicial: calcita + CO2(g) 0.1 atm (antes da injecao)
+ CO2(g) -1.0 10
+ Calcite 0 10
+SAVE solution 1002
+END
+PRINT
+ -reset false
+ -user_print true
+END
+# ---------------- sim 1: Da = 0.0125 por celula (k = 0.0005 1/s), N = 400
+COPY solution 0 1-400
+KINETICS 1-400
+Calcite_lin
+ -formula CaCO3 1
+ -m0 1000   # mol/kgw (7.13 na bateria); a lei linear nao depende de M, mas 7.13 se esgota na celula 1 apos ~276 shifts
+ -parms 0.0005 0.036053   # k (1/s), Ca_eq (mol/kgw)
+REACTION_PRESSURE 1-400
+ 148.04   # atm = 150 bar
+END
+SELECTED_OUTPUT 1
+ -file c3_N400_sim1.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings sim Da shift cell x_face_m t_s Ca_mol/kgw Ca_analit_linear
+ -start
+ 10 Da = 0.0125
+ 20 xf = CELL_NO * 0.0025
+ 30 ya = 0.036053 * (1 - EXP(-Da * CELL_NO))
+ 40 PUNCH SIM_NO, Da, STEP_NO, CELL_NO, xf, TOTAL_TIME, TOT("Ca"), ya
+ -end
+TRANSPORT
+ -cells 400
+ -lengths 400*0.0025
+ -shifts 410
+ -time_step 25   # s = dx/v
+ -initial_time 0
+ -dispersivities 400*0
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-400
+ -punch_frequency 410
+ -print_cells 1
+ -print_frequency 410
+END
+# ---------------- sim 2: Da = 0.125 por celula (k = 0.005 1/s), N = 400
+COPY solution 0 1-400
+KINETICS 1-400
+Calcite_lin
+ -formula CaCO3 1
+ -m0 1000   # mol/kgw (7.13 na bateria); a lei linear nao depende de M, mas 7.13 se esgota na celula 1 apos ~276 shifts
+ -parms 0.005 0.036053   # k (1/s), Ca_eq (mol/kgw)
+REACTION_PRESSURE 1-400
+ 148.04   # atm = 150 bar
+END
+SELECTED_OUTPUT 1
+ -file c3_N400_sim2.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings sim Da shift cell x_face_m t_s Ca_mol/kgw Ca_analit_linear
+ -start
+ 10 Da = 0.125
+ 20 xf = CELL_NO * 0.0025
+ 30 ya = 0.036053 * (1 - EXP(-Da * CELL_NO))
+ 40 PUNCH SIM_NO, Da, STEP_NO, CELL_NO, xf, TOTAL_TIME, TOT("Ca"), ya
+ -end
+TRANSPORT
+ -cells 400
+ -lengths 400*0.0025
+ -shifts 410
+ -time_step 25   # s = dx/v
+ -initial_time 0
+ -dispersivities 400*0
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-400
+ -punch_frequency 410
+ -print_cells 1
+ -print_frequency 410
+END
+# ---------------- sim 3: Da = 1.25 por celula (k = 0.05 1/s), N = 400
+COPY solution 0 1-400
+KINETICS 1-400
+Calcite_lin
+ -formula CaCO3 1
+ -m0 1000   # mol/kgw (7.13 na bateria); a lei linear nao depende de M, mas 7.13 se esgota na celula 1 apos ~276 shifts
+ -parms 0.05 0.036053   # k (1/s), Ca_eq (mol/kgw)
+REACTION_PRESSURE 1-400
+ 148.04   # atm = 150 bar
+END
+SELECTED_OUTPUT 1
+ -file c3_N400_sim3.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings sim Da shift cell x_face_m t_s Ca_mol/kgw Ca_analit_linear
+ -start
+ 10 Da = 1.25
+ 20 xf = CELL_NO * 0.0025
+ 30 ya = 0.036053 * (1 - EXP(-Da * CELL_NO))
+ 40 PUNCH SIM_NO, Da, STEP_NO, CELL_NO, xf, TOTAL_TIME, TOT("Ca"), ya
+ -end
+TRANSPORT
+ -cells 400
+ -lengths 400*0.0025
+ -shifts 410
+ -time_step 25   # s = dx/v
+ -initial_time 0
+ -dispersivities 400*0
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-400
+ -punch_frequency 410
+ -print_cells 1
+ -print_frequency 410
+END

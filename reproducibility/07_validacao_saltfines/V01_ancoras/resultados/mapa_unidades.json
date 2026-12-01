@@ -1,0 +1,595 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "mapa_unidades",
+  "data": "2026-10-09T11:41:27",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.9"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "cenario": {
+   "T_C": 50.0,
+   "P_atm": 150.0,
+   "P_nota": "o pacote rotula 150 'bar' e o PHREEQC recebe 150 atm; 148.04 atm (= 150 bar) so como sensibilidade",
+   "NaCl_m0_mol_kgw": 2.5568,
+   "w0": 0.13000095648112442,
+   "banco": "pitzer.dat (CLI 3.8.6)",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169"
+  },
+  "V_hal": {
+   "valor": 26.9943648960739,
+   "unidade": "cm3/mol",
+   "definicao": "M_NaCl/rho_halita = 58.4428/2.165 (saltfines.chemistry.units)",
+   "fonte": "pacote",
+   "banda": [
+    26.9943648960739,
+    27.1
+   ],
+   "largura_rel": 0.003913227976756908,
+   "meia_largura_rel": 0.001956613988378454,
+   "nota": "27.1 = -Vm da halita no pitzer.dat/phreeqc.dat (+0.39 %)"
+  },
+  "V_cal": {
+   "valor": 36.9,
+   "unidade": "cm3/mol",
+   "definicao": "-Vm Calcite (pitzer.dat, phreeqc.dat)",
+   "fonte": "bancos"
+  },
+  "V_dol": {
+   "valor": 64.5,
+   "unidade": "cm3/mol",
+   "definicao": "-Vm Dolomite (pitzer.dat, phreeqc.dat)",
+   "fonte": "bancos"
+  },
+  "V_w": {
+   "valor": 18.11596784311572,
+   "unidade": "cm3/mol",
+   "definicao": "18.0153/RHO da agua pura a 50 C/150 atm (bloco i)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    18.11596784311572,
+    18.117483530575072
+   ],
+   "largura_rel": 8.366582853749718e-05,
+   "meia_largura_rel": 4.183291426874859e-05
+  },
+  "V_solvente": {
+   "valor": 1005.5879189379999,
+   "unidade": "cm3/kgw",
+   "definicao": "SOLN_VOL da agua pura",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    1005.5879189379999,
+    1005.6720522669999
+   ],
+   "largura_rel": 8.366581122896712e-05,
+   "meia_largura_rel": 4.183290561448356e-05
+  },
+  "v_b0": {
+   "valor": 1059.63994673,
+   "unidade": "cm3/kgw",
+   "definicao": "SOLN_VOL/kgw da salmoura m0 sem CO2",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    1059.63994673,
+    1059.7112254800002
+   ],
+   "largura_rel": 6.726695253431107e-05,
+   "meia_largura_rel": 3.363347626715554e-05
+  },
+  "v_bCO2": {
+   "valor": 1088.263674475,
+   "unidade": "cm3 por kgw inicial",
+   "definicao": "SOLN_VOL da salmoura m0 saturada em CO2 (EQUILIBRIUM_PHASES)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    1088.263674475,
+    1089.013259081
+   ],
+   "largura_rel": 0.0006887895126716287,
+   "meia_largura_rel": 0.00034439475633581433
+  },
+  "v_sat": {
+   "valor": 1147.2250431349246,
+   "unidade": "cm3/kgw",
+   "definicao": "SOLN_VOL/kgw da salmoura saturada em halita sem CO2",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    1147.2250431349246,
+    1147.9226453274287
+   ],
+   "largura_rel": 0.0006080778977747781,
+   "meia_largura_rel": 0.00030403894888738904
+  },
+  "v_sat_co2": {
+   "valor": 1159.741408321562,
+   "unidade": "cm3/kgw",
+   "definicao": "idem, halita + CO2 em equilibrio",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    1159.741408321562,
+    1164.157124670091
+   ],
+   "largura_rel": 0.003807500807373676,
+   "meia_largura_rel": 0.001903750403686838
+  },
+  "Vbar_CO2": {
+   "valor": 35.46951207024139,
+   "unidade": "cm3/mol",
+   "definicao": "(v_bCO2 - v_b0)/n_CO2: volume molar aparente do CO2 dissolvido",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    35.45313016304685,
+    35.471559239544035
+   ],
+   "largura_rel": 0.000519575134292492,
+   "meia_largura_rel": 0.000259787567146246
+  },
+  "V_ap_NaCl_m0": {
+   "valor": 21.14049897997501,
+   "unidade": "cm3/mol",
+   "definicao": "(v_b0 - V_solvente)/m0",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    21.135464052331038,
+    21.14050630319154
+   ],
+   "largura_rel": 0.00023851144030601572,
+   "meia_largura_rel": 0.00011925572015300786
+  },
+  "Vm_gas_umido_m0": {
+   "valor": 65.70791047876,
+   "unidade": "cm3/mol",
+   "definicao": "GAS_VM do gas CO2+H2O sobre a salmoura m0 (PR)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    61.7396732253186,
+    66.26488086760999
+   ],
+   "largura_rel": 0.06886853666963218,
+   "meia_largura_rel": 0.03443426833481609,
+   "nota": "banda inclui PR-6 %"
+  },
+  "Vm_CO2_parcial_m0": {
+   "valor": 66.08152546988157,
+   "unidade": "cm3/mol",
+   "definicao": "GAS_VM/(1 - y)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    62.09404436846934,
+    66.63923412139816
+   ],
+   "largura_rel": 0.06878155007181867,
+   "meia_largura_rel": 0.034390775035909336
+  },
+  "Vm_CO2_puro_seco": {
+   "valor": 66.45535736268,
+   "unidade": "cm3/mol",
+   "definicao": "GAS_VM de GAS_PHASE so com CO2(g)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    62.44993058056199,
+    67.03090132481
+   ],
+   "largura_rel": 0.06893305409897012,
+   "meia_largura_rel": 0.03446652704948506
+  },
+  "phi_CO2_puro": {
+   "valor": 0.4764534033033,
+   "unidade": "-",
+   "definicao": "PR_PHI(CO2(g)) do CO2 puro",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.4764534033033,
+    0.4806273056666
+   ],
+   "largura_rel": 0.008760357958117033,
+   "meia_largura_rel": 0.004380178979058517
+  },
+  "y0_aquifero": {
+   "valor": 0.005653849369622304,
+   "unidade": "mol/mol",
+   "definicao": "y_H2O do gas sobre a salmoura m0",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.005617610387091267,
+    0.005707006956220981
+   ],
+   "largura_rel": 0.015811629084077496,
+   "meia_largura_rel": 0.007905814542038748
+  },
+  "y_sat": {
+   "valor": 0.004628072553051362,
+   "unidade": "mol/mol",
+   "definicao": "y_H2O do gas sobre a salmoura saturada em halita",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.004598670114055463,
+    0.00490397684039337
+   ],
+   "largura_rel": 0.06596843995814494,
+   "meia_largura_rel": 0.03298421997907247
+  },
+  "y_agua_pura": {
+   "valor": 0.0062295520846135655,
+   "unidade": "mol/mol",
+   "definicao": "y_H2O do gas sobre agua pura",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.006189506990871749,
+    0.006236883574267039
+   ],
+   "largura_rel": 0.0076051348077344864,
+   "meia_largura_rel": 0.0038025674038672432
+  },
+  "a_w_m0": {
+   "valor": 0.9093973570343,
+   "unidade": "-",
+   "definicao": "ACT(H2O) da salmoura m0 sem CO2",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.9093973570343,
+    0.9130687790912
+   ],
+   "largura_rel": 0.004037203350659714,
+   "meia_largura_rel": 0.002018601675329857
+  },
+  "a_w_sat": {
+   "valor": 0.7456715767704,
+   "unidade": "-",
+   "definicao": "ACT(H2O) na saturacao em halita sem CO2",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.7456715767704,
+    0.784283675927
+   ],
+   "largura_rel": 0.05178164269561409,
+   "meia_largura_rel": 0.025890821347807045
+  },
+  "m_CO2_m0": {
+   "valor": 0.8070102659766,
+   "unidade": "mol/kgw",
+   "definicao": "TOT(C(4)) com CO2(g) log10(P)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.8050180332546,
+    0.8285167967368
+   ],
+   "largura_rel": 0.029118295606516367,
+   "meia_largura_rel": 0.014559147803258184
+  },
+  "m_sat": {
+   "valor": 6.317914336957,
+   "unidade": "mol/kgw",
+   "definicao": "Halite 0 10 em agua pura, sem CO2",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    6.317484396972,
+    6.344938809265
+   ],
+   "largura_rel": 0.0043454866319418296,
+   "meia_largura_rel": 0.0021727433159709148
+  },
+  "m_sat_co2": {
+   "valor": 6.191062526441,
+   "unidade": "mol/kgw",
+   "definicao": "Halite 0 10 + CO2(g)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    6.190932316936,
+    6.344739244737
+   ],
+   "largura_rel": 0.024843381429942933,
+   "meia_largura_rel": 0.012421690714971467
+  },
+  "W_res": {
+   "valor": 0.15797818921095672,
+   "unidade": "kgw por L de rocha",
+   "definicao": "phi0 s_wr / v_b0 (phi0 = 0.30, s_wr = 0.558)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.15371713668689954,
+    0.15797818921095672
+   ],
+   "largura_rel": 0.026972410212698177,
+   "meia_largura_rel": 0.013486205106349089,
+   "nota": "banda inclui v_bCO2"
+  },
+  "Ca_form": {
+   "valor": 0.005155763996947,
+   "unidade": "mol/kgw",
+   "definicao": "salmoura m0 + calcita + CO2(g) SI -1",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.0008680602377902,
+    0.005566197056197
+   ],
+   "largura_rel": 0.9112396962290779,
+   "meia_largura_rel": 0.45561984811453893
+  },
+  "ALK0": {
+   "valor": 0.01031267421154,
+   "unidade": "eq/kgw",
+   "definicao": "ALK da salmoura de formacao (SI -1)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.00173706622201,
+    0.01113334128117
+   ],
+   "largura_rel": 0.9111385530481959,
+   "meia_largura_rel": 0.45556927652409795
+  },
+  "Ca_eq": {
+   "valor": 0.03977042620407,
+   "unidade": "mol/kgw",
+   "definicao": "formacao + calcita + CO2(g) log10(P)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.03971772154995,
+    0.05155987605422
+   ],
+   "largura_rel": 0.29776282616398275,
+   "meia_largura_rel": 0.14888141308199138
+  },
+  "c_s": {
+   "valor": 0.1486614034574348,
+   "unidade": "vol. cristal/vol. salmoura",
+   "definicao": "m_sat V_hal / v_sat",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.14409916513978785,
+    0.14921278568891588
+   ],
+   "largura_rel": 0.03439776855458102,
+   "meia_largura_rel": 0.01719888427729051
+  },
+  "omega_0": {
+   "valor": 0.06513456988788671,
+   "unidade": "vol. cristal/vol. salmoura",
+   "definicao": "m0 V_hal / v_b0",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.06337773354984298,
+    0.06513456988788671
+   ],
+   "largura_rel": 0.02697241021269804,
+   "meia_largura_rel": 0.01348620510634902
+  },
+  "c_g_aparente": {
+   "valor": 0.02630219901331243,
+   "unidade": "vol/vol salmoura",
+   "definicao": "(v_bCO2 - v_b0)/v_bCO2",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.013070333719712163,
+    0.026971848741171853
+   ],
+   "largura_rel": 0.5285305237947467,
+   "meia_largura_rel": 0.26426526189737337
+  },
+  "c_g_gas": {
+   "valor": 0.048649227736172106,
+   "unidade": "vol gas/vol salmoura",
+   "definicao": "n_CO2 V_m,CO2(PR)/V_salmoura (gas umido sobre m0)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.022789293828140298,
+    0.05085582839352866
+   ],
+   "largura_rel": 0.5769163432068231,
+   "meia_largura_rel": 0.28845817160341153
+  },
+  "c_g_gas_alt_Vw": {
+   "valor": 0.04857339371792297,
+   "unidade": "vol gas/vol salmoura",
+   "definicao": "como c_g_gas com V_m,CO2 = (GAS_VM - y V_w)/(1 - y) (coerente com w_g = c_w fisico); so informacao, S1g usa c_g_gas",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "nota": "-0.16 % contra c_g_gas"
+  },
+  "c_w_volume": {
+   "valor": 0.0015587918200960975,
+   "unidade": "vol agua liq./vol gas",
+   "definicao": "y V_w / V_m,gas",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.001254697322001133,
+    0.0016745789068565884
+   ],
+   "largura_rel": 0.26936347717655484,
+   "meia_largura_rel": 0.13468173858827742,
+   "nota": "forma exata c_w/(1-c_w) = [y/(1-y)] V_w/V_m,CO2 da 0.00155637"
+  },
+  "c_w_massa": {
+   "valor": 0.0023221593979755838,
+   "unidade": "kg agua/kg gas",
+   "definicao": "y M_w/(y M_w + (1-y) M_CO2)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.001887593867652928,
+    0.002344066224036211
+   ],
+   "largura_rel": 0.19657236138967354,
+   "meia_largura_rel": 0.09828618069483677
+  },
+  "c_e_dCa_calcita": {
+   "valor": 0.0011719917970174425,
+   "unidade": "vol mineral/vol salmoura",
+   "definicao": "(Ca_eq - Ca_form) V_cal / (SOLN_VOL/kgw)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.001170209566453355,
+    0.0017135621695527547
+   ],
+   "largura_rel": 0.4636146809919293,
+   "meia_largura_rel": 0.23180734049596466
+  },
+  "c_e_abs_calcita": {
+   "valor": 0.0013465569300054653,
+   "unidade": "vol mineral/vol salmoura",
+   "definicao": "Ca_eq V_cal/(SOLN_VOL/kgw), NaCl puro",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.0009075194710160101,
+    0.001742914277167682
+   ],
+   "largura_rel": 0.6203932322031726,
+   "meia_largura_rel": 0.3101966161015863,
+   "nota": "limite superior (M3)"
+  },
+  "c_e_S3": {
+   "valor": 0.0011719917970174425,
+   "unidade": "vol mineral/vol salmoura",
+   "definicao": "(Ca_eq - Ca_form) V_cal / v_eq: Ca aberto, V_b = salmoura em equilibrio (CO2 + Ca); c_e de S3 e S3A",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.0011631609394553433,
+    0.001554756254666376
+   ],
+   "largura_rel": 0.3341280341787278,
+   "meia_largura_rel": 0.1670640170893639,
+   "nota": "banda = alternativas isoladas (base de volume, aberto/fechado, SI da formacao, banco, pressao); detalhe em resultados/ce_fisico.json"
+  },
+  "fator_desagregacao_S3": {
+   "um_sobre_gamma": 23.809523809523807,
+   "gamma_diss": 0.042,
+   "poro_criado_por_vol_salmoura": 0.027904566595653393,
+   "mineral_dissolvido_por_vol_salmoura": 0.0011719917970174425,
+   "declarado_S0": {
+    "c_e": 0.015,
+    "gamma": 0.042,
+    "poro_criado_por_vol_salmoura": 0.3571428571428571
+   },
+   "classe": "E"
+  },
+  "f_star_V": {
+   "valor": 0.5618595790632621,
+   "unidade": "-",
+   "definicao": "1 - omega_0/c_s (volume de salmoura evaporado no inicio da halita)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.5598776962553816,
+    0.5692177009803175
+   ],
+   "largura_rel": 0.01662337899534907,
+   "meia_largura_rel": 0.008311689497674536
+  },
+  "f_star_W": {
+   "valor": 0.5953094860682342,
+   "unidade": "-",
+   "definicao": "1 - m0/m_sat (massa de agua)",
+   "fonte": "resultados/ancoras.json[pitzer_150atm]",
+   "banda": [
+    0.5870088915355152,
+    0.5970331508530056
+   ],
+   "largura_rel": 0.016838736072721384,
+   "meia_largura_rel": 0.008419368036360692
+  },
+  "fatores": {
+   "Sa_para_mol_NaCl_por_m3_rocha": 37044.76856002793,
+   "chi_aparente_para_mol_CO2_por_kgw": "n = chi v_b0 / (Vbar_CO2 (1 - chi))",
+   "M_para_mol_mineral_por_kgw": "n = M v_b / (S_l V_mineral)  [M por volume poroso; M = c_eq S_l (kinetics.py:116); v_b em volume de salmoura por kgw]",
+   "massa_NaCl": "w = 58.4428 m/(1000 + 58.4428 m)",
+   "agua_evaporada_por_vol_gas": "c_w (volume) ou c_w_massa * rho_gas / rho_w (massa)",
+   "CO2_kg_por_kg_agua_para_secar": 430.6336597185283
+  },
+  "piso_tolerancia_V05_V12": {
+   "c_s": 0.03439776855458102,
+   "omega_0": 0.02697241021269804,
+   "c_g_aparente": 0.5285305237947467,
+   "c_g_gas": 0.5769163432068231,
+   "c_w_volume": 0.26936347717655484,
+   "c_w_massa": 0.19657236138967354,
+   "c_e_calcita_abs": 0.6203932322031726,
+   "c_e_dolomita_abs": 0.8345130837347696,
+   "c_e_dCa_calcita": 0.4636146809919293,
+   "c_e_dCa_dolomita": 0.6607551131457378,
+   "c_e_S3": 0.3341280341787278
+  },
+  "piso_tolerancia_V05_V12_definicao": "largura total relativa (max - min)/central, adimensional; maior que o maior desvio unilateral do central",
+  "piso_tolerancia_V05_V12_info": {
+   "c_s": {
+    "desvio_unilateral_max_rel": 0.030688788155785404,
+    "desvio_inf_rel": 0.030688788155785404,
+    "desvio_sup_rel": 0.003708980398795622,
+    "meia_largura_rel": 0.01719888427729051
+   },
+   "omega_0": {
+    "desvio_unilateral_max_rel": 0.02697241021269804,
+    "desvio_inf_rel": 0.02697241021269804,
+    "desvio_sup_rel": 0.0,
+    "meia_largura_rel": 0.01348620510634902
+   },
+   "c_g_aparente": {
+    "desvio_unilateral_max_rel": 0.503070685721113,
+    "desvio_inf_rel": 0.503070685721113,
+    "desvio_sup_rel": 0.025459838073633733,
+    "meia_largura_rel": 0.26426526189737337
+   },
+   "c_g_gas": {
+    "desvio_unilateral_max_rel": 0.5315589807154164,
+    "desvio_inf_rel": 0.5315589807154164,
+    "desvio_sup_rel": 0.04535736249140668,
+    "meia_largura_rel": 0.28845817160341153
+   },
+   "c_w_volume": {
+    "desvio_unilateral_max_rel": 0.1950834576975247,
+    "desvio_inf_rel": 0.1950834576975247,
+    "desvio_sup_rel": 0.07428001947903012,
+    "meia_largura_rel": 0.13468173858827742
+   },
+   "c_w_massa": {
+    "desvio_unilateral_max_rel": 0.18713854471036834,
+    "desvio_inf_rel": 0.18713854471036834,
+    "desvio_sup_rel": 0.009433816679305197,
+    "meia_largura_rel": 0.09828618069483677
+   },
+   "c_e_calcita_abs": {
+    "desvio_unilateral_max_rel": 0.3260444836800723,
+    "desvio_inf_rel": 0.3260444836800723,
+    "desvio_sup_rel": 0.29434874852310033,
+    "meia_largura_rel": 0.3101966161015863
+   },
+   "c_e_dolomita_abs": {
+    "desvio_unilateral_max_rel": 0.4722816772637035,
+    "desvio_inf_rel": 0.3622314064710661,
+    "desvio_sup_rel": 0.4722816772637035,
+    "meia_largura_rel": 0.4172565418673848
+   },
+   "c_e_dCa_calcita": {
+    "desvio_unilateral_max_rel": 0.4620939958057165,
+    "desvio_inf_rel": 0.0015206851862128814,
+    "desvio_sup_rel": 0.4620939958057165,
+    "meia_largura_rel": 0.23180734049596466
+   },
+   "c_e_dCa_dolomita": {
+    "desvio_unilateral_max_rel": 0.659255405752266,
+    "desvio_inf_rel": 0.0014997073934716763,
+    "desvio_sup_rel": 0.659255405752266,
+    "meia_largura_rel": 0.3303775565728689
+   },
+   "c_e_S3": {
+    "desvio_inf_rel": 0.007534914138966342,
+    "desvio_sup_rel": 0.3265931200397614,
+    "desvio_unilateral_max_rel": 0.3265931200397614,
+    "meia_largura_rel": 0.1670640170893639
+   }
+  }
+ }
+}

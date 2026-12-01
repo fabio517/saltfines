@@ -1,0 +1,339 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:saltfines:coreflood-yusof:1.0",
+  "title": "Contrato de dados de um ensaio de testemunho do tipo Yusof (UTP)",
+  "description": "Um documento descreve UM ensaio: um testemunho, uma sequencia de estagios de injecao e as medicoes associadas. Uma campanha e uma lista de documentos. Toda grandeza fisica e um objeto `quantidade` com valor, unidade, incerteza, origem e fonte; `valor: null` com `origem: ausente` registra o que o artigo nao informa (e vira pergunta aos autores). O contrato e dimensional (cm, cm3/min, MPa, mD): a conversao para as variaveis adimensionais do saltfines e feita pelo leitor, nunca pelo autor do arquivo.",
+  "type": "object",
+  "required": ["versao_contrato", "identificacao", "geometria", "rocha", "condicoes", "fluidos", "estagios", "medicoes"],
+  "additionalProperties": false,
+  "properties": {
+    "versao_contrato": {"const": "1.0"},
+    "identificacao": {
+      "type": "object",
+      "required": ["id_ensaio", "referencia", "doi"],
+      "additionalProperties": false,
+      "properties": {
+        "id_ensaio": {"type": "string", "description": "Identificador unico, p. ex. yusof2021_core17."},
+        "nome_testemunho": {"type": "string"},
+        "referencia": {"type": "string"},
+        "doi": {"type": "string", "pattern": "^10\\."},
+        "arquivo": {"type": "string", "description": "Caminho do PDF ou do arquivo de dados brutos."},
+        "laboratorio": {"type": "string"},
+        "data_ensaio": {"type": "string"},
+        "ensaios_relacionados": {"type": "array", "items": {"type": "string"}, "description": "Ids de ensaios da mesma serie (mesmo bloco de rocha, um fator variado)."},
+        "replica_de": {"type": ["string", "null"], "description": "Id do ensaio do qual este e replica; null se nao ha replica."},
+        "notas": {"type": "string"}
+      }
+    },
+    "geometria": {
+      "type": "object",
+      "required": ["comprimento", "diametro"],
+      "additionalProperties": false,
+      "properties": {
+        "comprimento": {"$ref": "#/definitions/quantidade"},
+        "diametro": {"$ref": "#/definitions/quantidade"},
+        "orientacao": {"enum": ["horizontal", "vertical_para_cima", "vertical_para_baixo", "ausente"]},
+        "volume_poroso": {"$ref": "#/definitions/quantidade"},
+        "volume_morto_linhas": {"$ref": "#/definitions/quantidade", "description": "Volume entre a bomba/acumulador e a face de entrada, e da face de saida ao coletor. Decide o instante da irrupcao."}
+      }
+    },
+    "rocha": {
+      "type": "object",
+      "required": ["litologia", "porosidade", "permeabilidade_inicial"],
+      "additionalProperties": false,
+      "properties": {
+        "litologia": {"type": "string"},
+        "bloco": {"type": "string"},
+        "porosidade": {"$ref": "#/definitions/quantidade"},
+        "metodo_porosidade": {"type": "string"},
+        "permeabilidade_inicial": {
+          "type": "object",
+          "description": "Uma entrada por fluido de medida. A do ensaio (k_i de RIC) e a que tem `usada_no_RIC: true`.",
+          "required": ["medidas"],
+          "additionalProperties": false,
+          "properties": {
+            "medidas": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["fluido", "k"],
+                "additionalProperties": false,
+                "properties": {
+                  "fluido": {"enum": ["salmoura", "gas_N2", "gas_He", "gas_ar", "CO2", "ausente"]},
+                  "k": {"$ref": "#/definitions/quantidade"},
+                  "correcao_klinkenberg": {"type": ["boolean", "null"]},
+                  "estado_do_testemunho": {"enum": ["seco", "saturado", "ausente"]},
+                  "usada_no_RIC": {"type": "boolean"}
+                }
+              }
+            }
+          }
+        },
+        "mineralogia": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["mineral", "fracao_massica_pct"],
+            "additionalProperties": false,
+            "properties": {
+              "mineral": {"type": "string"},
+              "fracao_massica_pct": {"$ref": "#/definitions/quantidade"},
+              "metodo": {"enum": ["DRX", "FRX", "petrografia", "outro"]}
+            }
+          }
+        },
+        "argila_total_pct": {"$ref": "#/definitions/quantidade"},
+        "carbonato_total_pct": {"$ref": "#/definitions/quantidade", "description": "Alimenta gamma_diss (fracao carbonatica da rocha)."},
+        "tamanho_de_garganta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "metodo": {"type": "string"},
+            "media": {"$ref": "#/definitions/quantidade"},
+            "mediana": {"$ref": "#/definitions/quantidade"},
+            "moda": {"$ref": "#/definitions/quantidade"}
+          }
+        },
+        "area_superficial": {"$ref": "#/definitions/quantidade"},
+        "permeabilidades_relativas": {
+          "type": "object",
+          "description": "Se medidas na mesma rocha. Ausentes, o leitor usa Brooks-Corey declarado e a escolha entra na sensibilidade.",
+          "additionalProperties": false,
+          "properties": {
+            "S_wr": {"$ref": "#/definitions/quantidade"},
+            "S_gr": {"$ref": "#/definitions/quantidade"},
+            "krg_max": {"$ref": "#/definitions/quantidade"},
+            "krw_max": {"$ref": "#/definitions/quantidade"},
+            "n_g": {"$ref": "#/definitions/quantidade"},
+            "n_w": {"$ref": "#/definitions/quantidade"},
+            "origem_das_curvas": {"type": "string"}
+          }
+        },
+        "preparo": {"type": "string", "description": "Corte, limpeza, secagem (T, tempo), saturacao (vacuo ou por fluxo)."}
+      }
+    },
+    "condicoes": {
+      "type": "object",
+      "required": ["temperatura", "pressao_de_poro", "pressao_confinante"],
+      "additionalProperties": false,
+      "properties": {
+        "temperatura": {"$ref": "#/definitions/quantidade"},
+        "pressao_de_poro": {"$ref": "#/definitions/quantidade", "description": "Contrapressao na saida (BPR). E a pressao em que o PHREEQC calcula as constantes."},
+        "pressao_confinante": {"$ref": "#/definitions/quantidade"},
+        "fase_do_CO2": {"enum": ["supercritico", "liquido", "gas", "ausente"]},
+        "temperatura_da_bomba": {"$ref": "#/definitions/quantidade", "description": "Temperatura em que a vazao nominal e medida. Se diferente da do testemunho, a vazao in situ do CO2 muda pela razao de densidades."}
+      }
+    },
+    "fluidos": {
+      "type": "object",
+      "description": "Catalogo de fluidos, referenciados pelos estagios por chave.",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/definitions/fluido"}
+    },
+    "estado_inicial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fluido_saturante": {"type": "string", "description": "Chave em `fluidos`."},
+        "saturacao_de_agua": {"$ref": "#/definitions/quantidade"},
+        "metodo_de_saturacao": {"type": "string"}
+      }
+    },
+    "estagios": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ordem", "papel", "fluido", "vazao"],
+        "additionalProperties": false,
+        "properties": {
+          "ordem": {"type": "integer", "minimum": 1},
+          "papel": {"enum": ["saturacao_e_k_inicial", "pre_lavagem", "injecao_CO2", "ressaturacao_e_k_final", "tratamento", "repouso", "outro"]},
+          "fluido": {"type": "string", "description": "Chave em `fluidos`."},
+          "vazao": {"$ref": "#/definitions/quantidade", "description": "Vazao volumetrica da bomba, na condicao declarada em `condicao_da_vazao`."},
+          "condicao_da_vazao": {"enum": ["testemunho", "bomba", "ausente"]},
+          "volumes_porosos": {"$ref": "#/definitions/quantidade"},
+          "duracao": {"$ref": "#/definitions/quantidade"},
+          "sentido": {"enum": ["direto", "reverso", "ausente"]},
+          "criterio_de_parada": {"type": "string", "description": "VP fixo, dP estavel, secagem completa, etc."},
+          "simulavel": {"type": "boolean", "description": "false para estagios que o leitor nao deve simular (p. ex. repouso fora do porta-testemunho)."},
+          "notas": {"type": "string"}
+        }
+      }
+    },
+    "medicoes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "escalares": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["grandeza", "valor", "definicao"],
+            "additionalProperties": false,
+            "properties": {
+              "grandeza": {"enum": ["RIC", "k_final", "razao_k", "delta_porosidade", "porosidade_final", "delta_massa_seca", "massa_efluente_solido", "massa_sal_efluente", "pH_efluente", "S_w_final", "comprimento_zona_seca", "fracao_face_coberta_por_sal", "tempo_de_irrupcao", "outro"]},
+              "nome": {"type": "string"},
+              "valor": {"$ref": "#/definitions/quantidade"},
+              "definicao": {
+                "type": "object",
+                "description": "A definicao operacional decide o observavel do modelo. Sem ela o numero nao e comparavel.",
+                "required": ["formula"],
+                "additionalProperties": false,
+                "properties": {
+                  "formula": {"type": "string"},
+                  "fluido_de_medida_inicial": {"enum": ["salmoura", "gas_N2", "gas_He", "gas_ar", "CO2", "ausente", "nao_se_aplica"]},
+                  "fluido_de_medida_final": {"enum": ["salmoura", "gas_N2", "gas_He", "gas_ar", "CO2", "ausente", "nao_se_aplica"]},
+                  "estagio_inicial": {"type": ["integer", "null"]},
+                  "estagio_final": {"type": ["integer", "null"]},
+                  "instante_da_leitura": {"type": "string", "description": "P. ex. 'media dos ultimos 5 VP do estagio 4', 'dP no primeiro VP'. E o dado que decide se o sal ainda esta no lugar."},
+                  "sal_no_lugar": {"enum": ["sim", "nao", "parcial", "desconhecido"]},
+                  "testemunho_seco_em_estufa_antes": {"type": ["boolean", "null"]},
+                  "observavel_saltfines": {"type": "string", "description": "Nome do observavel do modelo com que se compara (preenchido pelo modelador, nao pelo laboratorio)."}
+                }
+              },
+              "notas": {"type": "string"}
+            }
+          }
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["grandeza", "abscissa", "ordenada", "dados"],
+            "additionalProperties": false,
+            "properties": {
+              "grandeza": {"enum": ["dP", "vazao", "massa_efluente_acumulada", "volume_de_agua_produzida", "concentracao_efluente", "pH", "condutividade", "outro"]},
+              "nome": {"type": "string"},
+              "estagio": {"type": ["integer", "null"]},
+              "abscissa": {"type": "object", "required": ["nome", "unidade"], "additionalProperties": false, "properties": {"nome": {"enum": ["tempo", "volume_injetado", "VP"]}, "unidade": {"type": "string"}}},
+              "ordenada": {"type": "object", "required": ["nome", "unidade"], "additionalProperties": false, "properties": {"nome": {"type": "string"}, "unidade": {"type": "string"}}},
+              "intervalo_de_amostragem": {"$ref": "#/definitions/quantidade"},
+              "incerteza_do_sensor": {"$ref": "#/definitions/quantidade"},
+              "dados": {
+                "oneOf": [
+                  {"type": "object", "required": ["arquivo"], "additionalProperties": false, "properties": {"arquivo": {"type": "string"}, "coluna_x": {"type": "string"}, "coluna_y": {"type": "string"}}},
+                  {"type": "object", "required": ["x", "y"], "additionalProperties": false, "properties": {"x": {"type": "array", "items": {"type": "number"}}, "y": {"type": "array", "items": {"type": "number"}}, "sigma_y": {"type": "array", "items": {"type": "number"}}}},
+                  {"type": "null"}
+                ]
+              },
+              "origem": {"$ref": "#/definitions/origem"},
+              "fonte": {"$ref": "#/definitions/fonte"},
+              "notas": {"type": "string"}
+            }
+          }
+        },
+        "efluente": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "coleta": {"type": "string", "description": "Em que estagios, com que filtro (abertura), em que condicao (apos despressurizacao?)."},
+            "massa_solida_total": {"$ref": "#/definitions/quantidade"},
+            "faixa_de_tamanho": {"type": "object", "additionalProperties": false, "properties": {"minimo": {"$ref": "#/definitions/quantidade"}, "maximo": {"$ref": "#/definitions/quantidade"}, "metodo": {"type": "string"}}},
+            "composicao": {"type": "array", "items": {"type": "object", "required": ["fase"], "additionalProperties": false, "properties": {"fase": {"type": "string"}, "metodo": {"type": "string"}, "quantitativo": {"type": "boolean"}, "fracao": {"$ref": "#/definitions/quantidade"}, "fonte": {"$ref": "#/definitions/fonte"}}}},
+            "ions": {"type": "array", "items": {"type": "object", "required": ["especie", "concentracao"], "additionalProperties": false, "properties": {"especie": {"type": "string"}, "concentracao": {"$ref": "#/definitions/quantidade"}, "estagio": {"type": ["integer", "null"]}}}}
+          }
+        },
+        "imagens": {
+          "type": "array",
+          "items": {"type": "object", "required": ["tecnica", "observacao"], "additionalProperties": false, "properties": {"tecnica": {"enum": ["FESEM", "FESEM-EDX", "fotografia_da_face", "micro-CT", "CT", "outro"]}, "local": {"type": "string"}, "observacao": {"type": "string"}, "interpretacao_dos_autores": {"type": "string"}, "fonte": {"$ref": "#/definitions/fonte"}}}
+        }
+      }
+    },
+    "incerteza_global": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "replicas": {"type": "integer", "minimum": 0, "description": "Numero de repeticoes independentes deste ensaio (0 = nenhuma)."},
+        "repetibilidade_declarada": {"type": ["string", "null"]},
+        "incerteza_adotada_pelo_modelador": {"type": "string", "description": "Quando os autores nao declaram incerteza: o valor adotado e a justificativa."}
+      }
+    },
+    "pendencias": {
+      "type": "array",
+      "description": "Perguntas aos autores geradas pelos campos ausentes.",
+      "items": {"type": "string"}
+    }
+  },
+  "definitions": {
+    "origem": {
+      "enum": ["medido", "declarado", "lido_de_figura", "derivado", "suposto", "ausente"],
+      "description": "medido: numero reportado como resultado de medida, em tabela ou texto. declarado: condicao nominal de operacao. lido_de_figura: digitalizado. derivado: calculado de outros campos (dizer como em `nota`). suposto: escolha do modelador. ausente: nao informado."
+    },
+    "fonte": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arquivo": {"type": "string"},
+        "pagina": {"type": ["integer", "string", "null"]},
+        "local": {"type": "string", "description": "Tabela, figura, equacao ou secao."}
+      }
+    },
+    "quantidade": {
+      "type": "object",
+      "required": ["valor", "unidade", "origem"],
+      "additionalProperties": false,
+      "properties": {
+        "valor": {"type": ["number", "null"]},
+        "unidade": {"type": "string"},
+        "incerteza": {"type": ["number", "null"], "description": "Na mesma unidade de `valor`, salvo `tipo_incerteza: relativa_pct`."},
+        "tipo_incerteza": {"enum": ["desvio_padrao", "meia_faixa", "relativa_pct", "resolucao_do_sensor", "adotada", null]},
+        "faixa": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "origem": {"$ref": "#/definitions/origem"},
+        "fonte": {"$ref": "#/definitions/fonte"},
+        "nota": {"type": "string"}
+      },
+      "if": {"properties": {"origem": {"const": "ausente"}}},
+      "then": {"properties": {"valor": {"type": "null"}}},
+      "else": {"properties": {"valor": {"type": "number"}}}
+    },
+    "fluido": {
+      "type": "object",
+      "required": ["tipo"],
+      "additionalProperties": false,
+      "properties": {
+        "tipo": {"enum": ["salmoura", "salmoura_carbonatada", "CO2", "CO2_umido", "agua_doce", "acido", "outro"]},
+        "sais": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["sal", "concentracao"],
+            "additionalProperties": false,
+            "properties": {
+              "sal": {"enum": ["NaCl", "KCl", "CaCl2", "MgCl2", "Na2SO4", "NaHCO3", "outro"]},
+              "concentracao": {"$ref": "#/definitions/quantidade"},
+              "base": {"enum": ["mg_por_kg_solucao", "mg_por_L_solucao", "g_por_L_solucao", "pct_massa", "mol_por_kgw", "ausente"], "description": "'ppm' sem base e ambiguo acima de ~30 000: declarar."}
+            }
+          }
+        },
+        "CO2_dissolvido": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pressao_de_saturacao": {"$ref": "#/definitions/quantidade"},
+            "temperatura_de_saturacao": {"$ref": "#/definitions/quantidade"},
+            "tempo_de_equilibrio": {"$ref": "#/definitions/quantidade"},
+            "nota": {"type": "string"}
+          }
+        },
+        "particulas": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "material": {"type": "string"},
+            "diametro": {"$ref": "#/definitions/quantidade"},
+            "concentracao": {"$ref": "#/definitions/quantidade"},
+            "massa_especifica": {"$ref": "#/definitions/quantidade"},
+            "molhabilidade": {"type": "string"},
+            "razao_de_jamming": {"$ref": "#/definitions/quantidade"}
+          }
+        },
+        "pureza": {"$ref": "#/definitions/quantidade"},
+        "teor_de_agua": {"$ref": "#/definitions/quantidade", "description": "Para CO2: seco (0) ou pre-saturado em agua."},
+        "viscosidade": {"$ref": "#/definitions/quantidade"},
+        "massa_especifica": {"$ref": "#/definitions/quantidade"},
+        "pH": {"$ref": "#/definitions/quantidade"},
+        "preparo": {"type": "string"}
+      }
+    }
+  }
+}

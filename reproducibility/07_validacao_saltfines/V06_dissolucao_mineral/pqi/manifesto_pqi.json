@@ -1,0 +1,31 @@
+{
+ "n_cal": 4.786088286946704,
+ "v_b0": 1059.63994673,
+ "T_end": 20.1,
+ "arquivos": [
+  "v06_C2_50C_N050_a0",
+  "v06_C2_50C_N050_adx",
+  "v06_C2_50C_N100_a0",
+  "v06_C2_50C_N100_adx",
+  "v06_C2_50C_N200_a0",
+  "v06_C2_50C_N200_adx",
+  "v06_C2_50C_lin25_N100_a0",
+  "v06_batch_linearidade",
+  "C2_frente_calcita_eq",
+  "C2_frente_calcita_eq_acelerada"
+ ],
+ "shifts": {
+  "50": [
+   670,
+   10
+  ],
+  "100": [
+   1340,
+   20
+  ],
+  "200": [
+   2680,
+   40
+  ]
+ }
+}

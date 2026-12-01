@@ -1,0 +1,6 @@
+[a] N=  40 Cr=0.5 passos=  320 cortes=0 e_passo_P=3.46e-14 e_passo_Sf=2.76e-14 fines_err_in=-5.42e-15 its<=2 24.4s
+[a] N=  40 Cr=1 passos=  160 cortes=0 e_passo_P=3.81e-14 e_passo_Sf=4.22e-14 fines_err_in=-1.93e-14 its<=2 11.9s
+[a] N=  80 Cr=0.5 passos=  640 cortes=0 e_passo_P=2.51e-12 e_passo_Sf=1.11e-12 fines_err_in=-1.53e-12 its<=2 36.0s
+[a] N=  80 Cr=1 passos=  320 cortes=0 e_passo_P=1.04e-13 e_passo_Sf=1.15e-13 fines_err_in=-2.12e-14 its<=2 22.2s
+[a] N= 160 Cr=0.5 passos= 1280 cortes=0 e_passo_P=4.68e-12 e_passo_Sf=2.18e-12 fines_err_in=-3.74e-12 its<=2 117.6s
+[a] N= 160 Cr=1 passos=  640 cortes=0 e_passo_P=1.76e-12 e_passo_Sf=1.39e-12 fines_err_in=-1.78e-12 its<=2 70.3s

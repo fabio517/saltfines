@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+/build/
+/dist/
+.pytest_cache/
+.venv/
+
+# Simulation outputs (ParaView/Firedrake checkpoints); output folders written
+# by the CLI when run from the repository root
+*.pvd
+*.vtu
+*.pvtu
+*.h5
+/resultados*/
+/saida*/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# files created by the README quickstart
+/caso.json
+/aval.json

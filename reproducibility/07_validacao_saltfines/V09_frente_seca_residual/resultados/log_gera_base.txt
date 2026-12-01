@@ -1,0 +1,9 @@
+iteracao 0: 437 pacotes, 3083 simulacoes; rodada continua falhou; reparos 0; 16 s
+   falha apos 590 linhas de saida: pacote 60
+iteracao 1: 437 pacotes, 3079 simulacoes; rodada continua falhou; reparos 1; 33 s
+   falha apos 2055 linhas de saida: pacote 239
+iteracao 2: 439 pacotes, 3090 simulacoes; rodada continua falhou; reparos 2; 45 s
+   falha apos 2436 linhas de saida: pacote 300
+iteracao 3: 439 pacotes, 3090 simulacoes; rodada continua OK; reparos 3; 60 s
+gerado /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/pqi/v09_D3_50C_150atm.pqi (55696 linhas, 439 pacotes, 3090 simulacoes, 4 falhas no ultimo laco)
+retiradas: {1: (68, 10992.24), 2: (130, 20781.6), 3: (191, 30527.73), 4: (253, 40270.98), 5: (315, 50013.0), 6: (377, 59754.82), 7: (439, 69496.61)} tempo 60 s

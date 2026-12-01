@@ -1,0 +1,406 @@
+{
+ "c1_bateria_degrau": {
+  "origem": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/03_transporte_reativo_1D/C1_tracador_degrau.pqi",
+  "nota": "cenario da bateria (60 C, 148,04 atm, 2 m); so DATABASE trocada"
+ },
+ "c1_salmoura_N50_efl": {
+  "N": 50,
+  "dx": 2.0,
+  "v": 3.3333333333333335,
+  "time_step": 0.6,
+  "alphas": [
+   0.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "efl",
+  "arquivo_sel": "c1_salmoura_N50_efl.sel"
+ },
+ "c1_salmoura_N50_perf": {
+  "N": 50,
+  "dx": 2.0,
+  "v": 3.3333333333333335,
+  "time_step": 0.6,
+  "alphas": [
+   0.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "perf",
+  "arquivo_sel": "c1_salmoura_N50_perf.sel"
+ },
+ "c1_salmoura_N100_efl": {
+  "N": 100,
+  "dx": 1.0,
+  "v": 3.3333333333333335,
+  "time_step": 0.3,
+  "alphas": [
+   0.0,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "efl",
+  "arquivo_sel": "c1_salmoura_N100_efl.sel"
+ },
+ "c1_salmoura_N100_perf": {
+  "N": 100,
+  "dx": 1.0,
+  "v": 3.3333333333333335,
+  "time_step": 0.3,
+  "alphas": [
+   0.0,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "perf",
+  "arquivo_sel": "c1_salmoura_N100_perf.sel"
+ },
+ "c1_salmoura_N200_efl": {
+  "N": 200,
+  "dx": 0.5,
+  "v": 3.3333333333333335,
+  "time_step": 0.15,
+  "alphas": [
+   0.0,
+   0.375,
+   0.5,
+   0.75
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "efl",
+  "arquivo_sel": "c1_salmoura_N200_efl.sel"
+ },
+ "c1_salmoura_N200_perf": {
+  "N": 200,
+  "dx": 0.5,
+  "v": 3.3333333333333335,
+  "time_step": 0.15,
+  "alphas": [
+   0.0,
+   0.375,
+   0.5,
+   0.75
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "perf",
+  "arquivo_sel": "c1_salmoura_N200_perf.sel"
+ },
+ "c1_salmoura_N400_efl": {
+  "N": 400,
+  "dx": 0.25,
+  "v": 3.3333333333333335,
+  "time_step": 0.075,
+  "alphas": [
+   0.0,
+   0.1875,
+   0.25,
+   0.375
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "efl",
+  "arquivo_sel": "c1_salmoura_N400_efl.sel"
+ },
+ "c1_salmoura_N400_perf": {
+  "N": 400,
+  "dx": 0.25,
+  "v": 3.3333333333333335,
+  "time_step": 0.075,
+  "alphas": [
+   0.0,
+   0.1875,
+   0.25,
+   0.375
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "salmoura, psi_l = 1 (v_l = u/phi0)",
+  "modo": "perf",
+  "arquivo_sel": "c1_salmoura_N400_perf.sel"
+ },
+ "c1_gas_Sg020_N100_efl": {
+  "N": 100,
+  "dx": 1.0,
+  "v": 14.255934128069947,
+  "time_step": 0.07014622760012612,
+  "alphas": [
+   0.0,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.20, v_g = 14.255934)",
+  "modo": "efl",
+  "arquivo_sel": "c1_gas_Sg020_N100_efl.sel"
+ },
+ "c1_gas_Sg020_N100_perf": {
+  "N": 100,
+  "dx": 1.0,
+  "v": 14.255934128069947,
+  "time_step": 0.07014622760012612,
+  "alphas": [
+   0.0,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.20, v_g = 14.255934)",
+  "modo": "perf",
+  "arquivo_sel": "c1_gas_Sg020_N100_perf.sel"
+ },
+ "c1_gas_Sg020_N200_efl": {
+  "N": 200,
+  "dx": 0.5,
+  "v": 14.255934128069947,
+  "time_step": 0.03507311380006306,
+  "alphas": [
+   0.0,
+   0.375,
+   0.5,
+   0.75
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.20, v_g = 14.255934)",
+  "modo": "efl",
+  "arquivo_sel": "c1_gas_Sg020_N200_efl.sel"
+ },
+ "c1_gas_Sg020_N200_perf": {
+  "N": 200,
+  "dx": 0.5,
+  "v": 14.255934128069947,
+  "time_step": 0.03507311380006306,
+  "alphas": [
+   0.0,
+   0.375,
+   0.5,
+   0.75
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.20, v_g = 14.255934)",
+  "modo": "perf",
+  "arquivo_sel": "c1_gas_Sg020_N200_perf.sel"
+ },
+ "c1_gas_Sg020_N400_efl": {
+  "N": 400,
+  "dx": 0.25,
+  "v": 14.255934128069947,
+  "time_step": 0.01753655690003153,
+  "alphas": [
+   0.0,
+   0.1875,
+   0.25,
+   0.375
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.20, v_g = 14.255934)",
+  "modo": "efl",
+  "arquivo_sel": "c1_gas_Sg020_N400_efl.sel"
+ },
+ "c1_gas_Sg020_N400_perf": {
+  "N": 400,
+  "dx": 0.25,
+  "v": 14.255934128069947,
+  "time_step": 0.01753655690003153,
+  "alphas": [
+   0.0,
+   0.1875,
+   0.25,
+   0.375
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.20, v_g = 14.255934)",
+  "modo": "perf",
+  "arquivo_sel": "c1_gas_Sg020_N400_perf.sel"
+ },
+ "c1_gas_Sg035_N100_efl": {
+  "N": 100,
+  "dx": 1.0,
+  "v": 9.50757567403503,
+  "time_step": 0.10517928379271037,
+  "alphas": [
+   0.0,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.35, v_g = 9.507576)",
+  "modo": "efl",
+  "arquivo_sel": "c1_gas_Sg035_N100_efl.sel"
+ },
+ "c1_gas_Sg035_N100_perf": {
+  "N": 100,
+  "dx": 1.0,
+  "v": 9.50757567403503,
+  "time_step": 0.10517928379271037,
+  "alphas": [
+   0.0,
+   0.75,
+   1.0,
+   1.5
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.35, v_g = 9.507576)",
+  "modo": "perf",
+  "arquivo_sel": "c1_gas_Sg035_N100_perf.sel"
+ },
+ "c1_gas_Sg035_N200_efl": {
+  "N": 200,
+  "dx": 0.5,
+  "v": 9.50757567403503,
+  "time_step": 0.052589641896355184,
+  "alphas": [
+   0.0,
+   0.375,
+   0.5,
+   0.75
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.35, v_g = 9.507576)",
+  "modo": "efl",
+  "arquivo_sel": "c1_gas_Sg035_N200_efl.sel"
+ },
+ "c1_gas_Sg035_N200_perf": {
+  "N": 200,
+  "dx": 0.5,
+  "v": 9.50757567403503,
+  "time_step": 0.052589641896355184,
+  "alphas": [
+   0.0,
+   0.375,
+   0.5,
+   0.75
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.35, v_g = 9.507576)",
+  "modo": "perf",
+  "arquivo_sel": "c1_gas_Sg035_N200_perf.sel"
+ },
+ "c1_gas_Sg035_N400_efl": {
+  "N": 400,
+  "dx": 0.25,
+  "v": 9.50757567403503,
+  "time_step": 0.026294820948177592,
+  "alphas": [
+   0.0,
+   0.1875,
+   0.25,
+   0.375
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.35, v_g = 9.507576)",
+  "modo": "efl",
+  "arquivo_sel": "c1_gas_Sg035_N400_efl.sel"
+ },
+ "c1_gas_Sg035_N400_perf": {
+  "N": 400,
+  "dx": 0.25,
+  "v": 9.50757567403503,
+  "time_step": 0.026294820948177592,
+  "alphas": [
+   0.0,
+   0.1875,
+   0.25,
+   0.375
+  ],
+  "crs": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "portador": "gas, psi_g = f/S_g (S_g = 0.35, v_g = 9.507576)",
+  "modo": "perf",
+  "arquivo_sel": "c1_gas_Sg035_N400_perf.sel"
+ }
+}

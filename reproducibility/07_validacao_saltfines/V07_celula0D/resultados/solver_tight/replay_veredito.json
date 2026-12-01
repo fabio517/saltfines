@@ -1,0 +1,279 @@
+{
+ "series_trocadas": 108,
+ "niveis": {
+  "L12b": 1,
+  "L12": 107
+ },
+ "linhas_armazenado": 61,
+ "linhas_novo": 61,
+ "mudou_passou_ou_classe": [
+  {
+   "metrica": "salt_err (Model.balance_errors, global) maximo",
+   "passou": [
+    false,
+    true
+   ],
+   "classe": [
+    "M",
+    "none"
+   ],
+   "valor": [
+    4.0416982163777505e-10,
+    2.694385415157631e-13
+   ]
+  }
+ ],
+ "valores": [
+  {
+   "metrica": "identidade celula 0: 2 contra 20 celulas (dx igual), diferenca maxima",
+   "armazenado": 3.3306690738754696e-16,
+   "novo": 1.1069145600117736e-11,
+   "dif_rel": 33233.0
+  },
+  {
+   "metrica": "salt_err: rodadas com |sal da celula/sal inicial - 1| > 1e-12 no passo da secagem e em t_seca + 5 tau (horizonte literal da matriz)",
+   "armazenado": [
+    48,
+    63
+   ],
+   "novo": [
+    0,
+    0
+   ],
+   "dif_rel": 1.0
+  },
+  {
+   "metrica": "teto abs(Sa_final/(phi0 s_wr omega_r) - 1) maximo",
+   "armazenado": 4.334328451705005e-10,
+   "novo": 1.971756091734278e-13,
+   "dif_rel": 0.9995450838316237
+  },
+  {
+   "metrica": "salt_err (Model.balance_errors, global) maximo",
+   "armazenado": 4.0416982163777505e-10,
+   "novo": 2.694385415157631e-13,
+   "dif_rel": 0.9993333531424392
+  },
+  {
+   "metrica": "identidade da agua liquida w_liq = phi0 (1 - Y0) - phi C (1 + c_w/a) + (c_w c_g/a)(phi0 (1 - Y0) + phi Y), diferenca maxima (z <= 1 - c_w)",
+   "armazenado": 2.71048971028226e-12,
+   "novo": 2.690610321348652e-15,
+   "dif_rel": 0.9990073342425386
+  },
+  {
+   "metrica": "balanco de CO2 da celula (phi C - phi0 C0 - u/dx soma dt w_g), maximo na rodada inteira",
+   "armazenado": 2.1175144970797533e-11,
+   "novo": 4.340972026284362e-14,
+   "dif_rel": 0.9979499682140213
+  },
+  {
+   "metrica": "water_err da celula no fim, tau = 0.003, maximo",
+   "armazenado": 8.597609565818158e-12,
+   "novo": 2.1180450350846131e-13,
+   "dif_rel": 0.9753647218000523
+  },
+  {
+   "metrica": "G_seco/G_eq - 1 em tau = 0.003, maximo das combinacoes",
+   "armazenado": 0.002810743285444506,
+   "novo": 0.0030991484922699986,
+   "dif_rel": 0.1026081635839905
+  },
+  {
+   "metrica": "identidade de consistencia: water_err final = phi_fim (C_fim - 1)/w0, diferenca maxima",
+   "armazenado": 3.050843483241702e-10,
+   "novo": 2.741801968456711e-10,
+   "dif_rel": 0.10129707291854124
+  },
+  {
+   "metrica": "beta(tau) inclinacao log-log, as 9 combinacoes em c_w = 0.08 (dt0 ou menor)",
+   "armazenado": [
+    0.9981759193471273,
+    0.9845564129671363,
+    0.9900666360072828,
+    0.9924807753986046,
+    0.998723077959201,
+    0.9984334819992426,
+    0.9967381240952469,
+    0.9988073129878297,
+    0.9938403512534557
+   ],
+   "novo": [
+    0.9984030806445827,
+    0.9876376918978778,
+    0.9900666360908311,
+    0.9924807754003142,
+    0.998567274400245,
+    0.9984334820017721,
+    0.996738124095898,
+    0.9924338188675554,
+    0.9938403512544386
+   ],
+   "dif_rel": 0.006381104781069895
+  },
+  {
+   "metrica": "beta(tau) inclinacao log-log, tau = 0.05, 0.0125, 0.003 (combinacoes com refino em dt)",
+   "armazenado": [
+    0.9981759193471273,
+    0.998723077959201
+   ],
+   "novo": [
+    0.9984030806445827,
+    0.998567274400245
+   ],
+   "dif_rel": 0.00022757641519137009
+  },
+  {
+   "metrica": "teto a 5 tau depois da secagem abs(Sa/teto - 1) maximo",
+   "armazenado": 0.005686676060033369,
+   "novo": 0.005686676475081476,
+   "dif_rel": 7.298606472614598e-08
+  },
+  {
+   "metrica": "identidade de consistencia: excesso de gas G_seco - G_eq vs (1 - c_w)(phi/phi0) Y/(c_w S_l0), desvio maximo, estimador interpolado (tau > 0.01, dt/tau <= 0.1)",
+   "armazenado": 0.0044390588014213694,
+   "novo": 0.004439058757910397,
+   "dif_rel": 9.80184641590181e-09
+  },
+  {
+   "metrica": "water_err da celula no fim vs volume fantasma previsto pela matriz (phi Y/w0), desvio relativo minimo e maximo",
+   "armazenado": [
+    0.7412523464071442,
+    0.999999998465247
+   ],
+   "novo": [
+    0.7412523464070134,
+    1.000000004013694
+   ],
+   "dif_rel": 5.5484470436684995e-09
+  },
+  {
+   "metrica": "defeito de agua final da celula (|water_err|, tau > 0.01): maximo",
+   "armazenado": 0.017267415965575905,
+   "novo": 0.017267415907130376,
+   "dif_rel": 3.384729352814373e-09
+  },
+  {
+   "metrica": "G_99 (f_W = 0.99): variacao relativa maxima entre os 4 tau e os 3 niveis de dt, c_w fisico (aquifero e efetivo)",
+   "armazenado": 9.813202946470709e-07,
+   "novo": 9.813202936654346e-07,
+   "dif_rel": 1.0003219425976967e-09
+  },
+  {
+   "metrica": "ordem observada em dt do estado X(t* = t_on + tau), minimo e maximo (dt0/tau <= 1)",
+   "armazenado": [
+    0.8843684220519201,
+    1.1258755324067762
+   ],
+   "novo": [
+    0.884368421923484,
+    1.1258755324067762
+   ],
+   "dif_rel": 1.4522923636934304e-10
+  },
+  {
+   "metrica": "r_aq: parcela de base de V_m (V_m umido do c_w,aq do V01 contra V_m seco de G e c_w,ef) e desvio restante (S1)",
+   "armazenado": [
+    -0.005625308592627776,
+    -0.0001897152848860939
+   ],
+   "novo": [
+    -0.005625308592627776,
+    -0.00018971528489664102
+   ],
+   "dif_rel": 5.559445956224104e-11
+  },
+  {
+   "metrica": "r_aq: parcela de base de V_m (V_m umido do c_w,aq do V01 contra V_m seco de G e c_w,ef) e desvio restante (S1co2)",
+   "armazenado": [
+    -0.005625308592627776,
+    -0.00018971561985681173
+   ],
+   "novo": [
+    -0.005625308592627776,
+    -0.00018971561984837404
+   ],
+   "dif_rel": 4.4475489121663035e-11
+  },
+  {
+   "metrica": "identidade de consistencia: mesmo desvio em todas as rodadas com tau > 0.01 (inclui dt/tau > 0.1)",
+   "armazenado": 1.578611544337627,
+   "novo": 1.5786115443808324,
+   "dif_rel": 2.736926597381578e-11
+  },
+  {
+   "metrica": "G_99: variacao relativa tau = 0.2 contra 0.003 contra a variacao do termo (c_w c_g/a) phi Y/w0 interpolado em f_W = 0.99 (c_g > 0, dt0)",
+   "armazenado": [
+    0.001939974301816293,
+    0.0019148340042905913
+   ],
+   "novo": [
+    0.001939974301812251,
+    0.0019148340042906009
+   ],
+   "dif_rel": 2.083484144734156e-12
+  },
+  {
+   "metrica": "onset_d_fstar_code/(abs(df_V/dt) dt) maximo, so rodadas com dt/tau <= 0.1",
+   "armazenado": 1.019686701564766,
+   "novo": 1.0196867015656452,
+   "dif_rel": 8.623203913062654e-13
+  },
+  {
+   "metrica": "kin_dev(tau) = max_t abs(X_sf - X(tau -> 0)) inclinacao log-log (as 9 combinacoes)",
+   "armazenado": [
+    0.9952447335058123,
+    0.9680655903544048,
+    0.9827638672865175,
+    0.9971181505377776,
+    0.9960917642432934,
+    0.9965604645661823,
+    0.9973247385667335,
+    0.9962765424932801,
+    0.9968018153036744
+   ],
+   "novo": [
+    0.9952447335059531,
+    0.9680655903544048,
+    0.9827638672865175,
+    0.9971181505377776,
+    0.9960917642432934,
+    0.9965604645661823,
+    0.9973247385667335,
+    0.9962765424932801,
+    0.9968018153036744
+   ],
+   "dif_rel": 1.4144890676947017e-13
+  },
+  {
+   "metrica": "r_decl = G_99,sf(c_w = 0.08)/G_99,PQ contra 1/51 (S1)",
+   "armazenado": 0.015534824807861732,
+   "novo": 0.015534824807863026,
+   "dif_rel": 8.330339923909467e-14
+  },
+  {
+   "metrica": "r_ef = G_99,sf(c_w,ef)/G_99,PQ contra o fator de base da agua previsto, formula aproximada (S1)",
+   "armazenado": 0.9837604068168181,
+   "novo": 0.9837604068168286,
+   "dif_rel": 1.0721227100475209e-14
+  },
+  {
+   "metrica": "r_aq = G_99,sf(c_w,aq)/G_99,PQ contra r_ef/fator_aw (S1co2)",
+   "armazenado": 0.8673887184101211,
+   "novo": 0.8673887184101265,
+   "dif_rel": 6.2718049073023195e-15
+  },
+  {
+   "metrica": "r_ef = G_99,sf(c_w,ef)/G_99,PQ contra o fator de base da agua previsto, formula aproximada (S1co2)",
+   "armazenado": 0.983759843416825,
+   "novo": 0.9837598434168229,
+   "dif_rel": 2.1442466481059867e-15
+  },
+  {
+   "metrica": "r_decl = G_99,sf(c_w = 0.08)/G_99,PQ contra 1/51 (S1co2)",
+   "armazenado": 0.015534812417657482,
+   "novo": 0.015534812417657497,
+   "dif_rel": 1.0050015966749277e-15
+  }
+ ],
+ "novas_linhas": []
+}

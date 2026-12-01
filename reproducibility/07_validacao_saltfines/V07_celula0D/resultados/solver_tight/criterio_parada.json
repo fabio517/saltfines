@@ -1,0 +1,41 @@
+{
+ "caso": "S0_cgS_omr_cwdecl_tau0.2_d0",
+ "niveis": {
+  "L9": {
+   "rtol": 1e-09,
+   "atol": 1e-11,
+   "solves": 1540,
+   "salt_err": 4.0416982163777505e-10,
+   "frac_solves_regidos_por_rtol": 0.7253246753246754,
+   "F0_mediana": 0.07999999999999219,
+   "F0_max": 1.7424844263173447,
+   "Ff_mediana": 5.433134569180361e-15,
+   "Ff_max": 1.2120710697219335e-09,
+   "Ff_sobre_tolerancia_mediana": 7.165077802817228e-05,
+   "solves_com_Ff_acima_de_atol": 0.02922077922077922,
+   "max_abs_deriva_passo_rel": 6.57248565330819e-11,
+   "soma_deriva_rel": 4.041581277055718e-10,
+   "soma_pos": 4.04173460680193e-10,
+   "soma_neg": -1.533297462113543e-14,
+   "correl_deriva_Ff": 0.9452643221074291
+  },
+  "L13": {
+   "rtol": 1e-13,
+   "atol": 1e-13,
+   "solves": 1540,
+   "salt_err": 1.6891653577220208e-13,
+   "frac_solves_regidos_por_rtol": 0.015584415584415584,
+   "F0_mediana": 0.07999999999999219,
+   "F0_max": 1.7424844262668737,
+   "Ff_mediana": 5.1859082189888675e-15,
+   "Ff_max": 9.732356879764623e-14,
+   "Ff_sobre_tolerancia_mediana": 0.051859082189888675,
+   "solves_com_Ff_acima_de_atol": 0.0,
+   "max_abs_deriva_passo_rel": 7.264754658505517e-15,
+   "soma_deriva_rel": 1.5779763382295445e-13,
+   "soma_pos": 1.723186375942084e-13,
+   "soma_neg": -1.452100377125392e-14,
+   "correl_deriva_Ff": 0.8467721447819209
+  }
+ }
+}

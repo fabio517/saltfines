@@ -1,0 +1,194 @@
+{
+ "meta": {
+  "teste": "V03_damkohler",
+  "nome": "tabela_dt",
+  "data": "2026-10-07T20:00:22",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "fam": "a",
+   "Da50": 0.1,
+   "N": 50,
+   "delta_dt_nominal": 1.9317880628477724e-14,
+   "delta_dt_local": 1.9317880628477724e-14,
+   "delta_prod_local": 1.7208456881689926e-14
+  },
+  {
+   "fam": "a",
+   "Da50": 0.1,
+   "N": 100,
+   "delta_dt_nominal": 1.0436096431476471e-14,
+   "delta_dt_local": 1.0325074129013956e-14,
+   "delta_prod_local": 9.769962616701378e-15
+  },
+  {
+   "fam": "a",
+   "Da50": 0.1,
+   "N": 200,
+   "delta_dt_nominal": 5.551115123125783e-15,
+   "delta_dt_local": 5.329070518200751e-15,
+   "delta_prod_local": 5.10702591327572e-15
+  },
+  {
+   "fam": "a",
+   "Da50": 0.1,
+   "N": 400,
+   "delta_dt_nominal": 2.9976021664879227e-15,
+   "delta_dt_local": 3.6637359812630166e-15,
+   "delta_prod_local": 2.6645352591003757e-15
+  },
+  {
+   "fam": "a",
+   "Da50": 1.0,
+   "N": 50,
+   "delta_dt_nominal": 4.879430193227563e-13,
+   "delta_dt_local": 4.879430193227563e-13,
+   "delta_prod_local": 4.4247938646435614e-13
+  },
+  {
+   "fam": "a",
+   "Da50": 1.0,
+   "N": 100,
+   "delta_dt_nominal": 4.826139488045555e-13,
+   "delta_dt_local": 4.82502926502093e-13,
+   "delta_prod_local": 4.639622019908529e-13
+  },
+  {
+   "fam": "a",
+   "Da50": 1.0,
+   "N": 200,
+   "delta_dt_nominal": 3.3950620093037287e-13,
+   "delta_dt_local": 3.3939517862791035e-13,
+   "delta_prod_local": 3.3217872896784684e-13
+  },
+  {
+   "fam": "a",
+   "Da50": 1.0,
+   "N": 400,
+   "delta_dt_nominal": 2.0650148258027912e-13,
+   "delta_dt_local": 2.063904602778166e-13,
+   "delta_prod_local": 2.0405899192610377e-13
+  },
+  {
+   "fam": "a",
+   "Da50": 10.0,
+   "N": 50,
+   "delta_dt_nominal": 1.3633538742396922e-13,
+   "delta_dt_local": 1.362243651215067e-13,
+   "delta_prod_local": 8.848477506262498e-14
+  },
+  {
+   "fam": "a",
+   "Da50": 10.0,
+   "N": 100,
+   "delta_dt_nominal": 5.221378884812111e-13,
+   "delta_dt_local": 5.222489107836736e-13,
+   "delta_prod_local": 4.5460857300838597e-13
+  },
+  {
+   "fam": "a",
+   "Da50": 10.0,
+   "N": 200,
+   "delta_dt_nominal": 1.748490241482159e-12,
+   "delta_dt_local": 1.748490241482159e-12,
+   "delta_prod_local": 1.6752155218568987e-12
+  },
+  {
+   "fam": "a",
+   "Da50": 10.0,
+   "N": 400,
+   "delta_dt_nominal": 3.860023412016744e-12,
+   "delta_dt_local": 3.860023412016744e-12,
+   "delta_prod_local": 3.8051783946002615e-12
+  },
+  {
+   "fam": "b",
+   "Da50": 0.1,
+   "N": 50,
+   "delta_dt": 2.8495368456331327e-10
+  },
+  {
+   "fam": "b",
+   "Da50": 0.1,
+   "N": 100,
+   "delta_dt": 6.987999922637711e-10
+  },
+  {
+   "fam": "b",
+   "Da50": 0.1,
+   "N": 200,
+   "delta_dt": 1.4537516503099202e-10
+  },
+  {
+   "fam": "b",
+   "Da50": 0.1,
+   "N": 400,
+   "delta_dt": 1.210335250859812e-09
+  },
+  {
+   "fam": "b",
+   "Da50": 1.0,
+   "N": 50,
+   "delta_dt": 2.1692049865753135e-11
+  },
+  {
+   "fam": "b",
+   "Da50": 1.0,
+   "N": 100,
+   "delta_dt": 2.2336833237746975e-10
+  },
+  {
+   "fam": "b",
+   "Da50": 1.0,
+   "N": 200,
+   "delta_dt": 2.8881811472340106e-10
+  },
+  {
+   "fam": "b",
+   "Da50": 1.0,
+   "N": 400,
+   "delta_dt": 4.6348608711683253e-10
+  },
+  {
+   "fam": "b",
+   "Da50": 10.0,
+   "N": 50,
+   "delta_dt": 5.764619550938332e-13
+  },
+  {
+   "fam": "b",
+   "Da50": 10.0,
+   "N": 100,
+   "delta_dt": 1.2383256813126789e-12
+  },
+  {
+   "fam": "b",
+   "Da50": 10.0,
+   "N": 200,
+   "delta_dt": 3.800378815063049e-12
+  },
+  {
+   "fam": "b",
+   "Da50": 10.0,
+   "N": 400,
+   "delta_dt": 8.593553219454363e-12
+  }
+ ]
+}

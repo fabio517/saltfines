@@ -1,0 +1,12 @@
+[b] N=  40 Cr=0.5 passos=  160 cortes=0 e_passo_P=7.11e-13 e_passo_Sf=7.55e-12 fines_err_in=-2.60e-15 its<=2 16.7s
+[b] N=  40 Cr=1 passos=   80 cortes=0 e_passo_P=3.41e-11 e_passo_Sf=3.52e-10 fines_err_in=2.80e-14 its<=2 10.4s
+[b] N=  80 Cr=0.5 passos=  320 cortes=0 e_passo_P=4.25e-14 e_passo_Sf=9.90e-13 fines_err_in=3.61e-15 its<=2 40.1s
+[b] N=  80 Cr=1 passos=  160 cortes=0 e_passo_P=1.78e-12 e_passo_Sf=3.85e-11 fines_err_in=-1.73e-15 its<=2 13.6s
+[b] N= 160 Cr=0.5 passos=  640 cortes=0 e_passo_P=2.35e-15 e_passo_Sf=1.93e-13 fines_err_in=1.07e-14 its<=2 58.9s
+[b] N= 160 Cr=1 passos=  320 cortes=0 e_passo_P=1.16e-13 e_passo_Sf=6.14e-12 fines_err_in=3.47e-15 its<=2 33.3s
+[b] N= 320 Cr=0.5 passos= 1280 cortes=0 e_passo_P=1.09e-15 e_passo_Sf=1.45e-13 fines_err_in=-1.84e-14 its<=2 170.2s
+[b] N= 320 Cr=1 passos=  640 cortes=0 e_passo_P=1.61e-14 e_passo_Sf=1.35e-12 fines_err_in=1.03e-14 its<=2 87.4s
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There is one unused database option. It is:
+Option left: name:--bloco value: b source: command line

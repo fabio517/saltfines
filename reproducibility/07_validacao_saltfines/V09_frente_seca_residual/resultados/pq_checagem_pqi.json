@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "teste": "V09_frente_seca_residual",
+  "nome": "pq_checagem_pqi",
+  "data": "2026-10-07T21:20:32",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "D3_bateria_adveccao_gas_CO2.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/pqi/D3_bateria_adveccao_gas_CO2.pqi  (CRLF: nao)"
+  },
+  "v09_D3_50C_150atm.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/pqi/v09_D3_50C_150atm.pqi  (CRLF: nao)"
+  },
+  "v09_D3_50C_150atm_dn100.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/pqi/v09_D3_50C_150atm_dn100.pqi  (CRLF: nao)"
+  },
+  "v09_D3_50C_150atm_n15.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/pqi/v09_D3_50C_150atm_n15.pqi  (CRLF: nao)"
+  }
+ }
+}

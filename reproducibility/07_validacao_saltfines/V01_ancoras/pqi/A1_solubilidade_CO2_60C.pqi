@@ -1,0 +1,954 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+# ==============================================================================================
+# Arquivo: A1_solubilidade_CO2_60C.pqi   (grupo G1 - equilibrio CO2-salmoura-minerais, 0D)
+# ID: A1 - solubilidade do CO2, agua na fase CO2, pH, a_w, densidade e viscosidade da salmoura.
+# Objetivo: curvas m_CO2(P) e y_H2O(P) a 60 C para NaCl 0, 0.6, 2.0, 4.2 e 5.7 mol/kgw (P = 50-300 bar).
+# Cenario: T = 60 C (BASE); P em atm no input (P_atm = P_bar/1.01325); 30 casos x 2 simulacoes.
+# Banco: pitzer.dat (principal: salting-out do CO2, a_w e halita corretos em salmoura).
+# pH na escala MacInnes (padrao do pitzer.dat); massas (mol) nao dependem da convencao.
+#
+# O que faz (cada caso, 2 simulacoes):
+#   etapa 1: SOLUTION (NaCl + traco de C) + GAS_PHASE -fixed_pressure so com CO2(g) + REACTION 3 mol CO2
+#            -> satura a salmoura em CO2 (SAVE solution). Linha vazia no .xls (pulada no USER_PUNCH).
+#   etapa 2: USE solution + GAS_PHASE com CO2(g) e H2O(g) (Peng-Robinson) partindo de y_H2O = 0.005
+#            -> equilibrio bifasico real: CO2 dissolvido e agua evaporada para a fase CO2.
+#   Por que 2 etapas: partindo de CO2(g) 0 + H2O(g) 0 o phreeqc.dat cai numa raiz espuria (fase gas ~90 %
+#   H2O, phi_CO2 = 84.8, todo o CO2 dissolvido) em ~10-20 % dos pontos. CONFIRA sempre phi_CO2 (0.25-0.9)
+#   e y_H2O (< 0.05) no .xls; SI_CO2g = log10(phi*P_CO2) e a fugacidade do CO2.
+# Colunas: m_CO2_molkgw = TOT("C(4)") (inclui HCO3- e o dimero (CO2)2; nunca use MOL("CO2"));
+#   x_CO2 = fracao molar aquosa; X_CO2_massa = fracao massica; y_H2O = fracao molar de H2O no CO2;
+#   _semCO2 = mesma salmoura antes do CO2 (etapa 1, calculo inicial); rho_CO2_PR = densidade Peng-Robinson.
+#
+# RESULTADO ESPERADO (verificado rodando no PhreeqcRM, 60 C, pitzer.dat):
+#   150 bar: m_CO2 = 1.171 (0 m), 1.053 (0.6 m), 0.824 (2 m), 0.566 (4.2 m), 0.440 (5.7 m) mol/kgw
+#   150 bar: y_H2O = 0.00745, 0.00730, 0.00692, 0.00625, 0.00576 ; g H2O/kg CO2 = 3.07, 3.01, 2.85, 2.58, 2.37
+#   150 bar: pH = 3.10, 3.05, 2.89, 2.66, 2.51 ; a_w = 0.9802, 0.9609, 0.9131, 0.8277, 0.7638
+#   BASE (60 C, 150 bar, 2.0 m): rho = 1.0655 kg/L (sem CO2 1.0612), visc = 0.612 mPa.s (sem CO2 0.585)
+#   50 -> 300 bar, 2.0 m: m_CO2 0.469 -> 0.957 mol/kgw
+#
+# Como comparar com o FEM: use m_CO2 (ou X_CO2_massa) como limite de solubilidade do CO2 na fase aquosa
+#   e gH2O_por_kgCO2 (ou y_H2O) como capacidade de evaporacao do CO2 seco; fechamento util:
+#   y_H2O(T,P,S) ~ y0(T,P) * a_w(S)/a_w0 (erro < 2 %, ver LEIAME). Tabelas completas: A5 (tabelas/).
+#   NAO use rho_CO2_PR no FEM (Peng-Robinson erra ate ~8 % perto do ponto critico; use Span-Wagner).
+# Graficos: USER_GRAPH 1 = m_CO2 x P; USER_GRAPH 2 = g H2O/kg CO2 x P (uma curva por salinidade).
+# ==============================================================================================
+TITLE A1 - Solubilidade do CO2 em salmoura NaCl a 60 C (pitzer.dat)
+SELECTED_OUTPUT 1
+ -file A1_solubilidade_CO2_60C.xls
+ -reset false
+USER_PUNCH 1
+ -headings caso T_C P_bar m_NaCl m_CO2_molkgw x_CO2 X_CO2_massa y_H2O gH2O_por_kgCO2 phi_CO2 P_CO2_atm SI_CO2g pH a_w a_w_semCO2 rho_kgL rho_semCO2_kgL visc_mPas visc_semCO2_mPas Vm_gas_Lmol rho_CO2_PR_kgm3 SI_halita I_molkgw kgw
+ 10 IF STEP_NO > 0 THEN GOTO 50
+ 20 PUT(ACT("H2O"), CELL_NO, 1)
+ 30 PUT(RHO, CELL_NO, 2)
+ 40 PUT(VISCOS, CELL_NO, 3)
+ 45 GOTO 300
+ 50 ncg = GAS("CO2(g)")
+ 60 nwg = GAS("H2O(g)")
+ 65 IF nwg <= 0 THEN GOTO 300
+ 70 yw = -1
+ 80 IF (ncg + nwg) > 0 THEN yw = nwg / (ncg + nwg)
+ 90 msal = TOT("Cl")
+ 100 mco2 = TOT("C(4)")
+ 110 xco2 = mco2 / (55.508 + 2 * msal + mco2)
+ 120 wco2 = mco2 * 44.0095 / (1000 + msal * 58.4428 + mco2 * 44.0095)
+ 130 gw = 0
+ 140 IF yw > 0 THEN gw = 1000 * yw * 18.0153 / ((1 - yw) * 44.0095)
+ 150 dgas = 0
+ 160 IF GAS_VM > 0 THEN dgas = (44.0095 * (1 - yw) + 18.0153 * yw) / GAS_VM
+ 200 PUNCH CELL_NO, TC, PRESSURE * 1.01325, msal, mco2, xco2, wco2, yw, gw
+ 210 PUNCH PR_PHI("CO2(g)"), PR_P("CO2(g)"), SI("CO2(g)"), -LA("H+"), ACT("H2O"), GET(CELL_NO, 1)
+ 220 PUNCH RHO, GET(CELL_NO, 2), VISCOS, GET(CELL_NO, 3), GAS_VM, dgas, SI("Halite"), MU, TOT("water")
+ 300 REM fim
+USER_GRAPH 1 A1 - CO2 dissolvido x P, 60 C, pitzer.dat
+ -headings 0m 0.6m 2m 4.2m 5.7m
+ -axis_titles "Pressao, bar" "CO2 dissolvido, mol/kgw"
+ -initial_solutions false
+ -connect_simulations true
+ # ATENCAO: o PHREEQCi numera as curvas pela ORDEM DE EXECUCAO dos PLOT_XY em cada chamada do
+ # programa (1o PLOT_XY executado = curva 1 = 1o heading), NAO pela linha do PLOT_XY. Pular um
+ # PLOT_XY com GOTO joga o ponto na curva errada. Por isso TODOS os PLOT_XY executam sempre e
+ # o y vira texto: y$ = "" (vazio) -> nenhum ponto naquela curva nesta chamada.
+ -start
+ 10 IF STEP_NO = 0 THEN GOTO 300
+ 20 IF GAS("H2O(g)") <= 0 THEN GOTO 300   # pula a etapa 1 (fase so de CO2)
+ 30 sal = TOT("Cl")
+ 40 xp = PRESSURE * 1.01325
+ 50 yv = TOT("C(4)")
+ 100 y1$ = ""
+ 101 IF ABS(sal - 0) < 0.1 THEN y1$ = STR$(yv)
+ 102 y2$ = ""
+ 103 IF ABS(sal - 0.6) < 0.1 THEN y2$ = STR$(yv)
+ 104 y3$ = ""
+ 105 IF ABS(sal - 2) < 0.1 THEN y3$ = STR$(yv)
+ 106 y4$ = ""
+ 107 IF ABS(sal - 4.2) < 0.1 THEN y4$ = STR$(yv)
+ 108 y5$ = ""
+ 109 IF ABS(sal - 5.7) < 0.1 THEN y5$ = STR$(yv)
+ 110 PLOT_XY xp, y1$, color = Black, symbol = Circle, line_width = 2
+ 111 PLOT_XY xp, y2$, color = Blue, symbol = Square, line_width = 2
+ 112 PLOT_XY xp, y3$, color = Green, symbol = Diamond, line_width = 2
+ 113 PLOT_XY xp, y4$, color = Orange, symbol = Triangle, line_width = 2
+ 114 PLOT_XY xp, y5$, color = Red, symbol = XCross, line_width = 2
+ 300 REM fim
+ -end
+USER_GRAPH 2 A1 - agua no CO2 x P, 60 C, pitzer.dat
+ -headings 0m 0.6m 2m 4.2m 5.7m
+ -axis_titles "Pressao, bar" "g H2O por kg CO2"
+ -initial_solutions false
+ -connect_simulations true
+ # ATENCAO: o PHREEQCi numera as curvas pela ORDEM DE EXECUCAO dos PLOT_XY em cada chamada do
+ # programa (1o PLOT_XY executado = curva 1 = 1o heading), NAO pela linha do PLOT_XY. Pular um
+ # PLOT_XY com GOTO joga o ponto na curva errada. Por isso TODOS os PLOT_XY executam sempre e
+ # o y vira texto: y$ = "" (vazio) -> nenhum ponto naquela curva nesta chamada.
+ -start
+ 10 IF STEP_NO = 0 THEN GOTO 300
+ 20 IF GAS("H2O(g)") <= 0 THEN GOTO 300   # pula a etapa 1 (fase so de CO2)
+ 30 sal = TOT("Cl")
+ 40 xp = PRESSURE * 1.01325
+ 50 yv = 1000 * GAS("H2O(g)") * 18.0153 / (GAS("CO2(g)") * 44.0095)
+ 100 y1$ = ""
+ 101 IF ABS(sal - 0) < 0.1 THEN y1$ = STR$(yv)
+ 102 y2$ = ""
+ 103 IF ABS(sal - 0.6) < 0.1 THEN y2$ = STR$(yv)
+ 104 y3$ = ""
+ 105 IF ABS(sal - 2) < 0.1 THEN y3$ = STR$(yv)
+ 106 y4$ = ""
+ 107 IF ABS(sal - 4.2) < 0.1 THEN y4$ = STR$(yv)
+ 108 y5$ = ""
+ 109 IF ABS(sal - 5.7) < 0.1 THEN y5$ = STR$(yv)
+ 110 PLOT_XY xp, y1$, color = Black, symbol = Circle, line_width = 2
+ 111 PLOT_XY xp, y2$, color = Blue, symbol = Square, line_width = 2
+ 112 PLOT_XY xp, y3$, color = Green, symbol = Diamond, line_width = 2
+ 113 PLOT_XY xp, y4$, color = Orange, symbol = Triangle, line_width = 2
+ 114 PLOT_XY xp, y5$, color = Red, symbol = XCross, line_width = 2
+ 300 REM fim
+ -end
+SOLUTION 1  T = 60 C, P = 50 bar, NaCl 0.0 mol/kgw
+ temp 60
+ pressure 49.346   # atm = 50 bar
+ units mol/kgw
+ pH 7 charge
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 1   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.346   # pressao parcial inicial (atm)
+REACTION 1   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 1
+END
+USE solution 1   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.099
+ H2O(g) 0.247   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 2  T = 60 C, P = 75 bar, NaCl 0.0 mol/kgw
+ temp 60
+ pressure 74.019   # atm = 75 bar
+ units mol/kgw
+ pH 7 charge
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 2   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 74.019   # pressao parcial inicial (atm)
+REACTION 2   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 2
+END
+USE solution 2   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 2
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 73.649
+ H2O(g) 0.370   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 3  T = 60 C, P = 100 bar, NaCl 0.0 mol/kgw
+ temp 60
+ pressure 98.692   # atm = 100 bar
+ units mol/kgw
+ pH 7 charge
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 3   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.692   # pressao parcial inicial (atm)
+REACTION 3   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 3
+END
+USE solution 3   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 3
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.199
+ H2O(g) 0.493   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 4  T = 60 C, P = 150 bar, NaCl 0.0 mol/kgw
+ temp 60
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 4   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 148.038   # pressao parcial inicial (atm)
+REACTION 4   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 4
+END
+USE solution 4   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 4
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 147.298
+ H2O(g) 0.740   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 5  T = 60 C, P = 200 bar, NaCl 0.0 mol/kgw
+ temp 60
+ pressure 197.385   # atm = 200 bar
+ units mol/kgw
+ pH 7 charge
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 5   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 197.385   # pressao parcial inicial (atm)
+REACTION 5   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 5
+END
+USE solution 5   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 5
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 196.398
+ H2O(g) 0.987   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 6  T = 60 C, P = 300 bar, NaCl 0.0 mol/kgw
+ temp 60
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 6   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 296.077   # pressao parcial inicial (atm)
+REACTION 6   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 6
+END
+USE solution 6   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 6
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 294.597
+ H2O(g) 1.480   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 7  T = 60 C, P = 50 bar, NaCl 0.6 mol/kgw
+ temp 60
+ pressure 49.346   # atm = 50 bar
+ units mol/kgw
+ pH 7 charge
+ Na 0.6
+ Cl 0.6
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 7   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.346   # pressao parcial inicial (atm)
+REACTION 7   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 7
+END
+USE solution 7   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 7
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.099
+ H2O(g) 0.247   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 8  T = 60 C, P = 75 bar, NaCl 0.6 mol/kgw
+ temp 60
+ pressure 74.019   # atm = 75 bar
+ units mol/kgw
+ pH 7 charge
+ Na 0.6
+ Cl 0.6
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 8   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 74.019   # pressao parcial inicial (atm)
+REACTION 8   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 8
+END
+USE solution 8   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 8
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 73.649
+ H2O(g) 0.370   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 9  T = 60 C, P = 100 bar, NaCl 0.6 mol/kgw
+ temp 60
+ pressure 98.692   # atm = 100 bar
+ units mol/kgw
+ pH 7 charge
+ Na 0.6
+ Cl 0.6
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 9   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.692   # pressao parcial inicial (atm)
+REACTION 9   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 9
+END
+USE solution 9   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 9
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.199
+ H2O(g) 0.493   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 10  T = 60 C, P = 150 bar, NaCl 0.6 mol/kgw
+ temp 60
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 0.6
+ Cl 0.6
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 10   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 148.038   # pressao parcial inicial (atm)
+REACTION 10   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 10
+END
+USE solution 10   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 10
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 147.298
+ H2O(g) 0.740   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 11  T = 60 C, P = 200 bar, NaCl 0.6 mol/kgw
+ temp 60
+ pressure 197.385   # atm = 200 bar
+ units mol/kgw
+ pH 7 charge
+ Na 0.6
+ Cl 0.6
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 11   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 197.385   # pressao parcial inicial (atm)
+REACTION 11   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 11
+END
+USE solution 11   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 11
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 196.398
+ H2O(g) 0.987   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 12  T = 60 C, P = 300 bar, NaCl 0.6 mol/kgw
+ temp 60
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 0.6
+ Cl 0.6
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 12   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 296.077   # pressao parcial inicial (atm)
+REACTION 12   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 12
+END
+USE solution 12   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 12
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 294.597
+ H2O(g) 1.480   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 13  T = 60 C, P = 50 bar, NaCl 2.0 mol/kgw
+ temp 60
+ pressure 49.346   # atm = 50 bar
+ units mol/kgw
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 13   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.346   # pressao parcial inicial (atm)
+REACTION 13   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 13
+END
+USE solution 13   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 13
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.099
+ H2O(g) 0.247   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 14  T = 60 C, P = 75 bar, NaCl 2.0 mol/kgw
+ temp 60
+ pressure 74.019   # atm = 75 bar
+ units mol/kgw
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 14   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 74.019   # pressao parcial inicial (atm)
+REACTION 14   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 14
+END
+USE solution 14   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 14
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 73.649
+ H2O(g) 0.370   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 15  T = 60 C, P = 100 bar, NaCl 2.0 mol/kgw
+ temp 60
+ pressure 98.692   # atm = 100 bar
+ units mol/kgw
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 15   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.692   # pressao parcial inicial (atm)
+REACTION 15   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 15
+END
+USE solution 15   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 15
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.199
+ H2O(g) 0.493   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 16  T = 60 C, P = 150 bar, NaCl 2.0 mol/kgw
+ temp 60
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 16   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 148.038   # pressao parcial inicial (atm)
+REACTION 16   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 16
+END
+USE solution 16   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 16
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 147.298
+ H2O(g) 0.740   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 17  T = 60 C, P = 200 bar, NaCl 2.0 mol/kgw
+ temp 60
+ pressure 197.385   # atm = 200 bar
+ units mol/kgw
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 17   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 197.385   # pressao parcial inicial (atm)
+REACTION 17   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 17
+END
+USE solution 17   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 17
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 196.398
+ H2O(g) 0.987   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 18  T = 60 C, P = 300 bar, NaCl 2.0 mol/kgw
+ temp 60
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 18   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 296.077   # pressao parcial inicial (atm)
+REACTION 18   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 18
+END
+USE solution 18   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 18
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 294.597
+ H2O(g) 1.480   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 19  T = 60 C, P = 50 bar, NaCl 4.2 mol/kgw
+ temp 60
+ pressure 49.346   # atm = 50 bar
+ units mol/kgw
+ pH 7 charge
+ Na 4.2
+ Cl 4.2
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 19   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.346   # pressao parcial inicial (atm)
+REACTION 19   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 19
+END
+USE solution 19   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 19
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.099
+ H2O(g) 0.247   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 20  T = 60 C, P = 75 bar, NaCl 4.2 mol/kgw
+ temp 60
+ pressure 74.019   # atm = 75 bar
+ units mol/kgw
+ pH 7 charge
+ Na 4.2
+ Cl 4.2
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 20   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 74.019   # pressao parcial inicial (atm)
+REACTION 20   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 20
+END
+USE solution 20   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 20
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 73.649
+ H2O(g) 0.370   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 21  T = 60 C, P = 100 bar, NaCl 4.2 mol/kgw
+ temp 60
+ pressure 98.692   # atm = 100 bar
+ units mol/kgw
+ pH 7 charge
+ Na 4.2
+ Cl 4.2
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 21   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.692   # pressao parcial inicial (atm)
+REACTION 21   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 21
+END
+USE solution 21   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 21
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.199
+ H2O(g) 0.493   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 22  T = 60 C, P = 150 bar, NaCl 4.2 mol/kgw
+ temp 60
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 4.2
+ Cl 4.2
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 22   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 148.038   # pressao parcial inicial (atm)
+REACTION 22   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 22
+END
+USE solution 22   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 22
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 147.298
+ H2O(g) 0.740   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 23  T = 60 C, P = 200 bar, NaCl 4.2 mol/kgw
+ temp 60
+ pressure 197.385   # atm = 200 bar
+ units mol/kgw
+ pH 7 charge
+ Na 4.2
+ Cl 4.2
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 23   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 197.385   # pressao parcial inicial (atm)
+REACTION 23   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 23
+END
+USE solution 23   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 23
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 196.398
+ H2O(g) 0.987   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 24  T = 60 C, P = 300 bar, NaCl 4.2 mol/kgw
+ temp 60
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 4.2
+ Cl 4.2
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 24   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 296.077   # pressao parcial inicial (atm)
+REACTION 24   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 24
+END
+USE solution 24   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 24
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 294.597
+ H2O(g) 1.480   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 25  T = 60 C, P = 50 bar, NaCl 5.7 mol/kgw
+ temp 60
+ pressure 49.346   # atm = 50 bar
+ units mol/kgw
+ pH 7 charge
+ Na 5.7
+ Cl 5.7
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 25   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.346   # pressao parcial inicial (atm)
+REACTION 25   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 25
+END
+USE solution 25   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 25
+ -fixed_pressure
+ -pressure 49.346
+ -volume 0.05
+ -temperature 60
+ CO2(g) 49.099
+ H2O(g) 0.247   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 26  T = 60 C, P = 75 bar, NaCl 5.7 mol/kgw
+ temp 60
+ pressure 74.019   # atm = 75 bar
+ units mol/kgw
+ pH 7 charge
+ Na 5.7
+ Cl 5.7
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 26   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 74.019   # pressao parcial inicial (atm)
+REACTION 26   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 26
+END
+USE solution 26   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 26
+ -fixed_pressure
+ -pressure 74.019
+ -volume 0.05
+ -temperature 60
+ CO2(g) 73.649
+ H2O(g) 0.370   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 27  T = 60 C, P = 100 bar, NaCl 5.7 mol/kgw
+ temp 60
+ pressure 98.692   # atm = 100 bar
+ units mol/kgw
+ pH 7 charge
+ Na 5.7
+ Cl 5.7
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 27   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.692   # pressao parcial inicial (atm)
+REACTION 27   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 27
+END
+USE solution 27   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 27
+ -fixed_pressure
+ -pressure 98.692
+ -volume 0.05
+ -temperature 60
+ CO2(g) 98.199
+ H2O(g) 0.493   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 28  T = 60 C, P = 150 bar, NaCl 5.7 mol/kgw
+ temp 60
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 5.7
+ Cl 5.7
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 28   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 148.038   # pressao parcial inicial (atm)
+REACTION 28   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 28
+END
+USE solution 28   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 28
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 147.298
+ H2O(g) 0.740   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 29  T = 60 C, P = 200 bar, NaCl 5.7 mol/kgw
+ temp 60
+ pressure 197.385   # atm = 200 bar
+ units mol/kgw
+ pH 7 charge
+ Na 5.7
+ Cl 5.7
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 29   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 197.385   # pressao parcial inicial (atm)
+REACTION 29   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 29
+END
+USE solution 29   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 29
+ -fixed_pressure
+ -pressure 197.385
+ -volume 0.05
+ -temperature 60
+ CO2(g) 196.398
+ H2O(g) 0.987   # partida perto da solucao (y_H2O = 0.005)
+END
+SOLUTION 30  T = 60 C, P = 300 bar, NaCl 5.7 mol/kgw
+ temp 60
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 5.7
+ Cl 5.7
+ C(4) 1e-5   # traco de C: sem ele a GAS_PHASE com CO2 pode nao convergir
+GAS_PHASE 30   # etapa 1: fase so de CO2
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 296.077   # pressao parcial inicial (atm)
+REACTION 30   # 3 mol de CO2 por kgw: excesso -> fase CO2 sempre presente
+ CO2 1
+ 3 moles
+SAVE solution 30
+END
+USE solution 30   # etapa 2: fase CO2 + H2O(g) em equilibrio com a salmoura
+GAS_PHASE 30
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 294.597
+ H2O(g) 1.480   # partida perto da solucao (y_H2O = 0.005)
+END

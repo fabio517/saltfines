@@ -1,0 +1,218 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE C3 - Frente de calcita com dissolucao cinetica (taxa linear no deficit)
+# ID: C3_taxa_linear   Grupo G3 (transporte reativo 1D)
+# Objetivo: testar a lei de taxa mineral do FEM (fonte cinetica + adveccao): perfil
+#   estacionario de Ca/pH perto da entrada e comprimento de reacao L_r = v * tau.
+# Cenario: BASE 60 C, 150 bar (148.04 atm), NaCl 2.0 mol/kgw; banco pitzer.dat
+# Rocha: calcita 7.13 mol/kgw (5 %vol, phi 0.20, Sw 1); a calcita quase nao muda em 1.2 VP.
+# Coluna: 50 celulas x 0.02 m; v = 1e-4 m/s; -time_step 200 s; alpha = 0 (sem dispersao)
+# Damkohler por celula: Da = (dx/v)/tau ; r = k (Ca_eq - Ca), Ca_eq = 0.036053 mol/kgw (C2), tau = 1/k;
+#   k = 5e-4 / 5e-3 / 5e-2 1/s -> Da = k dx/v = 0.1 / 1 / 10 (sim A / B / C).
+#   Solucao analitica estacionaria: Ca(x) = Ca_eq (1 - exp(-k x / v)).
+# Resultado esperado (rodado): Ca(celula i) = Ca_eq (1 - exp(-Da i)) na face de saida
+#   (erro < 1.1e-4 nas celulas 2-50); a 1a celula recebe so meio passo de cinetica
+#   (deficit exp(-Da/2)). O DG0 implicito da deficit (1+Da)^-i.
+# Como comparar com o FEM: rode o FEM com a mesma lei de taxa, dx = 0.02 m e compare o
+#   perfil de Ca apos 1.2 VP (60 shifts). O valor do PHREEQC na celula i e o da FACE DE SAIDA
+#   (x = i*dx); a media de celula exata e diferente quando Da >~ 1. O DG0 upwind tem, no
+#   estado estacionario, deficit Ca_eq/(1+Da)^i contra Ca_eq*exp(-Da*i) exato (erro so
+#   espacial: nao depende de dt nem de Cr). Com Da >= 1 por celula o FEM superestima o
+#   comprimento de reacao: refine a malha (dx) ou use equilibrio.
+RATES
+Calcite_PK
+ -start
+ 1 REM Palandri & Kharaka (2004), calcita: mecanismos acido e neutro.
+ 2 REM O termo P_CO2 (log k = -3.48, n = 1) foi OMITIDO: ajustado para P_CO2 <= ~1 atm,
+ 3 REM extrapolado a 148 atm multiplicaria a taxa por ~1e2 (pH 2.9) a ~1e4 (pH 4.7), sem suporte.
+ 4 REM PARM(1) = area reativa inicial (m2 por kgw de agua), PARM(2) = expoente de M/M0
+ 10 dTinv = 1 / TK - 1 / 298.15
+ 20 ka = 10^(-0.30) * EXP(-14400 / 8.314 * dTinv)
+ 30 kn = 10^(-5.81) * EXP(-23500 / 8.314 * dTinv)
+ 40 area = PARM(1) * TOT("water")
+ 50 IF M0 > 0 THEN area = area * (M / M0)^PARM(2)
+ 60 rate = area * (ka * ACT("H+") + kn) * (1 - SR("Calcite"))
+ 70 SAVE rate * TIME
+ -end
+Calcite_lin
+ -start
+ 1 REM taxa linear no deficit de Ca (so para teste com solucao analitica)
+ 2 REM PARM(1) = k (1/s), PARM(2) = Ca_eq (mol/kgw)
+ 10 rate = PARM(1) * (PARM(2) - TOT("Ca")) * TOT("water")
+ 20 SAVE rate * TIME
+ -end
+END
+SOLUTION 100 salmoura de formacao NaCl 2 m (base)
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-3
+END
+USE solution 100
+EQUILIBRIUM_PHASES 100   # influente saturado em CO2 a 150 bar (numero > celulas)
+ CO2(g) 2.1704 50         # log10(148.04 atm)
+SAVE solution 0
+END
+USE solution 100
+EQUILIBRIUM_PHASES 101   # agua inicial: calcita + CO2(g) 0.1 atm (antes da injecao)
+ CO2(g) -1.0 10
+ Calcite 0 10
+SAVE solution 102
+END
+PRINT
+ -reset false
+ -user_print true
+END
+# ---------------- sim A: Da = 0.1 (k = 0.0005 1/s)
+COPY solution 0 1-50
+KINETICS 1-50
+Calcite_lin
+ -formula CaCO3 1
+ -m0 7.1300
+ -parms 0.0005 0.036053   # k (1/s), Ca_eq (mol/kgw)
+REACTION_PRESSURE 1-50
+ 148.04   # atm = 150 bar
+END
+SELECTED_OUTPUT 1
+ -file C3_taxa_linear.xls
+ -reset false
+USER_PUNCH 1
+ -headings sim Da shift cell x_face_m t_s VP pH Ca_mol/kgw Ca_analit_linear dissolvido_mol/kgw SI_calcita
+ -start
+ 10 Da = 0.1
+ 20 xf = CELL_NO * 0.02
+ 30 ya = 0.036053 * (1 - EXP(-Da * CELL_NO))
+ 40 PUNCH SIM_NO, Da, STEP_NO, CELL_NO, xf, TOTAL_TIME, TOTAL_TIME / 10000, -LA("H+"), TOT("Ca"), ya, 7.1300 - KIN("Calcite_lin"), SI("Calcite")
+ -end
+USER_GRAPH 1 C3 taxa linear no deficit, Da = 0.1
+ -headings Ca/Ca_eq analitica
+ -chart_title "C3 taxa linear no deficit: Da = 0.1 (k = 0.0005 1/s), perfis a cada 20 shifts"
+ -axis_titles "Distancia da entrada, face de saida da celula (m)" "Ca/Ca_eq"
+ -axis_scale x_axis 0 1
+ -axis_scale y_axis 0 1.1
+ -initial_solutions false
+ -plot_concentration_vs x
+ -start
+ 10 xf = CELL_NO * 0.02
+ 20 PLOT_XY xf, TOT("Ca") / 0.036053, color = Blue, symbol = Circle, symbol_size = 4, line_width = 0
+ 30 ya$ = ""
+ 40 IF STEP_NO = 60 THEN ya$ = STR$(1 - EXP(-0.1 * CELL_NO))
+ 50 PLOT_XY xf, ya$, color = Red, symbol = None, line_width = 2
+ -end
+TRANSPORT
+ -cells 50
+ -lengths 50*0.02
+ -shifts 60
+ -time_step 200   # s
+ -initial_time 0
+ -dispersivities 50*0
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-50
+ -punch_frequency 20
+ -print_cells 1-50
+ -print_frequency 20
+END
+# ---------------- sim B: Da = 1 (k = 0.005 1/s)
+COPY solution 0 1-50
+KINETICS 1-50
+Calcite_lin
+ -formula CaCO3 1
+ -m0 7.1300
+ -parms 0.005 0.036053   # k (1/s), Ca_eq (mol/kgw)
+REACTION_PRESSURE 1-50
+ 148.04   # atm = 150 bar
+END
+USER_GRAPH 1
+ -detach
+USER_PUNCH 1
+ -headings sim Da shift cell x_face_m t_s VP pH Ca_mol/kgw Ca_analit_linear dissolvido_mol/kgw SI_calcita
+ -start
+ 10 Da = 1
+ 20 xf = CELL_NO * 0.02
+ 30 ya = 0.036053 * (1 - EXP(-Da * CELL_NO))
+ 40 PUNCH SIM_NO, Da, STEP_NO, CELL_NO, xf, TOTAL_TIME, TOTAL_TIME / 10000, -LA("H+"), TOT("Ca"), ya, 7.1300 - KIN("Calcite_lin"), SI("Calcite")
+ -end
+USER_GRAPH 2 C3 taxa linear no deficit, Da = 1
+ -headings Ca/Ca_eq analitica
+ -chart_title "C3 taxa linear no deficit: Da = 1 (k = 0.005 1/s), perfis a cada 20 shifts"
+ -axis_titles "Distancia da entrada, face de saida da celula (m)" "Ca/Ca_eq"
+ -axis_scale x_axis 0 1
+ -axis_scale y_axis 0 1.1
+ -initial_solutions false
+ -plot_concentration_vs x
+ -start
+ 10 xf = CELL_NO * 0.02
+ 20 PLOT_XY xf, TOT("Ca") / 0.036053, color = Blue, symbol = Circle, symbol_size = 4, line_width = 0
+ 30 ya$ = ""
+ 40 IF STEP_NO = 60 THEN ya$ = STR$(1 - EXP(-1 * CELL_NO))
+ 50 PLOT_XY xf, ya$, color = Red, symbol = None, line_width = 2
+ -end
+TRANSPORT
+ -cells 50
+ -lengths 50*0.02
+ -shifts 60
+ -time_step 200   # s
+ -initial_time 0
+ -dispersivities 50*0
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-50
+ -punch_frequency 20
+ -print_cells 1-50
+ -print_frequency 20
+END
+# ---------------- sim C: Da = 10 (k = 0.05 1/s)
+COPY solution 0 1-50
+KINETICS 1-50
+Calcite_lin
+ -formula CaCO3 1
+ -m0 7.1300
+ -parms 0.05 0.036053   # k (1/s), Ca_eq (mol/kgw)
+REACTION_PRESSURE 1-50
+ 148.04   # atm = 150 bar
+END
+USER_GRAPH 2
+ -detach
+USER_PUNCH 1
+ -headings sim Da shift cell x_face_m t_s VP pH Ca_mol/kgw Ca_analit_linear dissolvido_mol/kgw SI_calcita
+ -start
+ 10 Da = 10
+ 20 xf = CELL_NO * 0.02
+ 30 ya = 0.036053 * (1 - EXP(-Da * CELL_NO))
+ 40 PUNCH SIM_NO, Da, STEP_NO, CELL_NO, xf, TOTAL_TIME, TOTAL_TIME / 10000, -LA("H+"), TOT("Ca"), ya, 7.1300 - KIN("Calcite_lin"), SI("Calcite")
+ -end
+USER_GRAPH 3 C3 taxa linear no deficit, Da = 10
+ -headings Ca/Ca_eq analitica
+ -chart_title "C3 taxa linear no deficit: Da = 10 (k = 0.05 1/s), perfis a cada 20 shifts"
+ -axis_titles "Distancia da entrada, face de saida da celula (m)" "Ca/Ca_eq"
+ -axis_scale x_axis 0 1
+ -axis_scale y_axis 0 1.1
+ -initial_solutions false
+ -plot_concentration_vs x
+ -start
+ 10 xf = CELL_NO * 0.02
+ 20 PLOT_XY xf, TOT("Ca") / 0.036053, color = Blue, symbol = Circle, symbol_size = 4, line_width = 0
+ 30 ya$ = ""
+ 40 IF STEP_NO = 60 THEN ya$ = STR$(1 - EXP(-10 * CELL_NO))
+ 50 PLOT_XY xf, ya$, color = Red, symbol = None, line_width = 2
+ -end
+TRANSPORT
+ -cells 50
+ -lengths 50*0.02
+ -shifts 60
+ -time_step 200   # s
+ -initial_time 0
+ -dispersivities 50*0
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-50
+ -punch_frequency 20
+ -print_cells 1-50
+ -print_frequency 20
+END

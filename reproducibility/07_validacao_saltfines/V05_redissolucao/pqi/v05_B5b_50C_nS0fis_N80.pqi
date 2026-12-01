@@ -1,0 +1,59 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE V05 B5b: frente de redissolucao da halita, 50 C, 150 atm, pitzer, N=80, n=3.323976 mol/kgw
+# Gerado por V05_redissolucao/gera_pqi.py (nao editar a mao).
+# Adaptado de 02_secagem_e_sal/B5b_frente_halita_salmoura.pqi:
+#   50 C / 150 atm; influente NaCl 2.5568 mol/kgw; celula = 1 kgw de salmoura saturada em halita (sem CO2) + Halite 0 n.
+#   n = 3.323976 mol de halita por kgw de agua de poro; N = 80 celulas de 0.0125 m; 141 shifts; adveccao pura (shift exato).
+#   Analitico: v_f/v = Dm/(n + Dm), Dm = m_sat - m_in; posicao de massa x_f = sum_i (n - halita_i)/n (em celulas).
+KNOBS
+ -iterations 800
+ -step_size 10
+ -diagonal_scale true
+SELECTED_OUTPUT 1
+ -file v05_B5b_50C_nS0fis_N80.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings shift cell x_m halita_molkgw mNa_molkgw mCl_molkgw si_halita vol_cm3 mu
+ -start
+ 10 IF CELL_NO < 1 OR CELL_NO > 80 THEN GOTO 900
+ 20 PUNCH STEP_NO, CELL_NO, DIST, EQUI("Halite"), TOT("Na"), TOT("Cl"), SI("Halite"), SOLN_VOL, MU
+ 900 REM fim
+ -end
+# ---------- influente (solucao 0) ----------
+SOLUTION 0 influente
+ units mol/kgw
+ temp 50
+ pressure 150
+ pH 7.0
+ Na 2.5568
+ Cl 2.5568
+END
+# ---------- agua de poro inicial: saturada em halita ----------
+SOLUTION 1001 residuo_saturado
+ units mol/kgw
+ temp 50
+ pressure 150
+ pH 7.0
+EQUILIBRIUM_PHASES 1001
+ Halite 0 10
+SAVE solution 1001
+END
+COPY solution 1001 1-80
+EQUILIBRIUM_PHASES 1-80
+ Halite 0 3.32397591   # mol de halita por kgw de agua de poro
+END
+TRANSPORT
+ -cells 80
+ -shifts 141
+ -lengths 80*0.0125
+ -time_step 3600
+ -flow_direction forward
+ -boundary_conditions flux flux
+ -dispersivities 80*0
+ -diffusion_coefficient 0
+ -punch_cells 1-80
+ -punch_frequency 1
+ -print_cells 1
+ -print_frequency 141
+END

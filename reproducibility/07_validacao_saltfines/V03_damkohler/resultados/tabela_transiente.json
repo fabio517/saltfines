@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "teste": "V03_damkohler",
+  "nome": "tabela_transiente",
+  "data": "2026-10-07T20:00:21",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "id": "tr_L20_N100_Cr0.125",
+   "N": 100,
+   "Cr": 0.125,
+   "dt": 0.0075,
+   "t": 1.1999999999999988,
+   "eps": 0.6,
+   "n_cells": 52,
+   "e_tr": 0.0016882461889344835,
+   "e_euler_implicito": 0.0016881667838328784,
+   "dif_vs_euler": 7.940510160509007e-08
+  },
+  {
+   "id": "tr_L20_N100_Cr0.25",
+   "N": 100,
+   "Cr": 0.25,
+   "dt": 0.015,
+   "t": 1.1999999999999995,
+   "eps": 0.6,
+   "n_cells": 50,
+   "e_tr": 0.0033693660715740092,
+   "e_euler_implicito": 0.0033692862313242644,
+   "dif_vs_euler": 7.984024974483361e-08
+  },
+  {
+   "id": "tr_L20_N100_Cr0.5",
+   "N": 100,
+   "Cr": 0.5,
+   "dt": 0.03,
+   "t": 1.2000000000000008,
+   "eps": 0.6,
+   "n_cells": 47,
+   "e_tr": 0.006710481484555442,
+   "e_euler_implicito": 0.006710399063665107,
+   "dif_vs_euler": 8.242089033494437e-08
+  },
+  {
+   "id": "tr_L20_N100_Cr1",
+   "N": 100,
+   "Cr": 1.0,
+   "dt": 0.06,
+   "t": 1.2000000000000006,
+   "eps": 0.6,
+   "n_cells": 42,
+   "e_tr": 0.013308434481383635,
+   "e_euler_implicito": 0.013308344787530957,
+   "dif_vs_euler": 8.969385267842966e-08
+  },
+  {
+   "id": "tr_L20_N200_Cr0.125",
+   "N": 200,
+   "Cr": 0.125,
+   "dt": 0.00375,
+   "t": 1.1999999999999984,
+   "eps": 0.6,
+   "n_cells": 120,
+   "e_tr": 0.0008450418229603018,
+   "e_euler_implicito": 0.0008449644374117771,
+   "dif_vs_euler": 7.738554852476653e-08
+  },
+  {
+   "id": "tr_L20_N200_Cr0.25",
+   "N": 200,
+   "Cr": 0.25,
+   "dt": 0.0075,
+   "t": 1.1999999999999988,
+   "eps": 0.6,
+   "n_cells": 118,
+   "e_tr": 0.0016882445898938059,
+   "e_euler_implicito": 0.0016881667838328784,
+   "dif_vs_euler": 7.780606092744335e-08
+  },
+  {
+   "id": "tr_L20_N200_Cr0.5",
+   "N": 200,
+   "Cr": 0.5,
+   "dt": 0.015,
+   "t": 1.1999999999999995,
+   "eps": 0.6,
+   "n_cells": 114,
+   "e_tr": 0.0033693649849000362,
+   "e_euler_implicito": 0.0033692862313242644,
+   "dif_vs_euler": 7.875357577180608e-08
+  },
+  {
+   "id": "tr_L20_N200_Cr1",
+   "N": 200,
+   "Cr": 1.0,
+   "dt": 0.03,
+   "t": 1.2000000000000008,
+   "eps": 0.6,
+   "n_cells": 106,
+   "e_tr": 0.006710479168149708,
+   "e_euler_implicito": 0.006710399063665107,
+   "dif_vs_euler": 8.010448460105124e-08
+  }
+ ]
+}

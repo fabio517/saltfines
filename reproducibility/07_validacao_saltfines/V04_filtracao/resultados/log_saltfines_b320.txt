@@ -1,0 +1,7 @@
+[b] N= 320 Cr=1 passos=  640 cortes=0 e_passo_P=1.61e-14 e_passo_Sf=1.35e-12 fines_err_in=1.03e-14 its<=2 46.1s
+WARNING! There are options you set that were not used!
+WARNING! could be spelling mistake, etc!
+There are 3 unused database options. They are:
+Option left: name:--bloco value: b source: command line
+Option left: name:--crs value: 1 source: command line
+Option left: name:--ns value: 320 source: command line

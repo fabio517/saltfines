@@ -1,0 +1,1451 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE B3 - Secagem por pacotes de CO2 seco - BASE (60 C, 150 bar, pitzer.dat)
+#====================================================================================================
+# ID: B3_pacotes_CO2_BASE   (grupo 02_secagem_e_sal; gerado por B3_gera_pacotes_CO2.py)
+# OBJETIVO: quanto CO2 seco (kg por kg de agua) e preciso para iniciar a halita e para secar ~99 % da
+#   salmoura residual; agua evaporada por mol de CO2; volumes porosos de CO2 para secar S_wr = 0.3.
+# CENARIO: BASE 60 C/150 bar NaCl 2.0 m; T = 60 C; P = 150 bar = 148.04 atm.
+#   Salmoura (mol/kgw): Na 2.0, Cl 2.0
+# BANCO: pitzer.dat (a_w correta na salmoura concentrada -> y_H2O correto; Peng-Robinson no gas).
+# MONTAGEM: simulacao 1 = salmoura (1 kg de agua) + sais "0 0"; depois N pacotes. Cada pacote:
+#   USE solution 1 + USE equilibrium_phases 1 + GAS_PHASE 1 NOVA (-fixed_pressure, CO2(g) 0, H2O(g) 0)
+#   + REACTION CO2 dn + SAVE. O gas umido e descartado a cada pacote (= fluxo de CO2 atravessando a celula).
+#   91 pacotes; dn <= 200 mol e <= 8% da agua restante por pacote (evita falha perto do seco).
+#   NAO acumule todo o CO2 numa so GAS_PHASE: falha acima de ~1500 mol/kgw (pesquisa previa, t4a).
+# RESULTADO ESPERADO (verificado rodando no PhreeqcRM):
+#   w0 = 2.85 g H2O/kg CO2 no inicio (a_w 0.913); 2.29 g/kg no fim (a_w 0.739)
+#   H2O evaporada por mol de CO2: 0.00693 (inicio) -> 0.00559 (fim)
+#   Inicio da halita: f = 0.681 com 256 kg CO2/kg agua = 117 PV (S_wr 0.3, Span-Wagner)
+#   99 % seco: 391 kg CO2/kg agua (se w ficasse = w0: 348; fator a_w 1.12)
+#   S_wr = 0.3 e 0.924 kgw/L de salmoura: 179 volumes porosos de CO2 para 99 % seco
+#     (rho_CO2 Span-Wagner/CoolProp 604 kg/m3; com Peng-Robinson 568 kg/m3 -> 191 PV).
+#   PV = volume poroso TOTAL (phi*V_rocha); CO2 medido nas condicoes do reservatorio.
+#   Final (91 pacotes): f = 0.9951, halita 1.970 mol/kgw0, pH 2.88 -> 2.46
+# ANALITICO: agua evaporada por pacote = dn*y/(1-y); y = y0*a_w/a_w0 (fechamento; desvio de y por pacote
+#   ate 0.06 % P&M, 0.2 % Ketzin, 0.6 % BASE e 1.3 % Snohvit; no CO2 total para secar, -0.1 a -1.2 %).
+# COMO USAR NO FEM: numa celula isolada do FEM com CO2 seco entrando, a agua deve cair a dn*y/(1-y) por
+#   mol de CO2; compare W x CO2 acumulado (kg/kgw) e o CO2 acumulado no inicio da halita.
+# SAIDA: B3_pacotes_CO2_BASE.xls; grafico: W e halita (eixo 1) e w = g H2O/kg CO2 (eixo 2) x kg CO2/kg agua.
+# COLUNAS: CO2_acum_kg_kgw0 = kg de CO2 que ja passaram por kg de agua inicial; f_evap = agua evaporada
+#   acumulada/agua inicial; w_gkg = g de H2O por kg de CO2 no gas que sai; rho_gas_PR = densidade Peng-Robinson.
+#====================================================================================================
+KNOBS                      # necessario para convergir na entrada da halita / salmoura concentrada
+ -iterations 800
+ -step_size 10
+ -diagonal_scale true
+SELECTED_OUTPUT 1
+ -file B3_pacotes_CO2_BASE.xls
+ -reset false
+USER_PUNCH 1
+ -headings pacote dn_mol CO2_acum_mol CO2_acum_kg_kgw0 W_kgw f_evap H2O_evap_mol yH2O w_gkg H2O_por_CO2 halita_mol mNa aw pH mCO2 SI_CO2g P_gas_atm rho_gas_PR_kgm3 sais_cm3
+ -start
+ # so os pacotes (ha fase gasosa); acumulados guardados por SIM_NO -> PUT/GET idempotente
+ 10 ng = GAS("CO2(g)") + GAS("H2O(g)")
+ 20 IF ng <= 0 THEN GOTO 900
+ 30 PUT(GET(1000 + SIM_NO - 1) + RXN, 1000 + SIM_NO)
+ 40 PUT(GET(2000 + SIM_NO - 1) + GAS("H2O(g)"), 2000 + SIM_NO)
+ 50 PUT(GET(3000 + SIM_NO - 1) + 1, 3000 + SIM_NO)
+ 60 y = GAS("H2O(g)") / ng
+ 70 mg = y * 18.01528 + (1 - y) * 44.0095
+ 80 vs = EQUI("Halite") * 27.1
+ 90 PUNCH GET(3000 + SIM_NO), RXN, GET(1000 + SIM_NO), GET(1000 + SIM_NO) * 0.0440095, TOT("water"), GET(2000 + SIM_NO) * 0.01801528
+ 100 PUNCH GAS("H2O(g)"), y, 1000 * y * 18.01528 / ((1 - y) * 44.0095), GAS("H2O(g)") / RXN, EQUI("Halite"), TOT("Na"), ACT("H2O"), -LA("H+")
+ 110 PUNCH TOT("C(4)"), SI("CO2(g)"), GAS_P, mg / GAS_VM, vs
+ 900 REM fim
+ -end
+USER_GRAPH 1 B3 - secagem por CO2 seco (BASE)
+ -headings W_kgw halita_mol w_gH2O_kgCO2
+ -axis_titles "CO2 seco acumulado (kg por kg de agua inicial)" "W (kg) e halita (mol por kgw0)" "g de H2O por kg de CO2 que sai"
+ -initial_solutions false
+ -connect_simulations true
+ -start
+ 10 ng = GAS("CO2(g)") + GAS("H2O(g)")
+ 20 IF ng <= 0 THEN GOTO 900
+ # x = CO2 acumulado ate este pacote; usa o acumulado do pacote ANTERIOR + RXN (nao depende de o USER_PUNCH
+ # deste pacote ja ter rodado: no PHREEQCi a ordem USER_GRAPH x USER_PUNCH nao e garantida)
+ 30 x = (GET(1000 + SIM_NO - 1) + RXN) * 0.0440095
+ 40 y = GAS("H2O(g)") / ng
+ 50 PLOT_XY x, TOT("water"), color = Blue, symbol = None, line_width = 2
+ 60 PLOT_XY x, EQUI("Halite"), color = Red, symbol = None, line_width = 2
+ 70 PLOT_XY x, 1000 * y * 18.01528 / ((1 - y) * 44.0095), color = Green, symbol = Circle, symbol_size = 3, line_width = 1, y-axis = 2
+ 900 REM fim
+ -end
+# ---------- simulacao 1: salmoura residual (1 kg de agua) + sais possiveis ----------
+SOLUTION 1 BASE
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7.0 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 0.001   # traco de C para a fase gasosa convergir
+EQUILIBRIUM_PHASES 1
+ Halite 0 0
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 1
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 2
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 3
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 4
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 5
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 6
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 7
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 8
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 9
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 10
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 11
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 12
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 13
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 14
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 15
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 16
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 17
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 18
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 19
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 20
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 21
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 22
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 23
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 24
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 25
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 26
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 27
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 28
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 29
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 30
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 31
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 32
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 33
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 200 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 34
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 184.1 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 35
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 169.4 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 36
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 155.8 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 37
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 143.3 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 38
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 131.9 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 39
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 121.3 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 40
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 111.6 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 41
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 102.7 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 42
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 94.47 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 43
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 86.92 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 44
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 79.96 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 45
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 73.57 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 46
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 67.68 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 47
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 62.27 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 48
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 57.28 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 49
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 52.7 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 50
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 48.49 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 51
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 44.61 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 52
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 41.04 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 53
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 37.76 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 54
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 34.73 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 55
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 31.96 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 56
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 29.4 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 57
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 27.05 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 58
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 24.88 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 59
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 22.89 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 60
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 21.06 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 61
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 19.38 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 62
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 17.83 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 63
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 16.4 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 64
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 15.09 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 65
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 13.88 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 66
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 12.77 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 67
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 11.75 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 68
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 10.81 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 69
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 9.944 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 70
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 9.149 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 71
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 8.417 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 72
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 7.743 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 73
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 7.124 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 74
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 6.554 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 75
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 6.03 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 76
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 5.547 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 77
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 5.104 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 78
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 4.695 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 79
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 4.32 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 80
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 3.974 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 81
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 9.634 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 82
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 8.864 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 83
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 8.155 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 84
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 7.502 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 85
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 6.902 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 86
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 6.35 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 87
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 5.842 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 88
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 5.374 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 89
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 4.945 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 90
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 4.549 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END
+# pacote 91
+USE solution 1
+USE equilibrium_phases 1
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 148.04   # atm = 150 bar
+ -temperature 60
+ CO2(g) 0
+ H2O(g) 0
+REACTION 1
+ CO2 1
+ 4.185 moles
+SAVE solution 1
+SAVE equilibrium_phases 1
+END

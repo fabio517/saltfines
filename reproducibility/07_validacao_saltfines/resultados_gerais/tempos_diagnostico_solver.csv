@@ -1,0 +1,15 @@
+teste,nivel,rodadas_com_tempo,soma_tempo_s,soma_tempo_min,fonte
+V07,L10,3,540.9,9.0,V07_celula0D/resultados/solver_tight/L10/*.json
+V07,L11,14,1792.1,29.9,V07_celula0D/resultados/solver_tight/L11/*.json
+V07,L12,107,9428.8,157.1,V07_celula0D/resultados/solver_tight/L12/*.json
+V07,L12b,108,9274.6,154.6,V07_celula0D/resultados/solver_tight/L12b/*.json
+V07,L13,12,1353.7,22.6,V07_celula0D/resultados/solver_tight/L13/*.json
+V07,L9,14,1773.8,29.6,V07_celula0D/resultados/solver_tight/L9/*.json
+V07,TOTAL,258,24163.9,402.7,V07_celula0D/resultados/solver_tight/L*/*.json
+V12,L10,1,297.4,5.0,V12_ponta_a_ponta/resultados/solver_tight/L10/*.json
+V12,L11,6,1537.3,25.6,V12_ponta_a_ponta/resultados/solver_tight/L11/*.json
+V12,L12,7,1788.8,29.8,V12_ponta_a_ponta/resultados/solver_tight/L12/*.json
+V12,L12b,8,1800.4,30.0,V12_ponta_a_ponta/resultados/solver_tight/L12b/*.json
+V12,L13,7,1837.3,30.6,V12_ponta_a_ponta/resultados/solver_tight/L13/*.json
+V12,L9,8,1778.3,29.6,V12_ponta_a_ponta/resultados/solver_tight/L9/*.json
+V12,TOTAL,37,9039.5,150.7,V12_ponta_a_ponta/resultados/solver_tight/L*/*.json

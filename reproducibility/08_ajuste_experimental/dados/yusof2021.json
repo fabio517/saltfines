@@ -1,0 +1,75 @@
+{
+ "referencia": "Md Yusof et al. (2021), SPE J. 26(3), 1455-1468, doi:10.2118/203843-PA",
+ "arquivo": "remote/yusof_etal_2021.pdf",
+ "tipo": "numeros do texto; nenhuma leitura de figura",
+ "condicoes": {
+  "T_C": {
+   "valor": 60,
+   "fonte": "p. 4"
+  },
+  "P_confinante_MPa": {
+   "valor": 17.2,
+   "fonte": "p. 4"
+  },
+  "P_injecao_MPa": {
+   "valor": 12.4,
+   "fonte": "p. 4",
+   "nota": "'the confining pressure of 17.2 and 12.4 MPa injection': lida como pressao de poro"
+  },
+  "VP_salmoura_carbonatada": {
+   "valor": 65,
+   "fonte": "p. 4"
+  },
+  "VP_scCO2": {
+   "valor": 70,
+   "fonte": "p. 4"
+  },
+  "VP_salmoura_final": {
+   "valor": 30,
+   "fonte": "p. 4",
+   "nota": "k_f medido com a salmoura de origem: a halita se redissolve"
+  },
+  "phi": {
+   "valor": 0.2,
+   "fonte": "p. 3 (2022b)"
+  },
+  "L_cm": {
+   "valor": 7.62,
+   "fonte": "2022b, p. 3"
+  },
+  "incerteza_RIC": "nao declarada; sem replicas. Adoto 2 pontos percentuais (ver LEIAME)"
+ },
+ "RIC_pct": {
+  "so_salmoura_carbonatada_30000ppm_2ccmin": {
+   "valor": 4.7,
+   "fonte": "texto e Fig. 3, p. 5-6"
+  },
+  "so_scCO2_30000ppm_2ccmin": {
+   "valor": 7.4,
+   "fonte": "texto e Fig. 3, p. 5-6"
+  },
+  "sequencia_30000ppm_2ccmin": {
+   "valor": 13.6,
+   "fonte": "texto e Fig. 3, p. 5-6"
+  },
+  "sequencia_6000ppm_2ccmin": {
+   "valor": 6.0,
+   "fonte": "texto, p. 7"
+  },
+  "sequencia_100000ppm_2ccmin": {
+   "valor": 27.3,
+   "fonte": "texto, p. 7"
+  },
+  "sequencia_30000ppm_5ccmin": {
+   "valor": 23.6,
+   "fonte": "texto, p. 6",
+   "nota": "nao representavel: o modelo nao depende da vazao"
+  },
+  "sequencia_30000ppm_10ccmin": {
+   "valor": 18.6,
+   "fonte": "texto, p. 6",
+   "incerteza": 2.0,
+   "nota": "'a decrease ... by approximately 5%' a partir de 23,6"
+  }
+ }
+}

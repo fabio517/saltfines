@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "teste": "V05_redissolucao",
+  "nome": "phreeqc_B5c_frente_halita_agua_doce_bateria60C",
+  "data": "2026-10-07T19:42:12",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V05_redissolucao/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null,
+  "pqi": {
+   "pqi": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V05_redissolucao/pqi/B5c_frente_halita_agua_doce_bateria60C.pqi",
+   "pqi_md5": "c831a71f819aaae69f189dcb6d31bdbc",
+   "phreeqc": "/usr/local/bin/phreeqc",
+   "versao": "3.8.6",
+   "db": "/usr/local/share/doc/phreeqc/database/pitzer.dat",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_error": 0,
+   "n_warning": 1,
+   "avisos": [
+    "Database file from DATABASE keyword is used; command line argument ignored."
+   ],
+   "tempo_s": 0.0956,
+   "data": "2026-10-07T19:42:11"
+  },
+  "caso": {
+   "arquivo": "B5c_frente_halita_agua_doce_bateria60C.pqi",
+   "id": "B5c_bateria60C",
+   "origem": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/02_secagem_e_sal/B5c_frente_halita_agua_doce.pqi",
+   "alteracao": "linha DATABASE"
+  }
+ },
+ "dados": {
+  "shift": [
+   0.0,
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0,
+   30.0,
+   35.0,
+   40.0,
+   45.0
+  ],
+  "xf_cel": [
+   0.0,
+   3.132275,
+   6.26455,
+   9.396799999999999,
+   12.529074999999999,
+   15.66135,
+   18.793612500000002,
+   20.0,
+   20.0,
+   20.0
+  ],
+  "xf_analitico": [
+   0.0,
+   3.0515558326676144,
+   6.103111665335229,
+   9.154667498002844,
+   12.206223330670458,
+   15.257779163338073,
+   18.30933499600569,
+   21.360890828673302,
+   24.412446661340915,
+   27.464002494008533
+  ]
+ }
+}

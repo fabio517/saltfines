@@ -1,0 +1,420 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE V11 F3 amplificado pelo sal (sal), v3, lambda = 0.5, b = 0, N = 80
+# V11 (validacao saltfines x PHREEQC). Gerado por gera_f3amp.py. Pseudo-elemento Fn (gfw = 1).
+# dc/dt + v dc/dx = -lam g lam_amp v c ; dM/dt = lam g lam_amp v c ; c(0,t) = c0 ; sa_i = Sa congelado por celula.
+# g = (phi0 - sa - phi0 M - phiR)/(phi0 - phiR) ; lam_amp = 1 + b sa/phi0 + b M (M = 0 na variante sal).
+PRINT
+ -reset false
+ -user_print true
+SOLUTION_MASTER_SPECIES
+ Fn Fn 0 Fn 1.0
+SOLUTION_SPECIES
+ Fn = Fn
+ log_k 0
+RATES
+Fines_ret
+ -start
+ 10 lam = PARM(1)
+ 20 vel = PARM(2)
+ 30 bb = PARM(3)
+ 40 sa = PARM(4)
+ 50 phi0 = PARM(5)
+ 60 phir = PARM(6)
+ 70 fb = PARM(7)
+ 80 c = TOT("Fn")
+ 90 IF c <= 0 THEN GOTO 200
+ 100 mret = fb * M / TOT("water")
+ 110 g = (phi0 - sa - phi0 * mret - phir) / (phi0 - phir)
+ 120 IF g < 0 THEN g = 0
+ 130 IF g > 1 THEN g = 1
+ 140 amp = 1 + bb * sa / phi0 + bb * mret
+ 150 SAVE -lam * g * amp * vel * c * TOT("water") * TIME
+ 160 END
+ 200 SAVE 0
+ -end
+END
+SOLUTION 0 Influente_com_finos
+ units mol/kgw
+ temp 50
+ pressure 150
+ pH 7 charge
+ Na 2.5568
+ Cl 2.5568
+ Fn 1
+SOLUTION 1-80 Salmoura_sem_finos
+ units mol/kgw
+ temp 50
+ pressure 150
+ pH 7 charge
+ Na 2.5568
+ Cl 2.5568
+END
+KINETICS 1
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.7037063564972548e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 2
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.3676599852376759e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 3
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1936724933426015e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 4
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1571581242981169e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 5
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1406762541225602e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 6
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1310273029170608e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 7
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1256032157416463e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 8
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1227699302772657e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 9
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1209598176348630e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 10
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1190309438920474e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 11
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1182444741370932e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 12
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1186220740318559e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 13
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1186048288465341e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 14
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1183109444947685e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 15
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1182518864082719e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 16
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1191360839101836e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 17
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1195293560447991e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 18
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1192722252028513e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 19
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1189568775295542e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 20
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1191989584735511e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 21
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1199603406357126e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 22
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1194716936367722e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 23
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1188294993258125e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 24
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1186291609397806e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 25
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1189850759823645e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 26
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1182549772113875e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 27
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1173232833833079e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 28
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1168304345969023e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 29
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1163814048479185e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 30
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1155226836297943e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 31
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1145584103732469e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 32
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1135614367720393e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 33
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1124677533619705e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 34
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1113924698753023e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 35
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1103552411374023e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 36
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1087254615505036e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 37
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1073547031715694e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 38
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1059413249872802e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 39
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1042917490844769e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 40
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1023811703141611e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 41
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.1008418516751320e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 42
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0991916675915264e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 43
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0974822609879880e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 44
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0959513778327787e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 45
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0947426353513623e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 46
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0934024118277030e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 47
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0912747161720334e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 48
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0878722051015638e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 49
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0813770927787273e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 50
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0683689196784913e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 51
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 2.0377134333091396e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 52
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 1.9538664322723574e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 53
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 1.7490852190691946e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 54
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 1.2932473260706432e-02 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 55
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 5.6469000717672291e-03 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 56
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 6.2743334130743560e-04 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+KINETICS 57-80
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 0.5 3.3333333333333335e+00 0 0.0000000000000000e+00 0.3 5.9999999999999998e-02 0
+  -tol 1e-12
+END
+SELECTED_OUTPUT 1
+ -file sel.out
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings shift cell dist_m c_Fn kin_Fn water_kg
+ -start
+ 10 IF DIST <= 0 THEN GOTO 1000
+ 20 PUNCH STEP_NO, CELL_NO, DIST, TOT("Fn"), KIN("Fines_ret"), TOT("water")
+ 1000 REM fim
+ -end
+TRANSPORT
+ -cells 80
+ -lengths 80*0.1
+ -shifts 85
+ -time_step 0.03
+ -flow_direction forward
+ -boundary_conditions flux flux
+ -dispersivities 80*0
+ -correct_disp false
+ -diffusion_coefficient 0
+ -punch_cells 1-80
+ -punch_frequency 85
+ -print_cells 1
+ -print_frequency 85
+END

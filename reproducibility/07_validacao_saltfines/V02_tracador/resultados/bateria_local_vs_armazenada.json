@@ -1,0 +1,31 @@
+{
+ "meta": {
+  "teste": "V02_tracador",
+  "nome": "bateria_local_vs_armazenada",
+  "data": "2026-10-07T19:15:22",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V02_tracador/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "n_linhas_local": 404,
+  "n_linhas_armazenado": 404,
+  "max_abs_dif_C_C0": 9.99999999995449e-06,
+  "arquivo_armazenado": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/03_transporte_reativo_1D/resultados/C1_tracador_degrau.csv",
+  "nota": "armazenado: PHREEQCi 3.9, 5 algarismos significativos; local: CLI 3.8.6 (pitzer.dat)"
+ }
+}

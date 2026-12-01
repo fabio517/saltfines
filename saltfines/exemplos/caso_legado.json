@@ -1,0 +1,190 @@
+{
+  "_leia_me": [
+    "Caso do modelo saltfines para analise de sensibilidade.",
+    "Edite os valores em 'parametros' (os grupos sao apenas organizacao) e, para uma campanha, os niveis em 'fatores'.",
+    "'resposta' e o observavel devolvido: skin_k (skin pela permeabilidade absoluta, o padrao), skin_ap (skin aparente), RD, RD_ap, RP, FD, k_glob, IP_ratio ou J.",
+    "'pvi' e o horizonte em volumes porosos injetados. No caso padrao (10 PVI, 1000 celulas) sao 15 000 passos de tempo, cerca de 22 min por caso; com 400 celulas, cerca de 18 min. O caso legado (exemplos/caso_legado.json, 0,35 PVI) leva cerca de 2,5 min.",
+    "Em 'fatores', 'baixo' e 'alto' sao os valores fisicos dos niveis -1 e +1; null usa a regra base*(1 -/+ variacao). Um interruptor (use_*) tem niveis false e true.",
+    "Rode: saltfines evaluate caso.json  |  saltfines campaign caso.json matriz.txt --out resultados.csv"
+  ],
+  "versao": 1,
+  "descricao": "Caso legado do saltfines: o caso padrao ate 16/10/2026 (Tabela 1 do artigo CILAMCE e caso base da dissertacao, resultados_v3). omega_0 e c_s estao em base massica e c_g, c_w e c_e sao valores agregados; reproduz Params.legado() e os resultados publicados. O caso padrao atual e caso_base.json.",
+  "resposta": "skin_k",
+  "pvi": 0.35,
+  "amostragem_pvi": 0.02,
+  "parametros": {
+    "dominio_e_numerica": {
+      "domain_length": 100.0,
+      "mesh_cells": 1000,
+      "dt_init": 0.005,
+      "dt_min": 1e-07,
+      "dt_max": 0.02
+    },
+    "petrofisica_e_fluidos": {
+      "porosidade": 0.3,
+      "visc_gas": 0.014,
+      "visc_water": 0.55,
+      "u_darcy": 1.0
+    },
+    "equilibrio": {
+      "c_g": 0.16,
+      "c_w": 0.08,
+      "c_s": 0.26,
+      "omega_0": 0.13
+    },
+    "brooks_corey": {
+      "s_gr": 0.0,
+      "s_wr": 0.558,
+      "n_g": 3.2,
+      "n_w": 2.9,
+      "krg_max": 0.3319,
+      "krw_max": 1.0
+    },
+    "cinetica_do_sal": {
+      "tau_salt": 0.2,
+      "lambda_salt": 0.5,
+      "tau_strand": 0.05,
+      "sl_film": 0.02,
+      "chi_gas_salt": 0.0,
+      "use_stranding": true
+    },
+    "finos": {
+      "sigma_ai": 0.04,
+      "b_mrf": 1.0,
+      "tau_men": 0.1,
+      "use_meniscus": true,
+      "lambda_fines": 0.5,
+      "b_lambda": 5.0,
+      "chi_gas_fines": 1.0
+    },
+    "dissolucao_mineral": {
+      "c_e": 0.015,
+      "gamma_diss": 0.042,
+      "alpha_diss": 0.075,
+      "eps_diss": 15.0,
+      "phi_max_ratio": 1.05,
+      "phi_min_ratio": 0.2
+    },
+    "dano": {
+      "beta_a": 1000.0,
+      "beta_f": 500.0,
+      "n_kc": 3.0,
+      "use_kozeny_carman": true,
+      "gas_damage_split": 0.0
+    },
+    "geometria_do_skin": {
+      "r_w": 0.1,
+      "r_skin": 10.0,
+      "r_e": 500.0
+    },
+    "injecao": {
+      "c_inlet": 1.0,
+      "use_pressure_control": false,
+      "pressure_ceiling": 2.0
+    },
+    "salvaguardas_numericas": {
+      "s_min": 0.001,
+      "q_floor": 0.001,
+      "tiny": 1e-12
+    }
+  },
+  "variacao": 0.5,
+  "fatores": {
+    "A": {
+      "parametro": "porosidade",
+      "baixo": 0.15,
+      "alto": 0.44999999999999996,
+      "descricao": "porosidade inicial phi0"
+    },
+    "B": {
+      "parametro": "visc_gas",
+      "baixo": 0.007,
+      "alto": 0.021,
+      "descricao": "viscosidade do CO2"
+    },
+    "C": {
+      "parametro": "visc_water",
+      "baixo": 0.275,
+      "alto": 0.8250000000000001,
+      "descricao": "viscosidade da salmoura"
+    },
+    "D": {
+      "parametro": "omega_0",
+      "baixo": 0.065,
+      "alto": 0.195,
+      "descricao": "salinidade inicial do aquifero"
+    },
+    "E": {
+      "parametro": "tau_salt",
+      "baixo": 0.1,
+      "alto": 0.30000000000000004,
+      "descricao": "tempo de relaxacao da cristalizacao do sal"
+    },
+    "F": {
+      "parametro": "lambda_salt",
+      "baixo": 0.25,
+      "alto": 0.75,
+      "descricao": "coeficiente de filtracao dos cristais"
+    },
+    "G": {
+      "parametro": "sigma_ai",
+      "baixo": 0.02,
+      "alto": 0.06,
+      "descricao": "inventario inicial de finos aderidos"
+    },
+    "H": {
+      "parametro": "lambda_fines",
+      "baixo": 0.25,
+      "alto": 0.75,
+      "descricao": "coeficiente de filtracao dos finos"
+    },
+    "I": {
+      "parametro": "b_lambda",
+      "baixo": 2.5,
+      "alto": 7.5,
+      "descricao": "amplificacao da filtracao pelo solido retido"
+    },
+    "J": {
+      "parametro": "chi_gas_fines",
+      "baixo": 0.5,
+      "alto": 1.0,
+      "descricao": "fracao dos finos que viaja no gas (0 a 1)"
+    },
+    "K": {
+      "parametro": "c_e",
+      "baixo": 0.0075,
+      "alto": 0.0225,
+      "descricao": "solubilidade do mineral em salmoura acidificada"
+    },
+    "L": {
+      "parametro": "gamma_diss",
+      "baixo": 0.021,
+      "alto": 0.063,
+      "descricao": "soluto por volume de rocha dissolvida"
+    },
+    "M": {
+      "parametro": "alpha_diss",
+      "baixo": 0.0375,
+      "alto": 0.11249999999999999,
+      "descricao": "finos liberados por volume de rocha dissolvida"
+    },
+    "N": {
+      "parametro": "eps_diss",
+      "baixo": 7.5,
+      "alto": 22.5,
+      "descricao": "tempo caracteristico da dissolucao mineral"
+    },
+    "O": {
+      "parametro": "beta_a",
+      "baixo": 500.0,
+      "alto": 1500.0,
+      "descricao": "coeficiente de dano do sal retido"
+    },
+    "P": {
+      "parametro": "beta_f",
+      "baixo": 250.0,
+      "alto": 750.0,
+      "descricao": "coeficiente de dano dos finos retidos"
+    }
+  }
+}

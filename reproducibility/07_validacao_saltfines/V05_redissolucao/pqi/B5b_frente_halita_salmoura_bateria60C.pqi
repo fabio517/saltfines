@@ -1,0 +1,104 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE B5b - Frente de redissolucao da halita por salmoura NaCl 2 m (TRANSPORT 1D, 60 C/150 bar)
+#====================================================================================================
+# ID: B5b_frente_halita_salmoura   (grupo 02_secagem_e_sal; gerado por B5_gera_reumedecimento.py)
+# OBJETIVO: reumedecimento da zona seca por salmoura NaCl 2 m saturada(o) em CO2: frente de dissolucao da halita
+#   (choque) com velocidade analitica - benchmark para o termo de redissolucao do Sal no FEM (DG0 upwind).
+# CENARIO: BASE 60 C, 150 bar = 148.04 atm. Coluna de 20 celulas x 0.05 m = 1.0 m; dt = 3600 s por shift
+#   (v = 0.05 m/h). Cada celula: 4.0 mol de halita por kg de agua de poro + 1 mol de CO2(g) residual a P;
+#   agua de poro inicial = salmoura saturada em halita e CO2 (resto da secagem).
+#   Entrada (SOLUTION 0): NaCl 2.0 mol/kgw saturada em CO2 a P.
+# BANCO: pitzer.dat. TRANSPORT so com adveccao: -dispersivities 0, -diffusion_coefficient 0 (shift exato, Cr = 1).
+#   Preparos numerados >= 100 (EQUILIBRIUM_PHASES 100/101) para nao ficarem ativos nas celulas 1-20.
+# RESULTADO ESPERADO (verificado rodando no PhreeqcRM):
+#   m_sat (celulas, com CO2) = 6.275 mol/kgw; Dc = 4.275; v_f/v analitico = 0.5166 -> zona seca de 20 celulas limpa em 38.7 shifts (PV da coluna = 1.94)
+#   shift  frente numerica (celulas, balanco de massa)  analitica  desvio
+#       5       3.000                                     2.583  +0.417
+#      10       5.344                                     5.166  +0.178
+#      15       8.000                                     7.749  +0.251
+#      20      10.688                                    10.333  +0.355
+#      25      13.000                                    12.916  +0.084
+#      30      16.000                                    15.499  +0.501
+#      35      18.169                                    18.082  +0.087
+#      40      20.000                                    20.000  +0.000
+#      45      20.000                                    20.000  +0.000
+# ANALITICO: v_f/v = Dc/(n + Dc), Dc = m_sat - m_entrada, n = halita por kgw; x_f = (shifts*dx)*v_f/v.
+#   A frente numerica (halita removida/n) fica a frente da analitica por 0 a Dc/(n+Dc) celula (efeito do shift
+#   discreto: celula parcialmente dissolvida e liquido ainda nao em c_entrada na ultima celula limpa), sem deriva.
+# COMO USAR NO FEM: rode o FEM com a mesma coluna (Cr = 1 se possivel); compare a posicao da frente (massa
+#   de halita removida / n) com x_f. No DG0 upwind implicito a frente se espalha (alpha_num = dx(1+Cr)/2),
+#   mas a posicao media deve bater. Aqui o volume poroso NAO muda quando a halita dissolve (limitacao).
+# SAIDA: B5b_frente_halita_salmoura.xls; grafico: halita (mol/kgw) x distancia a cada 5 shifts.
+#====================================================================================================
+KNOBS                      # necessario para convergir na entrada da halita / salmoura concentrada
+ -iterations 800
+ -step_size 10
+ -diagonal_scale true
+SELECTED_OUTPUT 1
+ -file B5b_frente_halita_salmoura.xls
+ -reset false
+USER_PUNCH 1
+ -headings shift tempo_h celula x_m halita_molkgw mNa_molkgw pH SI_halita CO2g_mol
+ -start
+ 10 IF CELL_NO < 1 OR CELL_NO > 20 THEN GOTO 900
+ 20 PUNCH STEP_NO, TOTAL_TIME / 3600, CELL_NO, DIST, EQUI("Halite"), TOT("Na"), -LA("H+"), SI("Halite"), EQUI("CO2(g)")
+ 900 REM fim
+ -end
+USER_GRAPH 1 B5b - halita remanescente ao longo da coluna
+ -headings halita
+ -axis_titles "Distancia (m)" "Halita (mol por kg de agua de poro)"
+ -axis_scale x_axis 0 1.0
+ -initial_solutions false
+ -connect_simulations false
+ -plot_concentration_vs x
+ -start
+ 10 IF CELL_NO < 1 OR CELL_NO > 20 THEN GOTO 900
+ 20 PLOT_XY DIST, EQUI("Halite"), symbol = Circle, symbol_size = 4, line_width = 2
+ 900 REM fim
+ -end
+# ---------- liquido que entra (solucao 0): saturado em CO2 a P ----------
+SOLUTION 100 salmoura_NaCl_2_m
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7.0 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 0.001   # traco de C para a fase gasosa convergir
+EQUILIBRIUM_PHASES 100
+ CO2(g) 2.1704 50
+SAVE solution 0
+END
+# ---------- agua de poro residual: salmoura saturada em halita e CO2 ----------
+SOLUTION 101 residuo_saturado
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7.0 charge
+ Na 6.2
+ Cl 6.2
+ C(4) 0.001   # traco de C para a fase gasosa convergir
+EQUILIBRIUM_PHASES 101
+ CO2(g) 2.1704 50
+ Halite 0 10
+SAVE solution 101
+END
+COPY solution 101 1-20
+EQUILIBRIUM_PHASES 1-20
+ Halite 0 4.0      # carga de sal da zona seca (mol por kg de agua de poro)
+ CO2(g) 2.1704 1.0   # CO2 residual preso nos poros
+END
+TRANSPORT
+ -cells 20
+ -shifts 45
+ -lengths 20*0.05
+ -time_step 3600
+ -flow_direction forward
+ -boundary_conditions flux flux
+ -dispersivities 20*0
+ -diffusion_coefficient 0
+ -punch_cells 1-20
+ -punch_frequency 5
+ -print_cells 1-20
+ -print_frequency 5
+END

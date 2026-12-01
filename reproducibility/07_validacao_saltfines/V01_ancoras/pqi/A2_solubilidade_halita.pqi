@@ -1,0 +1,518 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+# ==============================================================================================
+# Arquivo: A2_solubilidade_halita.pqi   (grupo G1 - equilibrio CO2-salmoura-minerais, 0D)
+# ID: A2 - solubilidade da halita (limite de saturacao do "Sal" no FEM).
+# Objetivo: m_sat(T, P) de 25 a 120 C, P = 1, 150 e 300 bar, sem e com CO2 dissolvido (150 e 300 bar);
+#   a_w na saturacao (controla a evaporacao para o CO2 na zona seca).
+# Banco: pitzer.dat (principal). O CO2 dissolvido reduz m_sat ~2 % (interacoes CO2-Na/Cl de Pitzer).
+# O que faz: SOLUTION NaCl 6 mol/kgw + EQUILIBRIUM_PHASES Halite 0 10 (halita em excesso) a T e P;
+#   com CO2: + GAS_PHASE de CO2 puro a P (REACTION 3 mol). 30 casos, 1 simulacao cada.
+#   A "1 bar" e T >= 100 C o PHREEQC usa a pressao de saturacao da agua (coluna P_bar mostra a usada).
+#
+# RESULTADO ESPERADO (verificado rodando no PhreeqcRM, pitzer.dat):
+#   m_sat (mol/kgw), 1 bar: 25 C 6.129, 40 C 6.211, 60 C 6.362, 80 C 6.537, 100 C 6.724, 120 C 6.920
+#   m_sat, 150 bar: 25 C 6.174, 40 C 6.249, 60 C 6.395, 80 C 6.568, 100 C 6.752, 120 C 6.944
+#   m_sat, 150 bar + CO2: 25 C 6.024, 40 C 6.115, 60 C 6.275, 80 C 6.456, 100 C 6.644, 120 C 6.836
+#   a_w na saturacao, 1 bar: 25 C 0.7529, 40 C 0.7498, 60 C 0.7457, 80 C 0.7422, 100 C 0.7398, 120 C 0.7383
+#   60 C, 150 bar: w_sat = 0.2721 kg/kg, c_sat = 323.8 kg/m3, rho = 1.1901 kg/L
+#   Literatura (Sterner et al. 1988, agua pura, coeficientes de memoria): 6.15 (25 C), 6.33 (60 C), 6.65 (100 C).
+#
+# Como comparar com o FEM: m_sat (ou w_sat / c_sat) e o limite acima do qual o Sal precipita; a_w entra no
+#   fechamento y_H2O = y0*a_w/a_w0 (a_w cai para ~0.74-0.75 na saturacao). Tabela completa: A5.
+# Graficos: USER_GRAPH 1 = m_sat x T; USER_GRAPH 2 = a_w x T (uma curva por P / CO2).
+# ==============================================================================================
+TITLE A2 - Solubilidade da halita, 25-120 C, 1-300 bar (pitzer.dat)
+SELECTED_OUTPUT 1
+ -file A2_solubilidade_halita.xls
+ -reset false
+USER_PUNCH 1
+ -headings caso T_C P_bar com_CO2 m_sat_molkgw w_NaCl_sat c_NaCl_sat_kgm3 a_w rho_kgL V_salmoura_L_por_kgw m_CO2_molkgw pH SI_halita
+ 10 IF STEP_NO = 0 THEN GOTO 300
+ 20 mna = TOT("Na")
+ 30 cco2 = 0
+ 40 IF GAS("CO2(g)") > 0 THEN cco2 = 1
+ 50 wsat = mna * 58.4428 / (1000 + mna * 58.4428)
+ 60 csat = mna * TOT("water") * 58.4428 / SOLN_VOL
+ 70 PUNCH CELL_NO, TC, PRESSURE * 1.01325, cco2, mna, wsat, csat, ACT("H2O"), RHO
+ 80 PUNCH SOLN_VOL / TOT("water"), TOT("C(4)"), -LA("H+"), SI("Halite")
+ 300 REM fim
+USER_GRAPH 1 A2 - solubilidade da halita (pitzer.dat)
+ -headings 1bar 150bar 300bar 150bar+CO2 300bar+CO2
+ -axis_titles "Temperatura, C" "NaCl na saturacao, mol/kgw"
+ -initial_solutions false
+ # ATENCAO: o PHREEQCi numera as curvas pela ORDEM DE EXECUCAO dos PLOT_XY em cada chamada do
+ # programa (1o PLOT_XY executado = curva 1 = 1o heading), NAO pela linha do PLOT_XY. Pular um
+ # PLOT_XY com GOTO joga o ponto na curva errada. Por isso TODOS os PLOT_XY executam sempre e
+ # o y vira texto: y$ = "" (vazio) -> nenhum ponto naquela curva nesta chamada.
+ -start
+ 10 IF STEP_NO = 0 THEN GOTO 300
+ 20 cco2 = 0
+ 30 IF GAS("CO2(g)") > 0 THEN cco2 = 1
+ 40 yv = TOT("Na")
+ 100 y1$ = ""
+ 101 IF PRESSURE < 10 THEN y1$ = STR$(yv)
+ 102 y2$ = ""
+ 103 IF (PRESSURE > 10) AND (PRESSURE < 200) AND (cco2 = 0) THEN y2$ = STR$(yv)
+ 104 y3$ = ""
+ 105 IF (PRESSURE > 200) AND (cco2 = 0) THEN y3$ = STR$(yv)
+ 106 y4$ = ""
+ 107 IF (PRESSURE < 200) AND (cco2 = 1) THEN y4$ = STR$(yv)
+ 108 y5$ = ""
+ 109 IF (PRESSURE > 200) AND (cco2 = 1) THEN y5$ = STR$(yv)
+ 110 PLOT_XY TC, y1$, color = Black, symbol = Circle, line_width = 2
+ 111 PLOT_XY TC, y2$, color = Blue, symbol = Square, line_width = 2
+ 112 PLOT_XY TC, y3$, color = Green, symbol = Diamond, line_width = 2
+ 113 PLOT_XY TC, y4$, color = Orange, symbol = Triangle, line_width = 2
+ 114 PLOT_XY TC, y5$, color = Red, symbol = XCross, line_width = 2
+ 300 REM fim
+ -end
+USER_GRAPH 2 A2 - atividade da agua na saturacao (pitzer.dat)
+ -headings 1bar 150bar 300bar 150bar+CO2 300bar+CO2
+ -axis_titles "Temperatura, C" "a_w"
+ -initial_solutions false
+ # ATENCAO: o PHREEQCi numera as curvas pela ORDEM DE EXECUCAO dos PLOT_XY em cada chamada do
+ # programa (1o PLOT_XY executado = curva 1 = 1o heading), NAO pela linha do PLOT_XY. Pular um
+ # PLOT_XY com GOTO joga o ponto na curva errada. Por isso TODOS os PLOT_XY executam sempre e
+ # o y vira texto: y$ = "" (vazio) -> nenhum ponto naquela curva nesta chamada.
+ -start
+ 10 IF STEP_NO = 0 THEN GOTO 300
+ 20 cco2 = 0
+ 30 IF GAS("CO2(g)") > 0 THEN cco2 = 1
+ 40 yv = ACT("H2O")
+ 100 y1$ = ""
+ 101 IF PRESSURE < 10 THEN y1$ = STR$(yv)
+ 102 y2$ = ""
+ 103 IF (PRESSURE > 10) AND (PRESSURE < 200) AND (cco2 = 0) THEN y2$ = STR$(yv)
+ 104 y3$ = ""
+ 105 IF (PRESSURE > 200) AND (cco2 = 0) THEN y3$ = STR$(yv)
+ 106 y4$ = ""
+ 107 IF (PRESSURE < 200) AND (cco2 = 1) THEN y4$ = STR$(yv)
+ 108 y5$ = ""
+ 109 IF (PRESSURE > 200) AND (cco2 = 1) THEN y5$ = STR$(yv)
+ 110 PLOT_XY TC, y1$, color = Black, symbol = Circle, line_width = 2
+ 111 PLOT_XY TC, y2$, color = Blue, symbol = Square, line_width = 2
+ 112 PLOT_XY TC, y3$, color = Green, symbol = Diamond, line_width = 2
+ 113 PLOT_XY TC, y4$, color = Orange, symbol = Triangle, line_width = 2
+ 114 PLOT_XY TC, y5$, color = Red, symbol = XCross, line_width = 2
+ 300 REM fim
+ -end
+SOLUTION 1  halita a T = 25 C, P = 1 bar, sem CO2
+ temp 25
+ pressure 0.987   # atm = 1 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 1
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 2  halita a T = 40 C, P = 1 bar, sem CO2
+ temp 40
+ pressure 0.987   # atm = 1 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 2
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 3  halita a T = 60 C, P = 1 bar, sem CO2
+ temp 60
+ pressure 0.987   # atm = 1 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 3
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 4  halita a T = 80 C, P = 1 bar, sem CO2
+ temp 80
+ pressure 0.987   # atm = 1 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 4
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 5  halita a T = 100 C, P = 1 bar, sem CO2
+ temp 100
+ pressure 0.987   # atm = 1 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 5
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 6  halita a T = 120 C, P = 1 bar, sem CO2
+ temp 120
+ pressure 0.987   # atm = 1 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 6
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 7  halita a T = 25 C, P = 150 bar, sem CO2
+ temp 25
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 7
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 8  halita a T = 40 C, P = 150 bar, sem CO2
+ temp 40
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 8
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 9  halita a T = 60 C, P = 150 bar, sem CO2
+ temp 60
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 9
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 10  halita a T = 80 C, P = 150 bar, sem CO2
+ temp 80
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 10
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 11  halita a T = 100 C, P = 150 bar, sem CO2
+ temp 100
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 11
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 12  halita a T = 120 C, P = 150 bar, sem CO2
+ temp 120
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 12
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 13  halita a T = 25 C, P = 300 bar, sem CO2
+ temp 25
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 13
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 14  halita a T = 40 C, P = 300 bar, sem CO2
+ temp 40
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 14
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 15  halita a T = 60 C, P = 300 bar, sem CO2
+ temp 60
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 15
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 16  halita a T = 80 C, P = 300 bar, sem CO2
+ temp 80
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 16
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 17  halita a T = 100 C, P = 300 bar, sem CO2
+ temp 100
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 17
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 18  halita a T = 120 C, P = 300 bar, sem CO2
+ temp 120
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+EQUILIBRIUM_PHASES 18
+ Halite 0 10   # halita em excesso: fixa a saturacao
+END
+SOLUTION 19  halita a T = 25 C, P = 150 bar, com CO2
+ temp 25
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 19
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 19   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 25
+ CO2(g) 148.038
+REACTION 19
+ CO2 1
+ 3 moles
+END
+SOLUTION 20  halita a T = 40 C, P = 150 bar, com CO2
+ temp 40
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 20
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 20   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 40
+ CO2(g) 148.038
+REACTION 20
+ CO2 1
+ 3 moles
+END
+SOLUTION 21  halita a T = 60 C, P = 150 bar, com CO2
+ temp 60
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 21
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 21   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 60
+ CO2(g) 148.038
+REACTION 21
+ CO2 1
+ 3 moles
+END
+SOLUTION 22  halita a T = 80 C, P = 150 bar, com CO2
+ temp 80
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 22
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 22   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 80
+ CO2(g) 148.038
+REACTION 22
+ CO2 1
+ 3 moles
+END
+SOLUTION 23  halita a T = 100 C, P = 150 bar, com CO2
+ temp 100
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 23
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 23   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 100
+ CO2(g) 148.038
+REACTION 23
+ CO2 1
+ 3 moles
+END
+SOLUTION 24  halita a T = 120 C, P = 150 bar, com CO2
+ temp 120
+ pressure 148.038   # atm = 150 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 24
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 24   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 148.038
+ -volume 0.05
+ -temperature 120
+ CO2(g) 148.038
+REACTION 24
+ CO2 1
+ 3 moles
+END
+SOLUTION 25  halita a T = 25 C, P = 300 bar, com CO2
+ temp 25
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 25
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 25   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 25
+ CO2(g) 296.077
+REACTION 25
+ CO2 1
+ 3 moles
+END
+SOLUTION 26  halita a T = 40 C, P = 300 bar, com CO2
+ temp 40
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 26
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 26   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 40
+ CO2(g) 296.077
+REACTION 26
+ CO2 1
+ 3 moles
+END
+SOLUTION 27  halita a T = 60 C, P = 300 bar, com CO2
+ temp 60
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 27
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 27   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 60
+ CO2(g) 296.077
+REACTION 27
+ CO2 1
+ 3 moles
+END
+SOLUTION 28  halita a T = 80 C, P = 300 bar, com CO2
+ temp 80
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 28
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 28   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 80
+ CO2(g) 296.077
+REACTION 28
+ CO2 1
+ 3 moles
+END
+SOLUTION 29  halita a T = 100 C, P = 300 bar, com CO2
+ temp 100
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 29
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 29   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 100
+ CO2(g) 296.077
+REACTION 29
+ CO2 1
+ 3 moles
+END
+SOLUTION 30  halita a T = 120 C, P = 300 bar, com CO2
+ temp 120
+ pressure 296.077   # atm = 300 bar
+ units mol/kgw
+ pH 7 charge
+ Na 6.0
+ Cl 6.0
+ C(4) 1e-5   # traco de C para a GAS_PHASE convergir
+EQUILIBRIUM_PHASES 30
+ Halite 0 10   # halita em excesso: fixa a saturacao
+GAS_PHASE 30   # fase CO2 puro a P (o H2O(g) muda m_CO2 < 1 %, efeito desprezivel aqui)
+ -fixed_pressure
+ -pressure 296.077
+ -volume 0.05
+ -temperature 120
+ CO2(g) 296.077
+REACTION 30
+ CO2 1
+ 3 moles
+END

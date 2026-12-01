@@ -1,0 +1,312 @@
+{
+ "referencia": "Rostami, Al-Masri, Mohammadkhani & Olsen (2025), Energy Fuels 39(9), 4395-4411, doi:10.1021/acs.energyfuels.4c06131",
+ "arquivo": "remote/rostami_etal_2025.pdf",
+ "tipo": "tabela e texto; nenhuma leitura de figura",
+ "condicoes": {
+  "T_C": {
+   "valor": 50,
+   "fonte": "Tab. 3, p. 4"
+  },
+  "P_bar": {
+   "valor": 160,
+   "fonte": "Tab. 3, p. 4"
+  },
+  "VP_injetados": {
+   "valor": 200,
+   "fonte": "texto, p. 4"
+  },
+  "vazao_mL_h": {
+   "valor": [
+    200,
+    1000
+   ],
+   "fonte": "Tab. 3, p. 4",
+   "nota": "degraus de 200 a 1000 mL/h e de volta"
+  },
+  "precisao_porosimetro_rel": {
+   "valor": 0.01,
+   "fonte": "p. 4",
+   "nota": "1 desvio padrao"
+  },
+  "precisao_permeametro_rel": {
+   "valor": 0.04,
+   "fonte": "p. 4",
+   "nota": "1 desvio padrao"
+  }
+ },
+ "plugues": {
+  "entrada_C10": {
+   "L_mm": {
+    "valor": 69.93,
+    "fonte": "Tab. 1, p. 3"
+   },
+   "phi_pre": {
+    "valor": 25.71,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 0.2571,
+    "unidade": "%"
+   },
+   "phi_pos": {
+    "valor": 23.94,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 0.23940000000000003,
+    "unidade": "%"
+   },
+   "k_pre": {
+    "valor": 158.19,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 6.3276,
+    "unidade": "mD"
+   },
+   "k_pos": {
+    "valor": 108.09,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 4.3236,
+    "unidade": "mD"
+   },
+   "Vp_pre": {
+    "valor": 20.12,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "Vp_pos": {
+    "valor": 18.52,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "Vb_pre": {
+    "valor": 78.26,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "massa_seca_pre": {
+    "valor": 154.51,
+    "fonte": "Tab. 5",
+    "incerteza": 0.01,
+    "unidade": "g"
+   },
+   "massa_seca_pos": {
+    "valor": 155.65,
+    "fonte": "Tab. 5",
+    "incerteza": 0.01,
+    "unidade": "g"
+   },
+   "agua_final_g": {
+    "valor": 0.01,
+    "fonte": "Tab. 6, p. 7",
+    "incerteza": 0.02,
+    "unidade": "g"
+   },
+   "Sw_final": {
+    "valor": 0.0005,
+    "fonte": "Tab. 6, p. 7",
+    "incerteza": 0.001
+   },
+   "k_pos_limpeza": {
+    "valor": 150.1,
+    "fonte": "Tab. 7, p. 7",
+    "incerteza": 6.004,
+    "unidade": "mD"
+   },
+   "phi_pos_limpeza": {
+    "valor": 25.26,
+    "fonte": "Tab. 7",
+    "incerteza": "",
+    "unidade": "%"
+   },
+   "massa_seca_pos_limpeza": {
+    "valor": 153.27,
+    "fonte": "Tab. 7",
+    "incerteza": 0.01,
+    "unidade": "g"
+   }
+  },
+  "saida_C13": {
+   "L_mm": {
+    "valor": 74.27,
+    "fonte": "Tab. 1, p. 3"
+   },
+   "phi_pre": {
+    "valor": 25.21,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 0.2521,
+    "unidade": "%"
+   },
+   "phi_pos": {
+    "valor": 24.17,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 0.24170000000000003,
+    "unidade": "%"
+   },
+   "k_pre": {
+    "valor": 157.56,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 6.3024000000000004,
+    "unidade": "mD"
+   },
+   "k_pos": {
+    "valor": 140.46,
+    "fonte": "Tab. 5, p. 7",
+    "incerteza": 5.6184,
+    "unidade": "mD"
+   },
+   "Vp_pre": {
+    "valor": 20.93,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "Vp_pos": {
+    "valor": 19.97,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "Vb_pre": {
+    "valor": 83.02,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "massa_seca_pre": {
+    "valor": 164.85,
+    "fonte": "Tab. 5",
+    "incerteza": 0.01,
+    "unidade": "g"
+   },
+   "massa_seca_pos": {
+    "valor": 165.91,
+    "fonte": "Tab. 5",
+    "incerteza": 0.01,
+    "unidade": "g"
+   },
+   "agua_final_g": {
+    "valor": 1.63,
+    "fonte": "Tab. 6, p. 7",
+    "incerteza": 0.02,
+    "unidade": "g"
+   },
+   "Sw_final": {
+    "valor": 0.0721,
+    "fonte": "Tab. 6, p. 7 (corrigida do sal); 0,0781 sem a correcao",
+    "incerteza": 0.001
+   },
+   "k_pos_limpeza": {
+    "valor": 156.56,
+    "fonte": "Tab. 7, p. 7",
+    "incerteza": 6.2624,
+    "unidade": "mD"
+   },
+   "phi_pos_limpeza": {
+    "valor": 25.16,
+    "fonte": "Tab. 7",
+    "incerteza": "",
+    "unidade": "%"
+   },
+   "massa_seca_pos_limpeza": {
+    "valor": 164.04,
+    "fonte": "Tab. 7",
+    "incerteza": 0.01,
+    "unidade": "g"
+   }
+  },
+  "composto": {
+   "L_mm": {
+    "valor": 144.2,
+    "fonte": "Tab. 4, p. 6"
+   },
+   "phi_pre": {
+    "valor": 25.46,
+    "fonte": "Tab. 5",
+    "incerteza": 0.2546,
+    "unidade": "%"
+   },
+   "phi_pos": {
+    "valor": 24.055,
+    "fonte": "Tab. 5",
+    "incerteza": 0.24055,
+    "unidade": "%"
+   },
+   "k_pre": {
+    "valor": 157.87,
+    "fonte": "Tab. 5",
+    "incerteza": 6.3148,
+    "unidade": "mD"
+   },
+   "k_pos": {
+    "valor": 124.275,
+    "fonte": "Tab. 5",
+    "incerteza": 4.971,
+    "unidade": "mD",
+    "nota": "media aritmetica dos plugues na tabela; a media harmonica ponderada pelo comprimento e calculada em 03_ajuste.py"
+   },
+   "Vp_pre": {
+    "valor": 41.05,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "Vp_pos": {
+    "valor": 38.49,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "Vb_pre": {
+    "valor": 161.28,
+    "fonte": "Tab. 5",
+    "incerteza": "",
+    "unidade": "mL"
+   },
+   "massa_seca_pre": {
+    "valor": 319.36,
+    "fonte": "Tab. 5",
+    "incerteza": 0.02,
+    "unidade": "g"
+   },
+   "massa_seca_pos": {
+    "valor": 321.56,
+    "fonte": "Tab. 5",
+    "incerteza": 0.02,
+    "unidade": "g"
+   },
+   "Sw_final": {
+    "valor": 0.04,
+    "fonte": "texto, p. 12",
+    "nota": "'leaving a remaining water saturation of 4%'"
+   },
+   "k_pos_limpeza": {
+    "valor": 153.33,
+    "fonte": "Tab. 7",
+    "incerteza": 6.1332,
+    "unidade": "mD"
+   },
+   "massa_seca_pos_limpeza": {
+    "valor": 317.31,
+    "fonte": "Tab. 7",
+    "incerteza": 0.02,
+    "unidade": "g"
+   }
+  }
+ },
+ "observacoes": {
+  "finos": "'no signs of fine production' nos filtros (p. 6)",
+  "agua_liquida_deslocada": {
+   "valor": 0.5,
+   "fonte": "texto, p. 12",
+   "nota": "'approximately 50% of the pore water' em estado liquido; mais 9 % entre 78 VPI e o fim (p. 12)"
+  },
+  "k_ap_CO2_final_mD": {
+   "valor": 75,
+   "fonte": "texto, p. 13",
+   "nota": "k_r 0,62 em relacao a k da salmoura"
+  },
+  "k_salmoura_mD": {
+   "valor": 121.23,
+   "fonte": "texto, p. 4"
+  }
+ }
+}

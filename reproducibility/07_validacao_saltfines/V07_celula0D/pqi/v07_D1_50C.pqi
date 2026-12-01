@@ -1,0 +1,92 @@
+# V07 D1: salmoura residual imovel secando (sistema fechado), 50 C, 150 atm, NaCl 2.5568 m, pitzer.dat
+# Gerado por V07_celula0D/gera_pqi.py (nao editar a mao). Adaptado de
+# 04_dryout_1D_mecanismos/D1_salmoura_imovel_secando.pqi; muda so T, P, molalidade e CO2(g).
+# TRANSPORT diffusion_only com 2 celulas identicas (com 1 celula o PHREEQC nao roda a quimica);
+# so a celula 1 vai para a saida. KINETICS Evap: dW/dt = -k (W - W_min), k = 2e-6 1/s, W_min = 1e-3 kg.
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+PRINT
+ -reset false
+ -user_print true
+SOLUTION 100  referencia para m_sat
+ units mol/kgw
+ temp 50
+ pressure 150.0000
+ pH 7 charge
+ Na 2.556800
+ Cl 2.556800
+ C(4) 0.001
+EQUILIBRIUM_PHASES 100
+ Halite 0 10
+ CO2(g) 2.176091 10
+USER_PRINT
+ -start
+ 10 PUT(TOT("Na"), 1)
+ 20 PRINT "D1: m_sat halita com CO2 (mol/kgw) =", TOT("Na"), " CO2 =", TOT("C(4)")
+ -end
+END
+USER_PRINT
+ -start
+ 10 REM sem impressao extra
+ -end
+END
+SOLUTION 1-2  salmoura residual, W0 = 1 kg (celula 2 = copia da celula 1)
+ units mol/kgw
+ temp 50
+ pressure 150.0000
+ pH 7 charge
+ Na 2.556800
+ Cl 2.556800
+ C(4) 0.001
+EQUILIBRIUM_PHASES 1-2
+ Halite 0 0
+ CO2(g) 2.176091 10
+RATES
+Evap
+ -start
+ 10 k = PARM(1)
+ 20 wmin = PARM(2)
+ 30 w = TOT("water")
+ 40 r = 0
+ 50 IF w > wmin THEN r = k * (w - wmin) / 0.0180153
+ 60 SAVE r * TIME
+ -end
+KINETICS 1-2
+ Evap
+ -formula H2O -1
+ -m 1000
+ -m0 1000
+ -parms 2e-6 1e-3
+ -tol 1e-10
+END
+SELECTED_OUTPUT 1
+ -file v07_D1_50C.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings t_d W_kgw Na_molal halita_mol halita_analit_mol erro_halita_mol W_analit_kgw SI_halita CO2_molal pH aw vol_L m_sat
+ -start
+ 10 IF STEP_NO > 0 THEN GOTO 40
+ 20 PUT(TOT("water"), 2)
+ 40 t = TOTAL_TIME
+ 50 w0 = GET(2)
+ 60 wan = 1e-3 + (w0 - 1e-3) * EXP(-2e-6 * t)
+ 70 han = 2.556800 - GET(1) * TOT("water")
+ 80 IF han < 0 THEN han = 0
+ 90 hal = EQUI("Halite")
+ 110 PUNCH t / 86400, TOT("water"), TOT("Na"), hal, han, hal - han, wan, SI("Halite")
+ 120 PUNCH TOT("C(4)"), -LA("H+"), ACT("H2O"), SOLN_VOL, GET(1)
+ -end
+TRANSPORT
+ -cells 2
+ -shifts 40
+ -time_step 86400
+ -flow_direction diffusion_only
+ -boundary_conditions closed closed
+ -lengths 2*1.0
+ -dispersivities 2*0
+ -diffusion_coefficient 1e-15
+ -punch_cells 1
+ -punch_frequency 1
+ -print_cells 1
+ -print_frequency 1
+END

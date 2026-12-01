@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "teste": "V06_dissolucao_mineral",
+  "nome": "metricas_comparacao",
+  "data": "2026-10-09T13:10:47",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "decomposicao_rel_P": {
+   "Ca_aberto_V01": 0.03977042620385,
+   "dCa_coluna": 0.03950960769639,
+   "V_b": 1089.837862938412,
+   "v_b0": 1059.63994673,
+   "c_base": -0.02770863193080153,
+   "c_aberto_fechado": 0.0066013945130571905,
+   "rh_base": -0.027486558634731928,
+   "rh_aberto_fechado": 0.006546991703333616,
+   "rh_total": -0.021119521202733083,
+   "RH_sf": 0.008014588978055515,
+   "RH_base": 0.008241108695427584,
+   "RH_PQ_equiv": 0.00818750516702805,
+   "RH_PQ_medido": 0.008187505167028049
+  },
+  "E": {
+   "E_sf": [
+    -0.0007362232723807649,
+    -0.0007742887155288702,
+    -0.0011722510965772592
+   ],
+   "E_PQ": [
+    0.012906800712277233,
+    0.00887932527857438,
+    0.006170447458087924
+   ]
+  },
+  "lin": [
+   [
+    0.9999999999999998,
+    0.2502523101578035
+   ],
+   [
+    1.0,
+    0.25025231015780347
+   ],
+   [
+    0.9999999999999998,
+    0.2502523101578035
+   ]
+  ]
+ }
+}

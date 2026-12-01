@@ -1,0 +1,31 @@
+{
+ "tag": "B_so_ceA",
+ "nivel": "L12",
+ "rtol": 1e-12,
+ "atol": 1e-13,
+ "tol_efetiva_snes": {
+  "rtol": 1e-12,
+  "atol": 1e-13,
+  "stol": 0.0,
+  "max_it": 40
+ },
+ "n_steps": 635,
+ "n_cuts": 1,
+ "solves": 636,
+ "fails": 1,
+ "its": 9107,
+ "its_fail": 40,
+ "its_max": 24,
+ "its_por_solve": 14.319182389937106,
+ "inv_salt0": 3.9000000000000052,
+ "inv_fines0": 4.000000000000003,
+ "ident_salt_max_diff_rel": 4.303671960847502e-16,
+ "ident_salt_soma_res_rel": 1.5730625804926543e-16,
+ "ident_salt_soma_drf_rel": -1.3349586749424064e-15,
+ "ident_salt_max_passo_rel": 2.5889322222806208e-17,
+ "ident_fines_max_diff_rel": 6.919591326244848e-16,
+ "ident_fines_soma_res_rel": 9.535879085143828e-16,
+ "ident_fines_soma_drf_rel": 1.871199683158479e-16,
+ "ident_fines_max_passo_rel": 2.948242585586726e-16,
+ "tempo_total_s": 173.1
+}

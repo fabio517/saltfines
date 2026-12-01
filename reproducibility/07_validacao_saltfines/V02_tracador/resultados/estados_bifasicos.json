@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "teste": "V02_tracador",
+  "nome": "estados_bifasicos",
+  "data": "2026-10-07T19:01:33",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V02_tracador/gera_c1.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4",
+   "scipy": "1.17.1",
+   "matplotlib": "3.10.9",
+   "firedrake": "importado",
+   "petsc4py": "3.25.0"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [
+   "P1 initial={'C': C_from_sg(p, S_g)}"
+  ],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "0.20": {
+   "f": 0.8553560476841972,
+   "psi_l": 0.18080494039475356,
+   "psi_g": 4.276780238420984,
+   "F_C": 0.8100705962399899,
+   "S_g": 0.2000000000000001,
+   "S_l": 0.7999999999999999,
+   "z": 0.31200000000000006,
+   "phi": 0.3,
+   "krg": 0.02623928378779707,
+   "krw": 0.17431709518620034,
+   "C0": 0.31200000000000006,
+   "v_l": 0.6026831346491786,
+   "v_g": 14.255934128069947,
+   "Sg_pedido": 0.2
+  },
+  "0.35": {
+   "f": 0.998295445773678,
+   "psi_l": 0.0026223911174184395,
+   "psi_g": 2.852272702210509,
+   "F_C": 0.9187045387879953,
+   "S_g": 0.3499999999999999,
+   "S_l": 0.6500000000000001,
+   "z": 0.42599999999999993,
+   "phi": 0.3,
+   "krg": 0.15728008399155435,
+   "krw": 0.01055018604537228,
+   "C0": 0.42599999999999993,
+   "v_l": 0.008741303724728132,
+   "v_g": 9.50757567403503,
+   "Sg_pedido": 0.35
+  }
+ }
+}

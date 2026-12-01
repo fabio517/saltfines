@@ -1,0 +1,2602 @@
+{
+ "_meta": {
+  "fonte": "/home/labmec/Documentos/remote/yusof/yusof_etal_2021b.pdf (Md Yusof et al., IJGGC 110, 103422, 2021, doi 10.1016/j.ijggc.2021.103422)",
+  "data_extracao": "2026-11-16",
+  "veredito": "A TABELA DOS ENSAIOS NAO ESTA NO ARTIGO. Nao ha tabela, suplemento nem anexo com k_i, k_f ou RIC por ensaio (13 paginas lidas; Tabelas 1-6 sao: tamanho de particula/jamming, condicoes, comparacao de modelos, ANOVA, casos da literatura, ajuste na literatura). Os dados experimentais aparecem so como PONTOS DE FIGURAS: Fig. 4 (PC x salinidade, p. 5), Fig. 5 (PC x vazao, p. 6), Fig. 6 (PC x tamanho de particula, p. 6), Fig. 7 (PC x concentracao de particulas, p. 7) e Fig. 8 (previsto x medido, p. 9). Nao ha k_i nem k_f em mD: so a resposta PC = (k_i-k_f)/k_i x 100, que e o RIC das outras publicacoes.",
+  "contagens_que_nao_fecham": {
+   "experimentos_realizados_texto": 77,
+   "fonte_77": "p. 4, 'In total, 77 core flooding experiments were conducted'",
+   "pontos_no_ajuste_RSM": 52,
+   "fonte_52": "Tabela 4, p. 8: Cor Total df = 51",
+   "ensaios_segundo_resumo_IPTC_e_Ahamed2021": 45,
+   "pontos_SVR_Mardhatillah2023": 44,
+   "fonte_44": "mardhatillah_etal_2023.pdf p. 3, Tabela 1 (count 44)",
+   "condicoes_unicas_recuperadas_das_Figs_4_a_7": 60,
+   "marcadores_Fig8_contados_por_area": "cerca de 44 distinguiveis; ate 52 com sobreposicao (inconclusivo)",
+   "leitura": "O numero 45 nao e reproduzivel a partir do artigo. As Figs. 4-7 trazem 60 condicoes distintas (83 marcadores, com 23 repetidos entre figuras); a Fig. 8 mostra valores de PC (60 a 94 %) que nao aparecem nas Figs. 4-7."
+  },
+  "unidades": {
+   "salinity_ppm": "ppm de NaCl; base (massa/massa ou massa/volume) nao declarada",
+   "flow_cm3_min": "vazao do scCO2 no estagio 3 (cm3/min)",
+   "particle_um": "diametro das particulas de SiO2 (um); 0 = sem particulas",
+   "conc_wt_pct": "concentracao de SiO2 na salmoura carbonatada (% em massa)",
+   "jamming_ratio": "razao diametro da particula / garganta media 1,4 um (Tabela 1, p. 3)",
+   "PC_pct": "permeability change (RIC) = (k_i-k_f)/k_i x 100"
+  },
+  "precisao_digitalizacao": "+-0,3 ponto percentual em marcadores inteiros (centro da caixa delimitadora, calibracao pelos tracos dos eixos); pior em marcadores parcialmente cobertos (campo marker_note)."
+ },
+ "definicao_PC_RIC": {
+  "formula": "Permeability change (%) = (k_i - k_f)/k_i x 100 (Eq. 1, p. 4; a mesma numeracao 'Eq. 1' e repetida na p. 8 para a forma geral da RSM)",
+  "nome": "O artigo usa 'permeability change (PC)'; a palavra RIC nao e definida aqui. Equivale ao RIC = 1 - k_f/k_i de yusof_etal_2021 (SPE J., Eq. 6).",
+  "k_i": "permeabilidade LIQUIDA, medida com a salmoura de designada salinidade, depois de 30 PV dessa salmoura que 'remove o gas aprisionado' (passo 1, p. 4). Mesmo fluido de k_f. Vazao de medida nao declarada. Nao e a k ao gas.",
+  "k_f": "permeabilidade LIQUIDA, medida injetando 'about 30 PV' da salmoura designada depois dos 65 PV de salmoura carbonatada e 70 PV de scCO2 (passo 3d, p. 4).",
+  "k_gas": "Poroperm antes (passo 2) e depois da estufa (passo 5): medidas mas NAO entram na Eq. 1 e nao sao publicadas.",
+  "protocolo": [
+   "1. estufa 333,15 K, 24 h",
+   "2. k ao gas (Poroperm)",
+   "3a. 30 PV de salmoura NaCl (0-100 000 ppm) -> k_i",
+   "3b. salmoura saturada de CO2, com ou sem SiO2, 2 cm3/min, cerca de 65 PV",
+   "3c. 70 PV de scCO2 a 2, 3,5, 5, 6, 7 ou 10 cm3/min",
+   "3d. cerca de 30 PV da salmoura designada -> k_f",
+   "4. estufa 333,15 K, 24 h",
+   "5. k ao gas",
+   "6. PC pela Eq. 1"
+  ],
+  "condicoes": "60 C; confinante 17,2 MPa; injecao 12,4 MPa; Berea 3,81 x 7,62 cm, phi 20+-5 %, k 185+-20 mD; garganta media/mediana/moda 1,4/33,8/36,6 um (MICP); XRD: quartzo 92,1, K-feldspato 1,8, muscovita 4,5, caulinita 1,1, biotita 0,5, zirconio 0,1, calcita traco (%). 'Injection period 6 hours' (Tabela 2, p. 4)",
+  "ressalva_dos_autores": "p. 4: o passo 3d cria 'imbibition scenario' com possivel CO2 residual que superestima PC; os autores dizem que a 2 cm3/min e ~30 PV o CO2 residual dissolve e k tende a k absoluta. Nao ha medida que mostre isso.",
+  "comparacao_SPE_J_2021": "Mesmos passos e mesmo fluido de medida (salmoura designada, 30 PV antes e depois). Diferencas: (i) SPE J. define RIC por I=q/dP (Eqs. 1-6, p. 1458-1459), IJGGC define direto por k; (ii) IJGGC adiciona gas k antes/depois e a estufa final (passos 2, 4, 5), ausentes na lista de passos do SPE J.; (iii) IJGGC declara 'injection period 6 hours', o SPE J. declara 135 PV; (iv) o SPE J. menciona 'post-injection porosity and permeability measured', que o IJGGC faz via Poroperm sem publicar."
+ },
+ "equacao_RSM": {
+  "forma": "PC = 6.1315 + 0.0002232 A + 6.2758 B + 1197.24 C + 8.2455 D + 0.004943 AC + 0.0004097 AD + 32.2154 BC - 3.2251 BD - 909.79 CD - 0.4368 B^2 - 13875.94 C^2",
+  "variaveis": "A salinidade (ppm), B vazao (cm3/min), C razao de jamming, D concentracao (wt%)",
+  "sinais": "o PDF imprime '- -' antes de BD, CD e C^2 (pagina renderizada, p. 8); lido como menos simples, coerente com o texto da p. 11 ('negative sign of BD and CD').",
+  "estatisticas": {
+   "R2": 0.9922,
+   "R2_adj": 0.9893,
+   "R2_pred": 0.9815,
+   "desvio_padrao": 2.22,
+   "precisao_adequada": 73.602,
+   "F_modelo": 425.41,
+   "df_residual": 40,
+   "lack_of_fit_p_Tabela3": 0.3427,
+   "lack_of_fit_p_Tabela4": 0.3403
+  },
+  "verificacao_nossa": "Avaliada nas condicoes das Figs. 4-7 a equacao NAO reproduz os dados: agua doce, sem particulas, 2 cm3/min da 16,9 % (medido 4,3 %); 30 000 ppm sem particulas da 23,6 % (medido 13,6 %); o minimo da equacao no dominio e 8,4 %, acima do menor PC medido (4,3 %, escala de cores da Fig. 8, p. 9). Nao usar a Eq. 2 como fonte de dados nem para preencher a tabela.",
+  "validacao_externa": {
+   "fonte": "Tabelas 5-6 e Fig. 10, p. 11-12",
+   "dados": "5 trabalhos de terceiros (Edem 2020; Othman 2019; Sokama-Neuyam 2017 x2; Jeddizahed 2016)",
+   "metricas": {
+    "SSE": 771.707,
+    "AAPE": 0.189,
+    "R2": 0.953,
+    "R2_adj": 0.951,
+    "RMSE": 11.967
+   },
+   "observacao": "Fig. 10: pontos de Sokama-Neuyam com PC de 80 a 94 % saem previstos em 66-75 %."
+  }
+ },
+ "condicoes_unicas": [
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 4.2,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 4.4,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 4.2,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 4.3,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 4.3,
+   "PC_pct_spread": 0.2,
+   "RIC_pct_best": 4.3,
+   "id": "C01"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.004,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 6.5,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 6.5,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 6.5,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 6.5,
+   "id": "C02"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.1,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 12.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 12.9,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 12.9,
+   "id": "C03"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.2,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 16.5,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 16.5,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 16.5,
+   "id": "C04"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 17.4,
+     "marker_note": "ocluso"
+    },
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 15.6,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 17.4,
+     "marker_note": "triangulo oculto atras do circulo amarelo; estimativa visual 17-18, so a base aparece"
+    }
+   ],
+   "PC_pct_best": 15.6,
+   "PC_pct_spread": 1.8,
+   "RIC_pct_best": 15.6,
+   "id": "C05"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.4,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 13.7,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 13.7,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 13.7,
+   "id": "C06"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.5,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 11.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 11.9,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 11.9,
+   "id": "C07"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.7,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 9.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 9.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 9.0,
+   "id": "C08"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.021,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 21.1,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 21.1,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 21.1,
+   "id": "C09"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.043,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 17.9,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 21.5,
+     "marker_note": "ocluso"
+    }
+   ],
+   "PC_pct_best": 17.9,
+   "PC_pct_spread": 3.6,
+   "RIC_pct_best": 17.9,
+   "id": "C10"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.05,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 22.4,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 22.4,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 22.4,
+   "id": "C11"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 3.5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 7.5,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 7.5,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 7.5,
+   "id": "C12"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 15.8,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 15.8,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 15.8,
+   "id": "C13"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 6,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 15.6,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 15.6,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 15.6,
+   "id": "C14"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 7,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 15.1,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 15.1,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 15.1,
+   "id": "C15"
+  },
+  {
+   "salinity_ppm": 0,
+   "flow_cm3_min": 10,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 13.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 13.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 13.0,
+   "id": "C16"
+  },
+  {
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 5.9,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 6.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 6.0,
+   "PC_pct_spread": 0.1,
+   "RIC_pct_best": 6.0,
+   "id": "C17"
+  },
+  {
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.004,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 8.3,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 8.3,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 8.3,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 8.3,
+   "id": "C18"
+  },
+  {
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 18.2,
+     "marker_note": "ocluso"
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 19.1,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 19.1,
+   "PC_pct_spread": 0.9,
+   "RIC_pct_best": 19.1,
+   "id": "C19"
+  },
+  {
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.021,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 23.2,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 23.2,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 23.2,
+   "id": "C20"
+  },
+  {
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.045,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.032,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 25.6,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 25.6,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 25.6,
+   "id": "C21"
+  },
+  {
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.043,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 21.0,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 23.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 22.0,
+   "PC_pct_spread": 2.0,
+   "RIC_pct_best": 22.0,
+   "id": "C22"
+  },
+  {
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.05,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 25.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 25.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 25.0,
+   "id": "C23"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 13.6,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 13.6,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 13.5,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 13.5,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 13.6,
+   "PC_pct_spread": 0.1,
+   "RIC_pct_best": 13.6,
+   "id": "C24"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.004,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 18.7,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 16.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 17.8,
+   "PC_pct_spread": 1.8,
+   "RIC_pct_best": 17.8,
+   "id": "C25"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.1,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 25.8,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 25.8,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 25.8,
+   "id": "C26"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.2,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 27.4,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 27.4,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 27.4,
+   "id": "C27"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 28.2,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 28.4,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 28.4,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 28.4,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 28.3,
+   "PC_pct_spread": 0.2,
+   "RIC_pct_best": 28.3,
+   "id": "C28"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.4,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 26.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 26.9,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 26.9,
+   "id": "C29"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.5,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 22.2,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 22.2,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 22.2,
+   "id": "C30"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.7,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig7",
+     "page": 7,
+     "PC_pct": 15.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 15.9,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 15.9,
+   "id": "C31"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.021,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 35.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 35.9,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 35.9,
+   "id": "C32"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.045,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.032,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 38.4,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 38.4,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 38.4,
+   "id": "C33"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.043,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 38.5,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 38.3,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 38.4,
+   "PC_pct_spread": 0.2,
+   "RIC_pct_best": 38.4,
+   "id": "C34"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.05,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 39.4,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 39.4,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 39.4,
+   "id": "C35"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 3.5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 19.6,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 19.6,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 19.6,
+   "id": "C36"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 3.5,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 31.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 31.9,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 31.9,
+   "id": "C37"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 23.6,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 23.6,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 23.6,
+   "id": "C38"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 5,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 37.4,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 37.4,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 37.4,
+   "id": "C39"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 6,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 22.5,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 22.5,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 22.5,
+   "id": "C40"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 6,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 35.2,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 35.2,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 35.2,
+   "id": "C41"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 7,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 22.5,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 22.5,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 22.5,
+   "id": "C42"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 7,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 34.9,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 34.9,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 34.9,
+   "id": "C43"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 10,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 19.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 19.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 19.0,
+   "id": "C44"
+  },
+  {
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 10,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig5",
+     "page": 6,
+     "PC_pct": 27.3,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 27.3,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 27.3,
+   "id": "C45"
+  },
+  {
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 18.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 18.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 18.0,
+   "id": "C46"
+  },
+  {
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.004,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 29.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 29.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 29.0,
+   "id": "C47"
+  },
+  {
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 37.8,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 37.8,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 37.8,
+   "id": "C48"
+  },
+  {
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.043,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 55.2,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 55.2,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 55.2,
+   "id": "C49"
+  },
+  {
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 24.1,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 24.1,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 24.1,
+   "id": "C50"
+  },
+  {
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.004,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 36.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 36.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 36.0,
+   "id": "C51"
+  },
+  {
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 49.8,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 49.8,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 49.8,
+   "id": "C52"
+  },
+  {
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.043,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 68.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 68.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 68.0,
+   "id": "C53"
+  },
+  {
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "jamming_ratio": 0.0,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 27.4,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 27.4,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 27.4,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 27.4,
+   "id": "C54"
+  },
+  {
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.004,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 43.5,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 43.5,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 43.5,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 43.5,
+   "id": "C55"
+  },
+  {
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.011,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 53.8,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 54.1,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 54.0,
+   "PC_pct_spread": 0.3,
+   "RIC_pct_best": 54.0,
+   "id": "C56"
+  },
+  {
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.021,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 70.1,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 70.1,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 70.1,
+   "id": "C57"
+  },
+  {
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.045,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.032,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 74.1,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 74.1,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 74.1,
+   "id": "C58"
+  },
+  {
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.043,
+   "obs": [
+    {
+     "fig": "Fig4",
+     "page": 5,
+     "PC_pct": 76.0,
+     "marker_note": ""
+    },
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 76.8,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 76.4,
+   "PC_pct_spread": 0.8,
+   "RIC_pct_best": 76.4,
+   "id": "C59"
+  },
+  {
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "jamming_ratio": 0.05,
+   "obs": [
+    {
+     "fig": "Fig6",
+     "page": 6,
+     "PC_pct": 76.0,
+     "marker_note": ""
+    }
+   ],
+   "PC_pct_best": 76.0,
+   "PC_pct_spread": 0.0,
+   "RIC_pct_best": 76.0,
+   "id": "C60"
+  }
+ ],
+ "marcadores_por_figura": [
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 4.2,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 5.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 13.6,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0",
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 18.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0",
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 24.1,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 27.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.015",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 18.2,
+   "marker_note": "ocluso"
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.015",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 28.2,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.015",
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 37.8,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.015",
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 49.8,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.015",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 53.8,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.005",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 6.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.005",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 8.3,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.005",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 18.7,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.005",
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 29.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.005",
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 36.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.005",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 43.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.06",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 17.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.06",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 21.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.06",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 38.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.06",
+   "salinity_ppm": 60000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 55.2,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.06",
+   "salinity_ppm": 80000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 68.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.06",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 76.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "fresh water, no particles",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 4.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "fresh water, no particles",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 3.5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 7.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "fresh water, no particles",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 15.8,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "fresh water, no particles",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 6,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 15.6,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "fresh water, no particles",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 7,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 15.1,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "fresh water, no particles",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 10,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 13.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, 0.015 um 0.3 wt%",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 28.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, 0.015 um 0.3 wt%",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 3.5,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 31.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, 0.015 um 0.3 wt%",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 5,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 37.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, 0.015 um 0.3 wt%",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 6,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 35.2,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, 0.015 um 0.3 wt%",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 7,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 34.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, 0.015 um 0.3 wt%",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 10,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 27.3,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, no particles",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 13.6,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, no particles",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 3.5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 19.6,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, no particles",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 5,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 23.6,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, no particles",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 6,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 22.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, no particles",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 7,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 22.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig5",
+   "page": 6,
+   "series": "30000 ppm, no particles",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 10,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 19.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "0 ppm",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 4.2,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "0 ppm",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 6.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "0 ppm",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 17.4,
+   "marker_note": "ocluso"
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "0 ppm",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 21.1,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "0 ppm",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 21.5,
+   "marker_note": "ocluso"
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "0 ppm",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 22.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "30000 ppm",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 13.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "30000 ppm",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 16.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "30000 ppm",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 28.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "30000 ppm",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 35.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "30000 ppm",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.045,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 38.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "30000 ppm",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 38.3,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "30000 ppm",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 39.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "6000 ppm",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 6.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "6000 ppm",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 8.3,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "6000 ppm",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 19.1,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "6000 ppm",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 23.2,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "6000 ppm",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.045,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 25.6,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "6000 ppm",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 23.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "6000 ppm",
+   "salinity_ppm": 6000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 25.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "100000 ppm",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 27.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "100000 ppm",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.005,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 43.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "100000 ppm",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 54.1,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "100000 ppm",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.03,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 70.1,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "100000 ppm",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.045,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 74.1,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "100000 ppm",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.06,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 76.8,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig6",
+   "page": 6,
+   "series": "100000 ppm",
+   "salinity_ppm": 100000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.07,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 76.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "fresh water + 0.015 um",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 4.3,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "fresh water + 0.015 um",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.1,
+   "PC_pct": 12.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "fresh water + 0.015 um",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.2,
+   "PC_pct": 16.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "fresh water + 0.015 um",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 15.6,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "fresh water + 0.015 um",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.4,
+   "PC_pct": 13.7,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "fresh water + 0.015 um",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.5,
+   "PC_pct": 11.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "fresh water + 0.015 um",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.7,
+   "PC_pct": 9.0,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "30000 ppm + 0.015 um",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0,
+   "conc_wt_pct": 0,
+   "PC_pct": 13.5,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "30000 ppm + 0.015 um",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.1,
+   "PC_pct": 25.8,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "30000 ppm + 0.015 um",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.2,
+   "PC_pct": 27.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "30000 ppm + 0.015 um",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 28.4,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "30000 ppm + 0.015 um",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.4,
+   "PC_pct": 26.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "30000 ppm + 0.015 um",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.5,
+   "PC_pct": 22.2,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig7",
+   "page": 7,
+   "series": "30000 ppm + 0.015 um",
+   "salinity_ppm": 30000,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.7,
+   "PC_pct": 15.9,
+   "marker_note": ""
+  },
+  {
+   "fig": "Fig4",
+   "page": 5,
+   "series": "size 0.015",
+   "salinity_ppm": 0,
+   "flow_cm3_min": 2,
+   "particle_um": 0.015,
+   "conc_wt_pct": 0.3,
+   "PC_pct": 17.4,
+   "marker_note": "oculto atras do circulo amarelo; valor de Fig6 (blue 0 ppm, 0.015) nao se aplica; estimativa visual ~17-18 (so a base do triangulo aparece)"
+  }
+ ],
+ "fig8_paridade_pontos_isolados_e_fundidos": {
+  "nota": "actual = medido (%), predicted = previsto pela RSM (%); fundidos = marcadores sobrepostos tratados como um so; sem associacao aos fatores",
+  "isolados": [
+   {
+    "actual": 93.9,
+    "predicted": 94.2,
+    "area": 532,
+    "w": 23,
+    "h": 24
+   },
+   {
+    "actual": 84.1,
+    "predicted": 88.9,
+    "area": 528,
+    "w": 23,
+    "h": 23
+   },
+   {
+    "actual": 78.0,
+    "predicted": 78.1,
+    "area": 542,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "actual": 80.9,
+    "predicted": 78.1,
+    "area": 529,
+    "w": 23,
+    "h": 24
+   },
+   {
+    "actual": 68.0,
+    "predicted": 66.9,
+    "area": 476,
+    "w": 22,
+    "h": 24
+   },
+   {
+    "actual": 60.3,
+    "predicted": 61.1,
+    "area": 546,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "actual": 43.4,
+    "predicted": 45.6,
+    "area": 464,
+    "w": 25,
+    "h": 24
+   },
+   {
+    "actual": 41.9,
+    "predicted": 44.4,
+    "area": 524,
+    "w": 24,
+    "h": 22
+   },
+   {
+    "actual": 35.9,
+    "predicted": 38.3,
+    "area": 571,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "actual": 35.4,
+    "predicted": 35.1,
+    "area": 566,
+    "w": 25,
+    "h": 24
+   },
+   {
+    "actual": 31.9,
+    "predicted": 31.3,
+    "area": 559,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "actual": 27.4,
+    "predicted": 29.9,
+    "area": 575,
+    "w": 25,
+    "h": 24
+   },
+   {
+    "actual": 29.8,
+    "predicted": 28.2,
+    "area": 497,
+    "w": 22,
+    "h": 24
+   },
+   {
+    "actual": 27.2,
+    "predicted": 27.1,
+    "area": 505,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "actual": 20.9,
+    "predicted": 25.5,
+    "area": 525,
+    "w": 24,
+    "h": 22
+   },
+   {
+    "actual": 22.6,
+    "predicted": 23.1,
+    "area": 567,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "actual": 18.0,
+    "predicted": 18.1,
+    "area": 516,
+    "w": 24,
+    "h": 22
+   },
+   {
+    "actual": 17.6,
+    "predicted": 14.5,
+    "area": 482,
+    "w": 22,
+    "h": 22
+   },
+   {
+    "actual": 12.9,
+    "predicted": 13.0,
+    "area": 538,
+    "w": 24,
+    "h": 23
+   },
+   {
+    "actual": 8.3,
+    "predicted": 11.2,
+    "area": 552,
+    "w": 24,
+    "h": 23
+   },
+   {
+    "actual": 6.6,
+    "predicted": 9.0,
+    "area": 550,
+    "w": 24,
+    "h": 23
+   },
+   {
+    "actual": 6.0,
+    "predicted": 6.0,
+    "area": 561,
+    "w": 24,
+    "h": 24
+   },
+   {
+    "actual": 4.3,
+    "predicted": 4.6,
+    "area": 443,
+    "w": 24,
+    "h": 22
+   }
+  ],
+  "fundidos": [
+   {
+    "actual": 54.0,
+    "predicted": 53.8,
+    "area": 908,
+    "w": 24,
+    "h": 39
+   },
+   {
+    "actual": 38.9,
+    "predicted": 38.3,
+    "area": 1016,
+    "w": 36,
+    "h": 34
+   },
+   {
+    "actual": 36.7,
+    "predicted": 34.0,
+    "area": 787,
+    "w": 41,
+    "h": 29
+   },
+   {
+    "actual": 30.9,
+    "predicted": 29.9,
+    "area": 362,
+    "w": 25,
+    "h": 24
+   },
+   {
+    "actual": 28.4,
+    "predicted": 26.4,
+    "area": 299,
+    "w": 23,
+    "h": 23
+   },
+   {
+    "actual": 25.2,
+    "predicted": 24.7,
+    "area": 1073,
+    "w": 30,
+    "h": 47
+   },
+   {
+    "actual": 18.9,
+    "predicted": 22.0,
+    "area": 911,
+    "w": 47,
+    "h": 25
+   },
+   {
+    "actual": 23.6,
+    "predicted": 21.0,
+    "area": 407,
+    "w": 23,
+    "h": 24
+   },
+   {
+    "actual": 21.6,
+    "predicted": 19.9,
+    "area": 887,
+    "w": 38,
+    "h": 24
+   },
+   {
+    "actual": 19.0,
+    "predicted": 16.8,
+    "area": 374,
+    "w": 21,
+    "h": 24
+   },
+   {
+    "actual": 15.2,
+    "predicted": 15.4,
+    "area": 1076,
+    "w": 25,
+    "h": 47
+   },
+   {
+    "actual": 12.4,
+    "predicted": 15.7,
+    "area": 740,
+    "w": 35,
+    "h": 33
+   },
+   {
+    "actual": 13.6,
+    "predicted": 11.4,
+    "area": 376,
+    "w": 22,
+    "h": 24
+   }
+  ],
+  "faixa_actual": [
+   4.3,
+   94
+  ]
+ },
+ "valores_citados_no_texto": [
+  {
+   "item": "PC minimo, 0 ppm sem particulas",
+   "texto": 5.3,
+   "figura": 4.3,
+   "p": 5,
+   "obs": "Figs. 4-7 e escala da Fig. 8 dao 4,3; yusof_etal_2022b e o texto de 2021b dao 5,3"
+  },
+  {
+   "item": "PC maximo 100 000 ppm, 0,06 um",
+   "texto": 60.4,
+   "figura": 76.0,
+   "p": 5,
+   "obs": "Fig. 4 e 76,0; Fig. 6 76,8; parity tem ponto em 60,3"
+  },
+  {
+   "item": "30 000 ppm, 2 cm3/min, sem particulas",
+   "texto": 13.6,
+   "figura": 13.6,
+   "p": 5
+  },
+  {
+   "item": "30 000 ppm, 5 cm3/min",
+   "texto": 23.6,
+   "figura": 23.6,
+   "p": 5
+  },
+  {
+   "item": "30 000 ppm, 7 cm3/min",
+   "texto": 22.5,
+   "figura": 22.5,
+   "p": 5
+  },
+  {
+   "item": "30 000 ppm, 10 cm3/min",
+   "texto": 19,
+   "figura": 19.0,
+   "p": 5
+  },
+  {
+   "item": "incremento por 0,005 um a 0 ppm",
+   "texto": 1.3,
+   "figura": 2.4,
+   "p": 5
+  },
+  {
+   "item": "incremento por 0,005 um a 100 000 ppm",
+   "texto": 2.6,
+   "figura": 16.1,
+   "p": 5,
+   "obs": "discrepancia grande"
+  },
+  {
+   "item": "incremento por 0,015 um a 0 ppm",
+   "texto": 10.3,
+   "figura": 13.2,
+   "p": 5
+  },
+  {
+   "item": "aumento de PC sem particulas de 0 a 100 000 ppm",
+   "texto": 28,
+   "figura": 23.1,
+   "p": 5,
+   "obs": "27,4-4,3"
+  }
+ ]
+}

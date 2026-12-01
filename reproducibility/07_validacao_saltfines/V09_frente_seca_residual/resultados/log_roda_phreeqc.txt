@@ -1,0 +1,4 @@
+base n_int medio 9750.8 analitico 9759.1 dif -0.085 % ; balanco agua -6.052843895196129e-05 ; laco x pqi {'n_linhas_laco': 3090, 'n_linhas_pqi': 3090, 'max_abs_dW_kg': 1.000000000001e-06, 'max_abs_dhalita_mol': 9.99999999995449e-06}
+dn100 n_int medio 9749.0 analitico 9759.1 dif -0.103 % ; balanco agua -4.8106658940962345e-05 ; laco x pqi {'n_linhas_laco': 6196, 'n_linhas_pqi': 6196, 'max_abs_dW_kg': 1.000000000001e-06, 'max_abs_dhalita_mol': 0.0}
+n15 n_int medio 9750.8 analitico 9759.1 dif -0.085 % ; balanco agua -7.541551496787066e-05 ; laco x pqi {'n_linhas_laco': 5285, 'n_linhas_pqi': 5285, 'max_abs_dW_kg': 1.000000000001e-06, 'max_abs_dhalita_mol': 9.99999999995449e-06}
+ponte bateria: intervalos [7975.6, 7953.0] perda a jusante {'1': 0.12239999999999995, '2': 0.12517999999999996, '3': 0.12548000000000004}

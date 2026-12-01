@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "ponte_bateria",
+  "data": "2026-10-09T11:41:27",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.9"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null,
+  "bateria_csv": [
+   "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/01_equilibrio_CO2_salmoura/resultados/A1_solubilidade_CO2_60C_rmrun.csv",
+   "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/01_equilibrio_CO2_salmoura/resultados/A2_solubilidade_halita_rmrun.csv"
+  ],
+  "nota": "CSV da bateria com 5 algarismos significativos"
+ },
+ "dados": [
+  {
+   "grandeza": "m_CO2 (A1, gas umido, 2 etapas)",
+   "local": 0.82845,
+   "bateria": 0.82418,
+   "rel": 0.005180907083404129
+  },
+  {
+   "grandeza": "y_H2O (A1)",
+   "local": 0.0069194,
+   "bateria": 0.0069201,
+   "rel": -0.00010115460759241302
+  },
+  {
+   "grandeza": "a_w com CO2 (A1)",
+   "local": 0.91298,
+   "bateria": 0.91307,
+   "rel": -9.856856538936754e-05
+  },
+  {
+   "grandeza": "a_w sem CO2 (A1)",
+   "local": 0.93063,
+   "bateria": 0.93063,
+   "rel": 0.0
+  },
+  {
+   "grandeza": "rho com CO2 (A1)",
+   "local": 1.0657,
+   "bateria": 1.0655,
+   "rel": 0.00018770530267508967
+  },
+  {
+   "grandeza": "m_sat sem CO2 (A2, 60 C, 150 bar)",
+   "local": 6.3954,
+   "bateria": 6.3954,
+   "rel": 0.0
+  },
+  {
+   "grandeza": "m_sat com CO2 (A2, 60 C, 150 bar)",
+   "local": 6.2746,
+   "bateria": 6.2752,
+   "rel": -9.561448240680281e-05
+  },
+  {
+   "grandeza": "m_CO2 EQUILIBRIUM_PHASES (m3_01 ponte)",
+   "local": 0.8346206765475,
+   "bateria": 0.82418,
+   "rel": 0.012667956693319438
+  },
+  {
+   "grandeza": "m_CO2 GAS_PHASE 1 etapa (m3_03 ponte)",
+   "local": 0.8275750532544,
+   "bateria": 0.82418,
+   "rel": 0.004119310410832577
+  },
+  {
+   "grandeza": "y_H2O GAS_PHASE 1 etapa (m3_03 ponte)",
+   "local": 0.006917814694355048,
+   "bateria": 0.0069201,
+   "rel": -0.0003302417082053921
+  }
+ ]
+}

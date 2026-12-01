@@ -1,0 +1,4 @@
+{"nota": "Repeticoes em que o Newton esgotou (RuntimeError: Newton falhou com dt < dt_min) com o nivel de tolerancia indicado; t = instante da falha. Evidencia: logs fila_<nivel>.log.",
+ "S0_cg0_om0_cwdecl_tau0.0125_d2": {"L13": {"t": 0.816483}},
+ "S1_cgS_omr_cwdecl_tau0.003_d2": {"L13": {"t": 0.84632}},
+ "S1co2_cg0_om0_cwaq_tau0.003_d0": {"L12": {"t": 48.5677}}}

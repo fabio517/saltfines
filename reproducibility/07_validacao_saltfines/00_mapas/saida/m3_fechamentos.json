@@ -1,0 +1,164 @@
+{
+ "c_s": {
+  "decl": 0.26,
+  "massa": 0.2696660335620846,
+  "vol_aparente": 0.12346036882143473,
+  "vol_cristal": 0.14866140328469024,
+  "vol_cristal_com_co2": 0.14410584972788132,
+  "razao_cristal": 1.7489408431191358,
+  "razao_cristal_co2": 1.8042293251173669,
+  "razao_massa": 0.9641555392260436,
+  "m_sat_sem_co2": 6.317914336957,
+  "m_sat_com_co2": 6.191062526441
+ },
+ "omega_0": {
+  "decl": 0.13,
+  "massa_se_lido_como_massa": 0.13,
+  "m": 2.5568,
+  "vol_aparente": 0.051009805697493915,
+  "vol_cristal": 0.06513456988788671,
+  "vol_cristal_com_co2": 0.06342138746804901,
+  "razao_cristal": 1.9958679426879355,
+  "razao_cristal_co2": 2.049781709135464
+ },
+ "razoes": {
+  "omega0_sobre_cs_declarado": 0.5,
+  "omega0_sobre_cs_cristal": 0.43814042144585713,
+  "omega0_sobre_cs_massa": 0.4820777696130218,
+  "omega0_sobre_cs_molalidade": 0.40469079173334216,
+  "f_star_V_declarado": 0.5,
+  "f_star_V_fisico": 0.5618595785541429,
+  "f_star_massa_agua_fisico": 0.5953092082666578,
+  "f_star_massa_agua_com_co2": 0.5870175775030002,
+  "sal_depositado_por_volume_salmoura_inicial_decl": 0.13,
+  "sal_depositado_por_volume_salmoura_inicial_fisico": 0.06513456988788671,
+  "fator_sal": 1.9958679426879355
+ },
+ "c_g": {
+  "decl": 0.16,
+  "massa": 0.03429798693890608,
+  "vol_aparente": 0.02630219901331233,
+  "vol_aparente_sobre_salmoura_seca": 0.027012692219967264,
+  "vol_equivalente_gas_PR": 0.0487965738473784,
+  "vol_equivalente_gas_SW_aprox": 0.046034503629602264,
+  "co2_mol_kgw_ep": 0.8070102659766,
+  "co2_mol_kgw_gas_umido": 0.8011688027243,
+  "Vap_CO2": 35.46885207260792,
+  "razao_vol_aparente": 6.083141562384926,
+  "razao_vol_gas_PR": 3.278918731065706,
+  "razao_massa": 4.664996819930072,
+  "sat_vol_aparente": 0.013100179728465788
+ },
+ "c_w": {
+  "decl": 0.08,
+  "y_H2O": 0.005653849369622304,
+  "y_H2O_agua_pura": 0.0062295520846135655,
+  "y_H2O_sat": 0.004628076839747485,
+  "w_massa": 0.0023221593979755838,
+  "c_w_vol": 0.0015587918200960975,
+  "c_w_vol_SW_aprox": 0.0016523193293018635,
+  "razao_vol": 51.32179869603633,
+  "razao_massa": 34.45069277748226,
+  "gas_Vm": 65.70791047876,
+  "rho_gas": 0.6675380846708658,
+  "g_H2O_por_kg_CO2": 2.3275643734598064,
+  "janela_bifasica_decl": 0.76,
+  "janela_bifasica_fisica_aparente": 0.9721390091665916,
+  "janela_bifasica_fisica_gas": 0.9496446343325256
+ },
+ "c_e": {
+  "decl": 0.015,
+  "calcita_pitzer": {
+   "m": 2.5568,
+   "mineral": "calcite",
+   "db": "pitzer",
+   "Ca": 0.03977042620385,
+   "Mg": 0.0,
+   "C4": 0.8728690794557,
+   "ph": 4.699335699738,
+   "vol_cm3_kgw": 1089.057374476,
+   "Vm_mineral": 36.9,
+   "c_e_vol_por_brine": 0.001347521959188024,
+   "c_e_vol_por_brine_seca": 0.001384931486823228,
+   "c_e_massa": 0.0033419657126052067
+  },
+  "calcita_phreeqcdat": {
+   "m": 2.5568,
+   "mineral": "calcite",
+   "db": "phreeqc",
+   "Ca": 0.05155987605422,
+   "Mg": 0.0,
+   "C4": 0.9163462947046,
+   "ph": 4.767346981116,
+   "vol_cm3_kgw": 1090.583255667,
+   "Vm_mineral": 36.9,
+   "c_e_vol_por_brine": 0.0017445338689315506,
+   "c_e_vol_por_brine_seca": 0.0017954772266310013,
+   "c_e_massa": 0.004322198794992169
+  },
+  "dolomita_pitzer": {
+   "m": 2.5568,
+   "mineral": "dolomite",
+   "db": "pitzer",
+   "Ca": 0.02109345823042,
+   "Mg": 0.02109345823042,
+   "C4": 0.8769372224331,
+   "ph": 4.714370870133,
+   "vol_cm3_kgw": 1089.008951322,
+   "Vm_mineral": 64.5,
+   "c_e_vol_por_brine": 0.0012493267885543824,
+   "c_e_vol_por_brine_seca": 0.0012839531579199302,
+   "c_e_massa": 0.0032703313889702866
+  },
+  "dolomita_phreeqcdat": {
+   "m": 2.5568,
+   "mineral": "dolomite",
+   "db": "phreeqc",
+   "Ca": 0.03110825054518,
+   "Mg": 0.03110825054518,
+   "C4": 0.9363374992461,
+   "ph": 4.821296767183,
+   "vol_cm3_kgw": 1090.464928748,
+   "Vm_mineral": 64.5,
+   "c_e_vol_por_brine": 0.0018400244769612361,
+   "c_e_vol_por_brine_seca": 0.0018935508527223564,
+   "c_e_massa": 0.004809860927301937
+  },
+  "razao_calcita_pitzer": 11.131544015088664,
+  "razao_calcita_phreeqcdat": 8.598285345521456,
+  "razao_dolomita_pitzer": 12.006466312434362,
+  "razao_dolomita_phreeqcdat": 8.152065468592136
+ },
+ "wang_ce": {
+  "0.0": {
+   "wang": 0.0034,
+   "dolomita_phreeqcdat": 0.0011063558887410682,
+   "razao": 3.0731521697497257
+  },
+  "0.17": {
+   "wang": 0.0053,
+   "dolomita_phreeqcdat": 0.001363785327876354,
+   "razao": 3.8862421318559
+  },
+  "0.51": {
+   "wang": 0.0062,
+   "dolomita_phreeqcdat": 0.0016072893701765576,
+   "razao": 3.857426120673555
+  },
+  "1.03": {
+   "wang": 0.0063,
+   "dolomita_phreeqcdat": 0.001765936487406145,
+   "razao": 3.567512220812431
+  }
+ },
+ "gamma_diss": {
+  "decl": 0.042,
+  "wt_calcita_equivalente": 0.04291013828359447,
+  "bateria_BASE": 0.0625,
+  "wang_tab4": 0.028,
+  "calcita_Vm": 36.9,
+  "calcita_M": 100.09,
+  "calcita_rho": 2.71,
+  "porosidade_saltfines": 0.3
+ }
+}

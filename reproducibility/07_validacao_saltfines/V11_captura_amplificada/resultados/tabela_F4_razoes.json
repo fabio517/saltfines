@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "teste": "V11_captura_amplificada",
+  "nome": "tabela_F4_razoes",
+  "data": "2026-10-09T12:26:51",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "lambda": 2.0,
+   "r_fc": 10.0,
+   "ln_ratio_beta5": 2.7559025553221437,
+   "ln_ratio_beta20": 6.592641134163626,
+   "E_beta0": 0.2595540857901946,
+   "E_beta5": 0.02430351497540888,
+   "E_beta20": 0.00013747209744479426
+  },
+  {
+   "lambda": 2.0,
+   "r_fc": 100.0,
+   "ln_ratio_beta5": 2.7530274147064193,
+   "ln_ratio_beta20": 6.584125148952866,
+   "E_beta0": 0.2590498332707499,
+   "E_beta5": 0.024267676114915912,
+   "E_beta20": 0.00013729108756537227
+  },
+  {
+   "lambda": 10.0,
+   "r_fc": 10.0,
+   "ln_ratio_beta5": 3.3540920308955497,
+   "ln_ratio_beta20": 8.718963007154269,
+   "E_beta0": 0.021366817788965913,
+   "E_beta5": 2.4991580913051795e-06,
+   "E_beta20": 2.735668747494931e-15
+  },
+  {
+   "lambda": 10.0,
+   "r_fc": 100.0,
+   "ln_ratio_beta5": 3.3535282580605186,
+   "ln_ratio_beta20": 8.720276174132174,
+   "E_beta0": 0.02134739285619595,
+   "E_beta5": 2.496955024207074e-06,
+   "E_beta20": 2.7003846754856853e-15
+  }
+ ]
+}

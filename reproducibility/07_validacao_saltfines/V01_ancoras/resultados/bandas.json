@@ -1,0 +1,157 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "bandas",
+  "data": "2026-10-09T11:41:27",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.9"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "constante": "c_s",
+   "central": 0.1486614034574348,
+   "min": 0.14409916513978785,
+   "max": 0.14921278568891588,
+   "largura_rel": 0.03439776855458102,
+   "desvio_inf_rel": 0.030688788155785404,
+   "desvio_sup_rel": 0.003708980398795622,
+   "desvio_unilateral_max_rel": 0.030688788155785404,
+   "meia_largura_rel": 0.01719888427729051,
+   "n_variantes": 8,
+   "dimensoes": "banco x pressao x {sem, com CO2}; posicao: saturacao (definicao)"
+  },
+  {
+   "constante": "omega_0",
+   "central": 0.06513456988788671,
+   "min": 0.06337773354984298,
+   "max": 0.06513456988788671,
+   "largura_rel": 0.02697241021269804,
+   "desvio_inf_rel": 0.02697241021269804,
+   "desvio_sup_rel": 0.0,
+   "desvio_unilateral_max_rel": 0.02697241021269804,
+   "meia_largura_rel": 0.01348620510634902,
+   "n_variantes": 8,
+   "dimensoes": "banco x pressao x {salmoura seca, saturada em CO2}; posicao: aquifero (definicao)"
+  },
+  {
+   "constante": "c_g_aparente",
+   "central": 0.02630219901331243,
+   "min": 0.013070333719712163,
+   "max": 0.026971848741171853,
+   "largura_rel": 0.5285305237947467,
+   "desvio_inf_rel": 0.503070685721113,
+   "desvio_sup_rel": 0.025459838073633733,
+   "desvio_unilateral_max_rel": 0.503070685721113,
+   "meia_largura_rel": 0.26426526189737337,
+   "n_variantes": 8,
+   "dimensoes": "banco x pressao x {aquifero, saturacao}"
+  },
+  {
+   "constante": "c_g_gas",
+   "central": 0.048649227736172106,
+   "min": 0.022789293828140298,
+   "max": 0.05085582839352866,
+   "largura_rel": 0.5769163432068231,
+   "desvio_inf_rel": 0.5315589807154164,
+   "desvio_sup_rel": 0.04535736249140668,
+   "desvio_unilateral_max_rel": 0.5315589807154164,
+   "meia_largura_rel": 0.28845817160341153,
+   "n_variantes": 24,
+   "dimensoes": "banco x pressao x {aquifero, saturacao} x {PR, PR-6%} + {V_m do CO2 puro seco}"
+  },
+  {
+   "constante": "c_w_volume",
+   "central": 0.0015587918200960975,
+   "min": 0.001254697322001133,
+   "max": 0.0016745789068565884,
+   "largura_rel": 0.26936347717655484,
+   "desvio_inf_rel": 0.1950834576975247,
+   "desvio_sup_rel": 0.07428001947903012,
+   "desvio_unilateral_max_rel": 0.1950834576975247,
+   "meia_largura_rel": 0.13468173858827742,
+   "n_variantes": 16,
+   "dimensoes": "banco x pressao x {aquifero, saturacao} x {PR, PR-6%}"
+  },
+  {
+   "constante": "c_w_massa",
+   "central": 0.0023221593979755838,
+   "min": 0.001887593867652928,
+   "max": 0.002344066224036211,
+   "largura_rel": 0.19657236138967354,
+   "desvio_inf_rel": 0.18713854471036834,
+   "desvio_sup_rel": 0.009433816679305197,
+   "desvio_unilateral_max_rel": 0.18713854471036834,
+   "meia_largura_rel": 0.09828618069483677,
+   "n_variantes": 8,
+   "dimensoes": "banco x pressao x {aquifero, saturacao}"
+  },
+  {
+   "constante": "c_e_calcita_abs",
+   "central": 0.0013465569300054653,
+   "min": 0.0009075194710160101,
+   "max": 0.001742914277167682,
+   "largura_rel": 0.6203932322031726,
+   "desvio_inf_rel": 0.3260444836800723,
+   "desvio_sup_rel": 0.29434874852310033,
+   "desvio_unilateral_max_rel": 0.3260444836800723,
+   "meia_largura_rel": 0.3101966161015863,
+   "n_variantes": 8,
+   "dimensoes": "banco x pressao x {aquifero, saturacao}"
+  },
+  {
+   "constante": "c_e_dolomita_abs",
+   "central": 0.0012483778355580955,
+   "min": 0.0007961761763765813,
+   "max": 0.0018379638135943047,
+   "largura_rel": 0.8345130837347696,
+   "desvio_inf_rel": 0.3622314064710661,
+   "desvio_sup_rel": 0.4722816772637035,
+   "desvio_unilateral_max_rel": 0.4722816772637035,
+   "meia_largura_rel": 0.4172565418673848,
+   "n_variantes": 8,
+   "dimensoes": "banco x pressao x {aquifero, saturacao}"
+  },
+  {
+   "constante": "c_e_dCa_calcita",
+   "central": 0.0011719917970174425,
+   "min": 0.001170209566453355,
+   "max": 0.0017135621695527547,
+   "largura_rel": 0.4636146809919293,
+   "desvio_inf_rel": 0.0015206851862128814,
+   "desvio_sup_rel": 0.4620939958057165,
+   "desvio_unilateral_max_rel": 0.4620939958057165,
+   "meia_largura_rel": 0.23180734049596466,
+   "n_variantes": 12,
+   "dimensoes": "banco x pressao x {SI(CO2) de formacao -1, -2, -3.5}; posicao: aquifero"
+  },
+  {
+   "constante": "c_e_dCa_dolomita",
+   "central": 0.0010905364960730958,
+   "min": 0.0010889010104270843,
+   "max": 0.0018094785762794191,
+   "largura_rel": 0.6607551131457378,
+   "desvio_inf_rel": 0.0014997073934716763,
+   "desvio_sup_rel": 0.659255405752266,
+   "desvio_unilateral_max_rel": 0.659255405752266,
+   "meia_largura_rel": 0.3303775565728689,
+   "n_variantes": 12,
+   "dimensoes": "banco x pressao x {SI(CO2) de formacao -1, -2, -3.5}; posicao: aquifero"
+  }
+ ]
+}

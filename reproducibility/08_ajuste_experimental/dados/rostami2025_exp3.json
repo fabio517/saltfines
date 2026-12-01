@@ -1,0 +1,66 @@
+{
+ "referencia": "Rostami et al. (2025), EXP-3 (CO2 umido nos mesmos plugues C10 e C13)",
+ "arquivo": "remote/rostami_etal_2025.pdf",
+ "Sw_remanescente": {
+  "entrada_C10": {
+   "valor": 0.4179,
+   "fonte": "Tab. 9, p. 9"
+  },
+  "saida_C13": {
+   "valor": 0.544,
+   "fonte": "Tab. 9, p. 9"
+  },
+  "composto": {
+   "valor": 0.4822,
+   "fonte": "Tab. 9, p. 9",
+   "nota": "separador: 0,50 (p. 11)"
+  }
+ },
+ "VP_injetados": {
+  "valor": 170,
+  "fonte": "texto, p. 10"
+ },
+ "krCO2_em_Swr": {
+  "valor": 0.4,
+  "fonte": "Tab. 11, p. 14"
+ },
+ "k_salmoura_mD": {
+  "valor": 123.58,
+  "fonte": "Tab. 11, p. 14"
+ },
+ "viscosidade_salmoura_cP": {
+  "valor": 0.798,
+  "fonte": "texto, p. 3",
+  "nota": "Kestin, 160 bar e 50 C"
+ },
+ "salmoura": {
+  "NaCl_g_L": {
+   "valor": 150.327,
+   "fonte": "Tab. 2, p. 4"
+  },
+  "TDS_g_L": {
+   "valor": 186.0325,
+   "fonte": "Tab. 2, p. 4"
+  },
+  "NaCl_eq_mol_L": {
+   "valor": 3.18,
+   "fonte": "Tab. 2"
+  },
+  "NaCl_eq_fracao_massica": {
+   "valor": 0.1663,
+   "fonte": "Tab. 2"
+  },
+  "densidade_23C_g_mL": {
+   "valor": 1.124,
+   "fonte": "Tab. 2"
+  },
+  "CaCl2_2H2O_g_L": {
+   "valor": 36.55,
+   "fonte": "Tab. 2"
+  },
+  "MgCl2_6H2O_g_L": {
+   "valor": 15.082,
+   "fonte": "Tab. 2"
+  }
+ }
+}

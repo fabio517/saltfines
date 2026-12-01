@@ -1,0 +1,32 @@
+98 rodadas a fazer
+ok S1_cw0.08_cg0_tau0.2_N80 24s steps=316 cuts=0
+ok S1_cw0.08_cg0_tau0.2_N160 28s steps=316 cuts=0
+ok S1_cw0.08_cg0.0263_tau0.2_N80 24s steps=308 cuts=0
+ok S1_cw0.08_cg0_tau0.2_N320 38s steps=316 cuts=0
+ok S1_cw0.08_cg0.0263_tau0.2_N320 38s steps=308 cuts=0
+ok S1_cw0.02_cg0_tau0.2_N80 69s steps=376 cuts=53
+ok S1_cw0.02_cg0_tau0.2_N160 73s steps=353 cuts=36
+ok S1_cw0.02_cg0.0263_tau0.2_N80 60s steps=366 cuts=52
+ok S1_cw0.02_cg0_tau0.2_N320 98s steps=305 cuts=0
+ok S1_cw0.02_cg0.0263_tau0.2_N160 88s steps=337 cuts=30
+ok S1_cw0.02_cg0.0263_tau0.2_N320 93s steps=297 cuts=0
+ok S1_cw0.005_cg0_tau0.2_N80 197s steps=664 cuts=187
+ok S1_cw0.005_cg0_tau0.2_N160 301s steps=1022 cuts=369
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 13 Broken Pipe: Likely while reading or writing to a socket
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+with errorcode 59.
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

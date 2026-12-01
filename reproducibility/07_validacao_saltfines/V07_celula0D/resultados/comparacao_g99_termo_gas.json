@@ -1,0 +1,134 @@
+{
+ "meta": {
+  "teste": "V07_celula0D",
+  "nome": "comparacao_g99_termo_gas",
+  "data": "2026-10-09T16:58:28",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V07_celula0D/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "combo": "S0_cgS_omr_cwdecl",
+   "cw_nome": "decl",
+   "dG99_rel": 0.0016739280343303965,
+   "dtermo": 0.001653182444428781,
+   "razao": 1.0125488810817753,
+   "dtermo_quant": 0.0016584148781892641,
+   "razao_quant": 1.009354207047437
+  },
+  {
+   "combo": "S1co2_cgS_om0_cwaq",
+   "cw_nome": "aq",
+   "dG99_rel": 3.506294636838152e-08,
+   "dtermo": 3.4712210287500976e-08,
+   "razao": 1.01010411258677,
+   "dtermo_quant": 3.8630719842134804e-08,
+   "razao_quant": 0.9076441368855394
+  },
+  {
+   "combo": "S0_cgS_omr_cwef",
+   "cw_nome": "ef",
+   "dG99_rel": 7.628253409727959e-07,
+   "dtermo": 7.551681048366023e-07,
+   "razao": 1.0101397769412552,
+   "dtermo_quant": 6.707865327987002e-07,
+   "razao_quant": 1.1372102802810982
+  },
+  {
+   "combo": "S1co2_cgS_omr_cwdecl",
+   "cw_nome": "decl",
+   "dG99_rel": 8.217689008861824e-05,
+   "dtermo": 8.134249047303928e-05,
+   "razao": 1.010257856757601,
+   "dtermo_quant": 8.146634358407747e-05,
+   "razao_quant": 1.0087219638599276
+  },
+  {
+   "combo": "S1_cgS_omr_cwaq",
+   "cw_nome": "aq",
+   "dG99_rel": 3.65723440785332e-08,
+   "dtermo": 3.6206515030893914e-08,
+   "razao": 1.0101039563550132,
+   "dtermo_quant": 3.2396339212146145e-08,
+   "razao_quant": 1.1289036035534956
+  },
+  {
+   "combo": "S1co2_cgS_om0_cwef",
+   "cw_nome": "ef",
+   "dG99_rel": 2.7258214860536846e-08,
+   "dtermo": 2.6985566883583757e-08,
+   "razao": 1.0101034741322759,
+   "dtermo_quant": 2.5906130455307462e-08,
+   "razao_quant": 1.052191677470395
+  },
+  {
+   "combo": "S0_cgS_omr_cwaq",
+   "cw_nome": "aq",
+   "dG99_rel": 9.813202946470709e-07,
+   "dtermo": 9.714647944633703e-07,
+   "razao": 1.0101449895455497,
+   "dtermo_quant": 8.75786850207956e-07,
+   "razao_quant": 1.1205012891139619
+  },
+  {
+   "combo": "S1co2_cgS_om0_cwdecl",
+   "cw_nome": "decl",
+   "dG99_rel": 8.336740887730834e-05,
+   "dtermo": 8.252053727331086e-05,
+   "razao": 1.010262555625306,
+   "dtermo_quant": 8.26109123625089e-05,
+   "razao_quant": 1.0091573436627816
+  },
+  {
+   "combo": "S1_cgS_omr_cwdecl",
+   "cw_nome": "decl",
+   "dG99_rel": 8.52449729043738e-05,
+   "dtermo": 8.437904761340612e-05,
+   "razao": 1.01026232596195,
+   "dtermo_quant": 8.447702066709987e-05,
+   "razao_quant": 1.0090906643156867
+  },
+  {
+   "combo": "S0_cgS_om0_cwdecl",
+   "cw_nome": "decl",
+   "dG99_rel": 0.001939974301816293,
+   "dtermo": 0.0019148340042905913,
+   "razao": 1.0131292307684998,
+   "dtermo_quant": 0.001920750262977095,
+   "razao_quant": 1.0100086092449112
+  },
+  {
+   "combo": "S1_cgS_omr_cwef",
+   "cw_nome": "ef",
+   "dG99_rel": 2.8431640967763866e-08,
+   "dtermo": 2.8147251163081177e-08,
+   "razao": 1.01010364397699,
+   "dtermo_quant": 2.187599521567301e-08,
+   "razao_quant": 1.2996730291563638
+  },
+  {
+   "combo": "S1_cgS_om0_cwdecl",
+   "cw_nome": "decl",
+   "dG99_rel": 8.65000306935587e-05,
+   "dtermo": 8.562094592260236e-05,
+   "razao": 1.0102671695749659,
+   "dtermo_quant": 8.59169659207994e-05,
+   "razao_quant": 1.0067863752695456
+  }
+ ]
+}

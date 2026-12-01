@@ -1,0 +1,172 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE F4 - Prototipo sal + finos: liberacao por dissolucao de calcita e captura reforcada pela halita (refluxo + evaporacao)
+# ID: F4 (grupo G5). Arquivo GERADO por F4_varredura.py (caso 0: beta = 5.0, lambda = 2.0 1/m, r_fc = 100.0 g/mol).
+# Objetivo: mostrar a ESTRUTURA do acoplamento proposto na dissertacao (hipotese: o sal da zona de
+#   dryout reforca a retencao de finos). PARAMETROS DE FINOS ARBITRARIOS - nao e calibracao.
+# Cenario: BASE 60 C, 150 bar (148.04 atm), NaCl 2.0 m, banco pitzer.dat. Coluna de 20 celulas x 0.05 m
+#   com refluxo capilar em direcao ao poco (-flow_direction back): celula 1 = junto ao poco (evapora e
+#   precipita halita), celula 21 = salmoura de formacao (calcita, log pCO2 = -1) que entra pela celula 20.
+#   CO2(g) imovel em todas as celulas (SI = log10 148.04 = 2.1704; Peng-Robinson), Halite 0 0.
+#   Evaporacao por shift: celula 2 = 28 mol H2O, celula 1 = 11 mol H2O (REACTION, 1 vez por shift);
+#   nas celulas 1-2 a calcita fica em equilibrio (EQUILIBRIUM_PHASES) e nas 3-20 e cinetica.
+#   dt = 8640 s por shift (v = 5.79e-6 m/s = 0.5 m/d); 60 shifts = 3 volumes porosos da coluna.
+# Cinetica: Calcite_k r = k(1 - SR)(m/m0)^0.67, k = 2e-7 mol/s por celula, m0 = 7.13 mol (5 %vol);
+#   Fines_rel: dF/dt = r_fc * max(r_calcita, 0) (g/s) enquanto houver finos presos (41 g por celula;
+#     nas celulas 1-2, com calcita em equilibrio, r_calcita = 0 e nao ha liberacao);
+#   Fines_ret: dS/dt = lambda*v*c*W*(1 + beta*EQUI("Halite")) (c = TOT("Fn"), g/kgw; W = kg de agua).
+#   Fn = pseudo-elemento (gfw 1: "1 mol Fn" = 1 g de finos), sem quimica, anda com a agua.
+# Resultado (verificado, caso base beta = 5, lambda = 2, r_fc = 100): calcita dissolve nas celulas 3-20
+#   (0.036-0.10 mol) e reprecipita nas celulas que evaporam (1.43 mol nas celulas 1-2); halita 8.2 mol na
+#   celula 1; finos liberados 131 g, retidos 112 g (35 g na celula com halita), moveis 16 g, saida pelo
+#   poco 3.2 g (2.4 %). Com beta = 0 a saida e 26 % e a celula 1 retem 3.7 g (ver F4_varredura.py).
+# Como usar no FEM: e o mesmo sistema de equacoes que o FEM resolve (Sal, CO2, calcita, finos moveis e
+#   retidos) com um termo de captura multiplicado por (1 + beta*sal precipitado); compare balancos de
+#   massa de finos (liberados = retidos + moveis + saida) e perfis de halita/calcita/retidos.
+PRINT
+ -reset false
+ -user_print true
+SOLUTION_MASTER_SPECIES
+ Fn Fn 0 Fn 1.0
+SOLUTION_SPECIES
+ Fn = Fn
+ log_k 0
+RATES
+Calcite_k
+ -start
+ 10 k = PARM(1)
+ 20 r = k * (1 - SR("Calcite"))
+ 30 IF M <= 0 AND r > 0 THEN r = 0
+ 40 IF M > 0 THEN r = r * (M / M0)^0.67
+ 50 SAVE r * TIME
+ -end
+Fines_rel
+ -start
+ 10 kc = PARM(1)
+ 20 mc0 = PARM(2)
+ 30 rfc = PARM(3)
+ 40 IF M <= 0 THEN GOTO 100
+ 50 rc = kc * (1 - SR("Calcite"))
+ 60 IF rc <= 0 THEN GOTO 100
+ 70 mcal = KIN("Calcite_k")
+ 80 IF mcal > 0 THEN rc = rc * (mcal / mc0)^0.67
+ 90 mm = rfc * rc * TIME
+ 92 IF mm > M THEN mm = M
+ 94 SAVE mm
+ 95 END
+ 100 SAVE 0
+ -end
+Fines_ret
+ -start
+ 10 lam = PARM(1)
+ 20 vel = PARM(2)
+ 30 beta = PARM(3)
+ 40 c = TOT("Fn")
+ 50 IF c <= 0 THEN GOTO 100
+ 60 SAVE -lam * vel * c * TOT("water") * (1 + beta * EQUI("Halite")) * TIME
+ 70 END
+ 100 SAVE 0
+ -end
+END
+# ---------------------------------------------------------------- solucoes (preparo com numeros >= 100)
+SOLUTION 100 Salmoura_de_formacao_BASE
+ units mol/kgw
+ temp 60
+ pressure 148.04
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 0.001
+EQUILIBRIUM_PHASES 100
+ Calcite 0 10
+ CO2(g) -1.0 10
+SAVE solution 101
+END
+USE solution 101
+EQUILIBRIUM_PHASES 102
+ Calcite 0 10
+ CO2(g) 2.1704 50
+SAVE solution 103
+END
+COPY solution 103 1-20
+COPY solution 101 21
+END
+# celulas 1-2 (evaporacao): calcita em EQUILIBRIO (a cinetica da calcita na salmoura concentrada com
+#   halita e CO2 fazia o integrador falhar e dava resultados ruidosos; verificado); celulas 3-20: cinetica.
+EQUILIBRIUM_PHASES 1-2
+ CO2(g) 2.1704 50
+ Halite 0 0
+ Calcite 0 7.13
+EQUILIBRIUM_PHASES 3-20
+ CO2(g) 2.1704 50
+ Halite 0 0
+KINETICS 1-2
+ Fines_rel
+  -formula Fn 1
+  -m 41.0
+  -m0 41.0
+  -parms 2e-07 7.13 100.0
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 10.0 5.787037e-06 0.0
+KINETICS 3-20
+ Calcite_k
+  -formula CaCO3 1
+  -m 7.13
+  -m0 7.13
+  -parms 2e-07
+ Fines_rel
+  -formula Fn 1
+  -m 41.0
+  -m0 41.0
+  -parms 2e-07 7.13 100.0
+ Fines_ret
+  -formula Fn 1
+  -m 0
+  -parms 10.0 5.787037e-06 0.0
+REACTION 1
+ H2O -1
+ 11 moles
+REACTION 2
+ H2O -1
+ 28 moles
+END
+SELECTED_OUTPUT 1
+ -file F4.xls
+ -reset false
+USER_PUNCH 1
+ -headings caso beta lambda_1_m r_fc_g_mol shift celula x_m W_kgw Na_molal pH calcita_dissolvida_mol halita_mol finos_moveis_g finos_presos_g finos_retidos_g finos_liberados_g
+ -start
+ 10 IF DIST <= 0 THEN GOTO 1000
+ 20 PUNCH 0, 5.0, 2.0, 100.0, STEP_NO, CELL_NO, DIST, TOT("water"), TOT("Na"), -LA("H+")
+ 30 PUNCH 7.13 - KIN("Calcite_k") - EQUI("Calcite"), EQUI("Halite"), TOT("Fn") * TOT("water"), KIN("Fines_rel"), KIN("Fines_ret"), 41.0 - KIN("Fines_rel")
+ 1000 REM fim
+ -end
+USER_GRAPH 1 F4 - sal + finos (caso 0)
+ -headings finos_retidos_g halita_mol calcita_dissolvida_x100 finos_moveis_g
+ -chart_title "F4 caso 0 (beta = 5.0, lambda = 2.0, r_fc = 100.0): perfis no ultimo shift (poco em x = 0)"
+ -axis_titles "Distancia ao poco, m" "Finos, g por celula" "Halita (mol) e calcita dissolvida (mol x 100)"
+ -plot_concentration_vs x
+ -start
+ 10 IF DIST <= 0 OR STEP_NO <> 60 THEN GOTO 100
+ 20 PLOT_XY DIST, KIN("Fines_ret"), color = Red, symbol = Circle, line_width = 2
+ 30 PLOT_XY DIST, EQUI("Halite"), color = Blue, symbol = Square, line_width = 1, y-axis = 2
+ 40 PLOT_XY DIST, 100 * (7.13 - KIN("Calcite_k") - EQUI("Calcite")), color = Green, symbol = Triangle, line_width = 1, y-axis = 2
+ 50 PLOT_XY DIST, TOT("Fn") * TOT("water"), color = Orange, symbol = Diamond, line_width = 1
+ 100 REM fim
+ -end
+TRANSPORT
+ -cells 20
+ -lengths 20*0.05
+ -shifts 60
+ -time_step 8640.0
+ -flow_direction back
+ -boundary_conditions flux flux
+ -dispersivities 20*0
+ -correct_disp false
+ -diffusion_coefficient 0
+ -punch_cells 1-20
+ -punch_frequency 1
+ -print_cells 1-20
+ -print_frequency 60
+END

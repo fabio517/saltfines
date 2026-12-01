@@ -1,0 +1,46 @@
+{
+ "referencia": "Bacci, Korre & Durucan (2011), Energy Procedia 4, 4450-4456, doi:10.1016/j.egypro.2011.02.399",
+ "arquivo": "remote/bacci_etal_2011b.pdf",
+ "tipo": "Tab. 2 (p. 5); k e phi medidos secos, com CO2, apos estufa",
+ "phi0_pct": {
+  "valor": 22.59,
+  "fonte": "Tab. 2, p. 5"
+ },
+ "k0_mD": {
+  "valor": 7.78,
+  "fonte": "Tab. 2, p. 5"
+ },
+ "ciclos": [
+  {
+   "ciclo": 1,
+   "phi_pct": 21.58,
+   "red_phi_pct": 4.47,
+   "k_mD": 5.39,
+   "red_k_pct": 30.7
+  },
+  {
+   "ciclo": 2,
+   "phi_pct": 19.44,
+   "red_phi_pct": 13.94,
+   "k_mD": 2.96,
+   "red_k_pct": 59.7,
+   "nota": "a reducao de 59,7 % corresponde a 3,13 mD, valor do texto e das figuras; a tabela traz 2,96 mD"
+  },
+  {
+   "ciclo": 3,
+   "phi_pct": 18.27,
+   "red_phi_pct": 19.12,
+   "k_mD": 2.57,
+   "red_k_pct": 66.9
+  },
+  {
+   "ciclo": 4,
+   "phi_pct": 15.1,
+   "red_phi_pct": 29.08,
+   "k_mD": 1.07,
+   "red_k_pct": 86.2,
+   "nota": "a reducao de 29,08 % corresponde a 16,02 %, valor do texto (pp. 5-6); a tabela traz 15,10 %"
+  }
+ ],
+ "uso": "porosidade = phi0 (1 - red_phi) e k/k0 = 1 - red_k, colunas coerentes entre si e com o texto; incerteza adotada de 3 % (precisao do metodo, p. 3)"
+}

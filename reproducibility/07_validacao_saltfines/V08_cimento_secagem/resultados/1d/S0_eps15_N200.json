@@ -1,0 +1,52 @@
+{
+ "job": {
+  "id": "S0_eps15_N200",
+  "eps": 15.0,
+  "N": 200,
+  "alpha": 0.075,
+  "c_e": 0.015
+ },
+ "n_steps": 543,
+ "n_cuts": 11,
+ "t_final": 10.5,
+ "tempo_parede_s": 60.17427349090576,
+ "observaveis_dominio_truncado": {
+  "t": 10.5,
+  "pvi": 4.375,
+  "k_glob": 0.022922425637433512,
+  "J": 3.8194770804085874,
+  "skin_k": 197.23290514909885,
+  "skin_ap": 11.440523175056548,
+  "RD": 26.393073184669458,
+  "RD_ap": 2.472928880885803,
+  "RP": 0.037888729099605375,
+  "FD": 0.9621112709003946,
+  "IP_ratio": 0.037888729099605375,
+  "water_err": 0.007451783109754947,
+  "salt_err": 1.7080354225002408e-12,
+  "fines_err": -1.7937040741600183e-13
+ },
+ "dx": 0.04,
+ "nota": "skin/k_glob do dominio truncado NAO valem para L = 100 (peso w_r depende de domain_length); recalcular offline em compara.py",
+ "params": {
+  "c_s": 0.26,
+  "omega_0": 0.13,
+  "c_g": 0.16,
+  "c_w": 0.08,
+  "c_e": 0.015,
+  "gamma_diss": 0.042,
+  "alpha_diss": 0.075,
+  "eps_diss": 15.0,
+  "phi_max_ratio": 1.05,
+  "sigma_ai": 0.04,
+  "tau_salt": 0.2,
+  "tau_strand": 0.05,
+  "porosidade": 0.3,
+  "s_wr": 0.558,
+  "u_darcy": 1.0,
+  "mesh_cells": 200,
+  "domain_length": 8.0,
+  "dt_init": 0.005,
+  "dt_max": 0.02
+ }
+}

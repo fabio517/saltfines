@@ -1,0 +1,718 @@
+{
+ "versao_contrato": "1.0",
+ "identificacao": {
+  "id_ensaio": "yusof2021_core17",
+  "nome_testemunho": "B1, Core 17",
+  "referencia": "Md Yusof, M. A. et al. (2021). Effects of CO2/rock/formation brine parameters on CO2 injectivity for sequestration. SPE Journal 26(3), 1455-1468.",
+  "doi": "10.2118/203843-PA",
+  "arquivo": "remote/yusof_etal_2021.pdf",
+  "laboratorio": "Core Analysis Laboratory, Universiti Teknologi PETRONAS (p. 4)",
+  "ensaios_relacionados": [
+   "yusof2021_core13 (so scCO2, RIC 7,4 %)",
+   "yusof2021_core15 (so salmoura carbonatada, RIC 4,7 %)",
+   "yusof2021_core18 (5 cm3/min, RIC 23,6 %)",
+   "yusof2021_core19 (10 cm3/min, ~18,6 %)",
+   "yusof2021_core1 (6 000 ppm, RIC 6,0 %)",
+   "yusof2021_core25 (100 000 ppm, RIC 27,3 %)",
+   "yusof2021_core2 (KCl, RIC 6,0 %)",
+   "yusof2021_core9 (CaCl2, RIC -6,9 %)",
+   "yusof2021_K1 (61 mD, RIC 1,0 %)"
+  ],
+  "replica_de": null,
+  "notas": "Paginas = pagina fisica do PDF (p. 1 = p. 1455 do periodico). Exemplo preenchido so com numeros publicados; nada foi digitalizado. Ensaio-base da serie: NaCl 30 000 ppm, salmoura carbonatada seguida de scCO2, 2 cm3/min (Tab. 3, p. 5)."
+ },
+ "geometria": {
+  "comprimento": {
+   "valor": 7.62,
+   "unidade": "cm",
+   "origem": "medido",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 2,
+    "local": "Rock Properties"
+   }
+  },
+  "diametro": {
+   "valor": 3.81,
+   "unidade": "cm",
+   "origem": "medido",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 2,
+    "local": "Rock Properties"
+   }
+  },
+  "orientacao": "ausente",
+  "volume_poroso": {
+   "valor": 17.37,
+   "unidade": "cm3",
+   "origem": "derivado",
+   "nota": "pi/4 D^2 L phi com phi = 0,20 (media do bloco, nao deste testemunho)"
+  },
+  "volume_morto_linhas": {
+   "valor": null,
+   "unidade": "cm3",
+   "origem": "ausente",
+   "nota": "nao informado; necessario para alinhar a irrupcao da Fig. 5"
+  }
+ },
+ "rocha": {
+  "litologia": "arenito de afloramento rico em quartzo ('B1'; chamado Berea em Yusof et al. 2022b, p. 3)",
+  "bloco": "B1",
+  "porosidade": {
+   "valor": 0.2,
+   "unidade": "fracao",
+   "origem": "medido",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 2,
+    "local": "Rock Properties"
+   },
+   "nota": "'average porosity of 20%': media do bloco; valor por testemunho nao publicado"
+  },
+  "metodo_porosidade": "nao declarado em 2021; Poroperm (gas) em 2022b, p. 3",
+  "permeabilidade_inicial": {
+   "medidas": [
+    {
+     "fluido": "salmoura",
+     "k": {
+      "valor": 189.0,
+      "unidade": "mD",
+      "origem": "medido",
+      "fonte": {
+       "arquivo": "remote/yusof_etal_2021.pdf",
+       "pagina": 5,
+       "local": "Tabela 3"
+      }
+     },
+     "correcao_klinkenberg": null,
+     "estado_do_testemunho": "saturado",
+     "usada_no_RIC": true
+    }
+   ]
+  },
+  "mineralogia": [
+   {
+    "mineral": "quartzo",
+    "fracao_massica_pct": {
+     "valor": 92.074,
+     "unidade": "%",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 3,
+      "local": "Tabela 2"
+     }
+    },
+    "metodo": "DRX"
+   },
+   {
+    "mineral": "K-feldspato",
+    "fracao_massica_pct": {
+     "valor": 1.789,
+     "unidade": "%",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 3,
+      "local": "Tabela 2"
+     }
+    },
+    "metodo": "DRX"
+   },
+   {
+    "mineral": "muscovita",
+    "fracao_massica_pct": {
+     "valor": 4.463,
+     "unidade": "%",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 3,
+      "local": "Tabela 2"
+     }
+    },
+    "metodo": "DRX"
+   },
+   {
+    "mineral": "caulinita",
+    "fracao_massica_pct": {
+     "valor": 1.062,
+     "unidade": "%",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 3,
+      "local": "Tabela 2"
+     }
+    },
+    "metodo": "DRX"
+   },
+   {
+    "mineral": "biotita",
+    "fracao_massica_pct": {
+     "valor": 0.468,
+     "unidade": "%",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 3,
+      "local": "Tabela 2"
+     }
+    },
+    "metodo": "DRX"
+   },
+   {
+    "mineral": "zirconia",
+    "fracao_massica_pct": {
+     "valor": 0.145,
+     "unidade": "%",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 3,
+      "local": "Tabela 2"
+     }
+    },
+    "metodo": "DRX"
+   },
+   {
+    "mineral": "calcita",
+    "fracao_massica_pct": {
+     "valor": null,
+     "unidade": "%",
+     "origem": "ausente",
+     "nota": "Tabela 2 (p. 3) da 'Traced' para B1: abaixo da quantificacao. Os autores atribuem os finos a dissolucao do cimento de CaCO3 (p. 11)"
+    },
+    "metodo": "DRX"
+   }
+  ],
+  "argila_total_pct": {
+   "valor": 1.062,
+   "unidade": "%",
+   "origem": "derivado",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 3,
+    "local": "Tabela 2"
+   },
+   "nota": "so a caulinita; muscovita e biotita (4,9 %) nao contadas como argila"
+  },
+  "carbonato_total_pct": {
+   "valor": null,
+   "unidade": "%",
+   "origem": "ausente",
+   "nota": "calcita apenas 'Traced' em B1 (Tabela 2, p. 3)"
+  },
+  "tamanho_de_garganta": {
+   "metodo": "porosimetria por injecao de mercurio",
+   "media": {
+    "valor": 1.418,
+    "unidade": "um",
+    "origem": "medido",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 2,
+     "local": "Rock Properties"
+    },
+    "nota": "o PDF traz 'mm' por perda do simbolo mu; 2022b (p. 3-4) da media 1,4, mediana 33,8 e moda 36,6 um para a mesma rocha"
+   }
+  },
+  "area_superficial": {
+   "valor": 0.399,
+   "unidade": "m2/g",
+   "origem": "medido",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 2,
+    "local": "Rock Properties"
+   }
+  },
+  "permeabilidades_relativas": {
+   "origem_das_curvas": "nao medidas; nenhum dado de S_wr, k_r ou pressao capilar no artigo"
+  },
+  "preparo": "plugues cilindricos recebidos prontos (p. 2). Secagem e modo de saturacao nao descritos em 2021; em 2022b: corte a seco, estufa a 60 C por 24 h, saturacao estatica com a salmoura (p. 3, 5)"
+ },
+ "condicoes": {
+  "temperatura": {
+   "valor": 60.0,
+   "unidade": "C",
+   "origem": "declarado",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 4,
+    "local": "Fluids Properties"
+   }
+  },
+  "pressao_de_poro": {
+   "valor": 12.4,
+   "unidade": "MPa",
+   "origem": "declarado",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 4,
+    "local": "Fluids Properties"
+   },
+   "nota": "'under the confining pressure of 17.2 and 12.4 MPa injection': lida como pressao de poro/injecao; a contrapressao (BPR) nao e dada explicitamente"
+  },
+  "pressao_confinante": {
+   "valor": 17.2,
+   "unidade": "MPa",
+   "origem": "declarado",
+   "fonte": {
+    "arquivo": "remote/yusof_etal_2021.pdf",
+    "pagina": 4,
+    "local": "Fluids Properties"
+   }
+  },
+  "fase_do_CO2": "supercritico",
+  "temperatura_da_bomba": {
+   "valor": null,
+   "unidade": "C",
+   "origem": "ausente",
+   "nota": "bomba ISCO 1000D alimentando acumuladores de pistao (p. 4); nao se diz se os acumuladores estao na estufa"
+  }
+ },
+ "fluidos": {
+  "salmoura": {
+   "tipo": "salmoura",
+   "sais": [
+    {
+     "sal": "NaCl",
+     "concentracao": {
+      "valor": 30000.0,
+      "unidade": "ppm",
+      "origem": "declarado",
+      "fonte": {
+       "arquivo": "remote/yusof_etal_2021.pdf",
+       "pagina": 3,
+       "local": "Fluids Properties"
+      }
+     },
+     "base": "ausente"
+    }
+   ],
+   "viscosidade": {
+    "valor": null,
+    "unidade": "mPa.s",
+    "origem": "ausente",
+    "nota": "nao informada"
+   },
+   "massa_especifica": {
+    "valor": null,
+    "unidade": "g/cm3",
+    "origem": "ausente",
+    "nota": "nao informada"
+   },
+   "preparo": "agua deionizada ultrapura + NaCl 99 % (p. 3)"
+  },
+  "salmoura_carbonatada": {
+   "tipo": "salmoura_carbonatada",
+   "sais": [
+    {
+     "sal": "NaCl",
+     "concentracao": {
+      "valor": 30000.0,
+      "unidade": "ppm",
+      "origem": "declarado",
+      "fonte": {
+       "arquivo": "remote/yusof_etal_2021.pdf",
+       "pagina": 3,
+       "local": "Fluids Properties"
+      }
+     },
+     "base": "ausente"
+    }
+   ],
+   "CO2_dissolvido": {
+    "pressao_de_saturacao": {
+     "valor": null,
+     "unidade": "MPa",
+     "origem": "ausente",
+     "nota": "'pressurizing it with CO2 under the experimental conditions' (p. 4): presumivelmente 12,4 MPa; em 2022b (p. 4) o preparo e a 800 psi (5,51 MPa)"
+    },
+    "temperatura_de_saturacao": {
+     "valor": null,
+     "unidade": "C",
+     "origem": "ausente",
+     "nota": "idem"
+    },
+    "tempo_de_equilibrio": {
+     "valor": null,
+     "unidade": "h",
+     "origem": "ausente",
+     "nota": "nao informado"
+    },
+    "nota": "pH do fluido pre-gerado citado como 3 a 4 (p. 6, de Schaef e McGrail 2005); pH medido de 3,5 a 4 no ensaio com CaCl2 (p. 10)"
+   },
+   "preparo": "acumulador de pistao estanque a gas, salmoura pressurizada com CO2 (p. 4)"
+  },
+  "CO2": {
+   "tipo": "CO2",
+   "pureza": {
+    "valor": 99.9,
+    "unidade": "%",
+    "origem": "declarado",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 4,
+     "local": "Fluids Properties"
+    }
+   },
+   "teor_de_agua": {
+    "valor": 0.0,
+    "unidade": "fracao",
+    "origem": "suposto",
+    "nota": "'dry scCO2' (p. 2): sem pre-saturacao em agua"
+   },
+   "viscosidade": {
+    "valor": null,
+    "unidade": "mPa.s",
+    "origem": "ausente",
+    "nota": "nao informada"
+   },
+   "massa_especifica": {
+    "valor": null,
+    "unidade": "g/cm3",
+    "origem": "ausente",
+    "nota": "nao informada"
+   }
+  }
+ },
+ "estado_inicial": {
+  "fluido_saturante": "salmoura",
+  "saturacao_de_agua": {
+   "valor": 1.0,
+   "unidade": "fracao",
+   "origem": "suposto",
+   "nota": "30 VP de salmoura 'to remove the gas possibly trapped' (p. 4)"
+  },
+  "metodo_de_saturacao": "por fluxo, 30 VP (p. 4)"
+ },
+ "estagios": [
+  {
+   "ordem": 1,
+   "papel": "saturacao_e_k_inicial",
+   "fluido": "salmoura",
+   "vazao": {
+    "valor": null,
+    "unidade": "cm3/min",
+    "origem": "ausente",
+    "nota": "vazao da medida de k_i nao informada"
+   },
+   "condicao_da_vazao": "ausente",
+   "volumes_porosos": {
+    "valor": 30.0,
+    "unidade": "VP",
+    "origem": "declarado",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 4,
+     "local": "Experimental Equipment and Procedures"
+    }
+   },
+   "sentido": "ausente",
+   "criterio_de_parada": "VP fixo",
+   "simulavel": true
+  },
+  {
+   "ordem": 2,
+   "papel": "pre_lavagem",
+   "fluido": "salmoura_carbonatada",
+   "vazao": {
+    "valor": 2.0,
+    "unidade": "cm3/min",
+    "origem": "declarado",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 4,
+     "local": "Experimental Equipment and Procedures"
+    }
+   },
+   "condicao_da_vazao": "ausente",
+   "volumes_porosos": {
+    "valor": 65.0,
+    "unidade": "VP",
+    "origem": "declarado",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 4,
+     "local": "Experimental Equipment and Procedures"
+    }
+   },
+   "sentido": "ausente",
+   "criterio_de_parada": "VP fixo",
+   "simulavel": true
+  },
+  {
+   "ordem": 3,
+   "papel": "injecao_CO2",
+   "fluido": "CO2",
+   "vazao": {
+    "valor": 2.0,
+    "unidade": "cm3/min",
+    "origem": "declarado",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 4,
+     "local": "Experimental Equipment and Procedures"
+    }
+   },
+   "condicao_da_vazao": "ausente",
+   "volumes_porosos": {
+    "valor": 70.0,
+    "unidade": "VP",
+    "origem": "declarado",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 4,
+     "local": "Experimental Equipment and Procedures"
+    },
+    "nota": "70 VP a 2 cm3/min com VP = 17,4 cm3 dariam ~10 h; a Fig. 5 (p. 7) mostra 60 min"
+   },
+   "sentido": "ausente",
+   "criterio_de_parada": "total de 135 VP (65 + 70)",
+   "simulavel": true
+  },
+  {
+   "ordem": 4,
+   "papel": "ressaturacao_e_k_final",
+   "fluido": "salmoura",
+   "vazao": {
+    "valor": null,
+    "unidade": "cm3/min",
+    "origem": "ausente",
+    "nota": "vazao da medida de k_f nao informada (a definicao do RIC exige q_i = q_f, p. 5)"
+   },
+   "condicao_da_vazao": "ausente",
+   "volumes_porosos": {
+    "valor": 30.0,
+    "unidade": "VP",
+    "origem": "declarado",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 4,
+     "local": "Experimental Equipment and Procedures"
+    }
+   },
+   "sentido": "ausente",
+   "criterio_de_parada": "VP fixo",
+   "simulavel": true,
+   "notas": "salmoura de origem, sem CO2 e longe da saturacao em halita: redissolve o sal depositado"
+  }
+ ],
+ "medicoes": {
+  "escalares": [
+   {
+    "grandeza": "RIC",
+    "nome": "RIC da sequencia, 30 000 ppm, 2 cm3/min",
+    "valor": {
+     "valor": 13.6,
+     "unidade": "%",
+     "origem": "medido",
+     "incerteza": 2.0,
+     "tipo_incerteza": "adotada",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 5,
+      "local": "texto e Fig. 3 (pp. 5-6)"
+     },
+     "nota": "incerteza nao declarada pelos autores"
+    },
+    "definicao": {
+     "formula": "RIC = (I_i - I_f)/I_i = 1 - k_f/k_i, com I = q/dP e q_i = q_f (Eqs. 1-6, pp. 4-5)",
+     "fluido_de_medida_inicial": "salmoura",
+     "fluido_de_medida_final": "salmoura",
+     "estagio_inicial": 1,
+     "estagio_final": 4,
+     "instante_da_leitura": "nao informado (dP registrado a cada 30 s, p. 4; nao se diz que trecho dos 30 VP define k_f)",
+     "sal_no_lugar": "desconhecido",
+     "testemunho_seco_em_estufa_antes": false,
+     "observavel_saltfines": "1 - dp(fim do estagio 1)/dp(leitura no estagio 4), a mesma vazao; hoje: 1 - 1/J"
+    }
+   },
+   {
+    "grandeza": "porosidade_final",
+    "nome": "porosidade e permeabilidade pos-ensaio",
+    "valor": {
+     "valor": null,
+     "unidade": "fracao",
+     "origem": "ausente",
+     "nota": "'post-injection, porosity, and permeability of the core samples were measured and compared with the preinjection data' (p. 4), mas os valores nao sao publicados"
+    },
+    "definicao": {
+     "formula": "nao informada",
+     "fluido_de_medida_final": "ausente",
+     "sal_no_lugar": "desconhecido",
+     "testemunho_seco_em_estufa_antes": null
+    }
+   },
+   {
+    "grandeza": "fracao_face_coberta_por_sal",
+    "nome": "sal na face de injecao (B1)",
+    "valor": {
+     "valor": 0.85,
+     "unidade": "fracao",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 10,
+      "local": "The Effect of Initial Rock Permeability"
+     },
+     "nota": "estimativa visual ('approximately 85%'); < 10 % em K1"
+    },
+    "definicao": {
+     "formula": "area da face de entrada coberta por sal, por inspecao visual depois de desmontar",
+     "fluido_de_medida_final": "nao_se_aplica",
+     "sal_no_lugar": "sim",
+     "testemunho_seco_em_estufa_antes": null
+    },
+    "notas": "medida apos os 30 VP finais de salmoura? O texto nao diz em que momento a face foi fotografada (Fig. 4, p. 7)"
+   }
+  ],
+  "series": [
+   {
+    "grandeza": "dP",
+    "nome": "dP no testemunho durante o scCO2 a 2 cm3/min",
+    "estagio": 3,
+    "abscissa": {
+     "nome": "tempo",
+     "unidade": "min"
+    },
+    "ordenada": {
+     "nome": "dP",
+     "unidade": "kPa"
+    },
+    "intervalo_de_amostragem": {
+     "valor": 30.0,
+     "unidade": "s",
+     "origem": "declarado",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 4,
+      "local": "Experimental Equipment and Procedures"
+     }
+    },
+    "dados": null,
+    "origem": "lido_de_figura",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 7,
+     "local": "Fig. 5"
+    },
+    "notas": "so em figura, 0 a 60 min. Leitura grosseira (nao digitalizada): patamar inicial ~22 kPa ate ~7 min ('Breakthrough'), depois oscilacao entre ~10 e ~20 kPa. A 5 e a 10 cm3/min os patamares iniciais sao ~67 e ~100 kPa. Pedir a serie bruta dos quatro estagios."
+   }
+  ],
+  "efluente": {
+   "coleta": "finos do efluente coletados, filtrados e caracterizados por FESEM-EDX (p. 4); coleta durante a injecao de scCO2 (p. 6). Abertura do filtro e massa nao informadas",
+   "massa_solida_total": {
+    "valor": null,
+    "unidade": "g",
+    "origem": "ausente",
+    "nota": "nao medida ou nao publicada"
+   },
+   "faixa_de_tamanho": {
+    "minimo": {
+     "valor": 0.1,
+     "unidade": "um",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 11,
+      "local": "Fig. 12"
+     }
+    },
+    "maximo": {
+     "valor": 200.0,
+     "unidade": "um",
+     "origem": "medido",
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 11,
+      "local": "Fig. 12"
+     }
+    },
+    "metodo": "FESEM, estimativa em imagem"
+   },
+   "composicao": [
+    {
+     "fase": "quartzo",
+     "metodo": "EDX",
+     "quantitativo": false,
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 11,
+      "local": "'most of the collected fines particles were quartz particles'"
+     }
+    },
+    {
+     "fase": "caulinita",
+     "metodo": "FESEM-EDX",
+     "quantitativo": false,
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 11,
+      "local": "Fig. 14"
+     }
+    },
+    {
+     "fase": "halita aderida a graos de silica (0,5 a 2 um)",
+     "metodo": "FESEM-EDX",
+     "quantitativo": false,
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 11,
+      "local": "Fig. 13"
+     }
+    },
+    {
+     "fase": "CaCO3 (pequena quantidade)",
+     "metodo": "EDX",
+     "quantitativo": false,
+     "fonte": {
+      "arquivo": "remote/yusof_etal_2021.pdf",
+      "pagina": 11
+     }
+    }
+   ]
+  },
+  "imagens": [
+   {
+    "tecnica": "fotografia_da_face",
+    "local": "face de injecao, antes e depois",
+    "observacao": "deposito branco na face depois do scCO2; maior na sequencia salmoura carbonatada + scCO2; nenhum com salmoura carbonatada apenas",
+    "interpretacao_dos_autores": "sal precipitado pela secagem (p. 6)",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 7,
+     "local": "Fig. 4"
+    }
+   },
+   {
+    "tecnica": "FESEM",
+    "local": "superficie do testemunho, antes e depois",
+    "observacao": "sal cobrindo graos e poros; particulas ausentes e poros ampliados",
+    "interpretacao_dos_autores": "precipitacao de NaCl e dissolucao/remocao de particulas (p. 9)",
+    "fonte": {
+     "arquivo": "remote/yusof_etal_2021.pdf",
+     "pagina": 9,
+     "local": "Fig. 9"
+    }
+   }
+  ]
+ },
+ "incerteza_global": {
+  "replicas": 0,
+  "repetibilidade_declarada": null,
+  "incerteza_adotada_pelo_modelador": "2 pontos percentuais em RIC, a mesma adotada em 08_ajuste_experimental/dados/yusof2021.json. Base: k_i varia de 183 a 203 mD entre os testemunhos do bloco B1 (Tab. 3), ou seja +-5 %, e nao ha replica."
+ },
+ "pendencias": [
+  "Pressao de poro (contrapressao) em cada estagio e pressao em que a salmoura foi saturada de CO2.",
+  "Vazao e trecho dos 30 VP usados para ler k_i e k_f; serie de dP dos quatro estagios (30 s).",
+  "A vazao de 2 cm3/min e na condicao do testemunho ou da bomba? 70 VP correspondem a que duracao?",
+  "Base do 'ppm' (mg/kg ou mg/L) e viscosidade/massa especifica dos fluidos.",
+  "Porosidade e permeabilidade pos-ensaio (medidas, p. 4, mas nao publicadas); permeabilidade ao gas antes e depois, se houver.",
+  "Massa de solidos do efluente e abertura do filtro; momento em que a face foi fotografada.",
+  "Porosidade e volume poroso deste testemunho (so a media do bloco e publicada)."
+ ]
+}

@@ -1,0 +1,225 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE B4 - Chegada do CO2 e secagem em volume fechado com calcita (BASE, Ketzin, Utsira)
+#====================================================================================================
+# ID: B4_calcita_chegada_secagem   (grupo 02_secagem_e_sal; gerado por B4_gera_calcita_secagem.py)
+# OBJETIVO: mostrar que, SEM fluxo de salmoura, a calcita dissolvida na chegada do CO2 reprecipita durante
+#   a secagem (saldo liquido ~0) e que gipsita/anidrita/halita ficam no residuo.
+# CENARIOS: BASE 60 C/150 bar NaCl 2 m; Ketzin 35 C/75 bar; Utsira 37 C/100 bar (agua do mar). 1 kg de agua.
+#   Calcita n0 = 24.3 mol/kgw = cimento de 5 %vol da rocha BASE (phi 0.2) por kg de agua residual (S_wr 0.3).
+# BANCO: pitzer.dat. Dolomita/magnesita NAO incluidas (cineticamente inibidas a 35-60 C).
+# ETAPAS: (a) pre-injecao: salmoura + calcita (BASE com pCO2 = 0.1 atm; Ketzin/Utsira fechados) -> SAVE;
+#   (b) chegada do CO2: CO2(g) log10(P_atm) + Calcite 0 n0 + sais "0 0" -> calcita dissolve;
+#   (c) secagem: REACTION H2O -1 de 0 a 99 % (celulas 31-33) -> calcita volta a precipitar?
+# RESULTADO ESPERADO (verificado rodando no PhreeqcRM; dCal = calcita - n0, mol por kg de agua inicial):
+#   BASE: chegada do CO2 dCal = -0.0317 (pH 4.73, Ca 0.0363 m); secagem: f=0.50 -0.0119, f=0.90 +0.0019, f=0.99 +0.0043
+#      no fim: Ca em sulfatos 0.0000 mol, Ca dissolvido 0.00026 mol; halita 1.938; V solidos novos 52.67 cm3/kgw0; dCal/n0 = +1.8e-04
+#   Ketzin: chegada do CO2 dCal = -0.0249 (pH 4.53, Ca 0.0725 m); secagem: f=0.50 -0.0088, f=0.90 -0.0006, f=0.99 +0.0005
+#      no fim: Ca em sulfatos 0.0419 mol, Ca dissolvido 0.01453 mol; halita 4.228; V solidos novos 117.46 cm3/kgw0; dCal/n0 = +2.0e-05
+#   Utsira: chegada do CO2 dCal = -0.0390 (pH 4.88, Ca 0.0428 m); secagem: f=0.50 -0.0217, f=0.90 -0.0046, f=0.99 -0.0044
+#      no fim: Ca em sulfatos 0.0148 mol, Ca dissolvido 0.00001 mol; halita 0.482; V solidos novos 14.05 cm3/kgw0; dCal/n0 = -1.8e-04
+# COMO USAR NO FEM: numa celula da zona seca (sem fluxo de salmoura) o mineral carbonatico do FEM deve
+#   voltar ao valor inicial ao secar (erro ~1e-3 mol/kgw); perda liquida de cimento so onde a salmoura flui.
+# SAIDA: B4_calcita_chegada_secagem.xls; grafico: dCal (eixo 1) e Ca em sulfatos (eixo 2) x fracao evaporada.
+# COLUNAS: dCal = EQUI(Calcite) - n0; Ca_sulf = Ca em gipsita+anidrita+glauberita+polialita+singenita;
+#   V_solidos = volume de todos os sais novos + variacao de volume da calcita (cm3 por kg de agua inicial).
+#====================================================================================================
+KNOBS                      # necessario para convergir na entrada da halita / salmoura concentrada
+ -iterations 800
+ -step_size 10
+ -diagonal_scale true
+SELECTED_OUTPUT 1
+ -file B4_calcita_chegada_secagem.xls
+ -reset false
+USER_PUNCH 1
+ -headings cenario etapa f_evap W_kgw pH aw mCa mCO2 alk_eq dCal_mol Ca_sulf_mol halita_mol gipsita_mol anidrita_mol Vsais_cm3 dVcal_cm3 Vsolidos_cm3 dCal_frac_cimento
+ -start
+ # celulas 1-3 = pre-injecao (a); 21-23 = chegada do CO2 (b); 31-33 = secagem (c). n0 = 24.3 mol/kgw
+ 10 IF CELL_NO < 21 THEN GOTO 900
+ 20 et = 2
+ 30 IF CELL_NO >= 31 THEN et = 3
+ 40 cen = CELL_NO - 10 * et
+ 50 f = 0
+ 60 IF et = 3 THEN f = RXN * 0.01801528
+ 70 dcal = EQUI("Calcite") - 24.3
+ 80 vs = EQUI("Halite") * 27.1 + EQUI("Nahcolite") * 38.0 + EQUI("Sylvite") * 37.5 + EQUI("Gypsum") * 73.9 + EQUI("Anhydrite") * 46.1 + EQUI("Celestite") * 46.4 + EQUI("Glauberite") * 100.4 + EQUI("Polyhalite") * 218.0 + EQUI("Carnallite") * 173.7 + EQUI("Bischofite") * 127.1 + EQUI("Syngenite") * 127.3 + EQUI("Kieserite") * 53.8 + EQUI("Epsomite") * 147.0 + EQUI("Hexahydrite") * 132.0 + EQUI("Bloedite") * 147.0 + EQUI("Kainite") * 115.8 + EQUI("Thenardite") * 52.9 + EQUI("Mirabilite") * 216.0 + EQUI("Arcanite") * 65.5 + EQUI("Glaserite") * 123.0
+ 90 PUNCH cen, et, f, TOT("water"), -LA("H+"), ACT("H2O"), TOT("Ca"), TOT("C(4)"), ALK, dcal, EQUI("Gypsum") + EQUI("Anhydrite") + EQUI("Glauberite") + 2 * EQUI("Polyhalite") + EQUI("Syngenite")
+ 100 PUNCH EQUI("Halite"), EQUI("Gypsum"), EQUI("Anhydrite"), vs, dcal * 36.9, vs + dcal * 36.9, dcal / 24.3
+ 900 REM fim
+ -end
+USER_GRAPH 1 B4 - saldo de calcita na secagem em volume fechado
+ -headings dCal Ca_sulfatos
+ -axis_titles "Fracao da agua inicial evaporada (-)" "Calcita - n0 (mol por kg de agua inicial)" "Ca em sulfatos (mol/kgw0)"
+ -axis_scale x_axis 0 1 0.1
+ -initial_solutions false
+ -connect_simulations false
+ -start
+ 10 IF CELL_NO < 31 THEN GOTO 900
+ 20 PLOT_XY RXN * 0.01801528, EQUI("Calcite") - 24.3, color = Black, symbol = None, line_width = 2
+ 30 PLOT_XY RXN * 0.01801528, EQUI("Gypsum") + EQUI("Anhydrite") + EQUI("Glauberite") + 2 * EQUI("Polyhalite") + EQUI("Syngenite"), color = Black, symbol = Circle, symbol_size = 4, line_width = 0, y-axis = 2
+ 900 REM fim
+ -end
+# ================= BASE: BASE 60 C/150 bar NaCl 2.0 m =================
+# (a) pre-injecao: salmoura em equilibrio com a calcita
+SOLUTION 1 BASE_formacao
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7.0 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 0.001   # traco de C para a fase gasosa convergir
+EQUILIBRIUM_PHASES 1
+ CO2(g) -1.0 10       # pCO2 = 0.1 atm antes da injecao (valor tipico; hipotese)
+ Calcite 0 24.3
+SAVE solution 21
+END
+# (b) chegada do CO2 a 150 bar: calcita n0 (de novo) + CO2(g) + sais possiveis
+USE solution 21
+EQUILIBRIUM_PHASES 21
+ CO2(g) 2.1704 50
+ Calcite 0 24.3
+ Halite 0 0
+ Nahcolite 0 0
+SAVE solution 31
+SAVE equilibrium_phases 31
+END
+# (c) secagem em volume fechado de 0 a 99 % da agua
+USER_GRAPH 1
+ -headings dCal_BASE Ca_sulfatos_BASE
+ -start
+ 10 IF CELL_NO < 31 THEN GOTO 900
+ 20 PLOT_XY RXN * 0.01801528, EQUI("Calcite") - 24.3, color = Blue, symbol = None, line_width = 2
+ 30 PLOT_XY RXN * 0.01801528, EQUI("Gypsum") + EQUI("Anhydrite") + EQUI("Glauberite") + 2 * EQUI("Polyhalite") + EQUI("Syngenite"), color = Blue, symbol = Circle, symbol_size = 4, line_width = 0, y-axis = 2
+ 900 REM fim
+ -end
+USE solution 31
+USE equilibrium_phases 31
+REACTION 31
+ H2O -1
+ 0.0000 1.1102 2.2203 3.3305 4.4407 5.5508 6.6610 7.7712 8.8813 9.9915 11.1017 12.2119 13.3220 14.4322 15.5424 16.6525 17.7627 18.8729 19.9830 21.0932 22.2034 23.3135 24.4237 25.5339 26.6440 27.7542 28.8644 29.9746 31.0847 32.1949 33.3051 34.4152 35.5254 36.6356 37.7457 38.8559 39.9661 41.0762 42.1864 43.2966 44.4067 45.5169 46.6271 47.7373 48.8474 49.4025 49.9576 50.5127 51.0678 51.6228 52.1779 52.7330 53.2881 53.8432 54.3983 54.9534 moles
+END
+# ================= Ketzin: Ketzin 35 C/75 bar (Na 4.23 m) =================
+# (a) pre-injecao: salmoura em equilibrio com a calcita
+SOLUTION 2 Ketzin_formacao
+ units mol/kgw
+ temp 35
+ pressure 74.02   # atm = 75 bar
+ pH 6.53
+ Na 4.23
+ K 0.00895
+ Mg 0.0375
+ Ca 0.0569
+ Sr 0.0006
+ Cl 4.21 charge
+ S(6) 0.0424
+ C(4) 0.00114
+EQUILIBRIUM_PHASES 2
+ Calcite 0 24.3
+SAVE solution 22
+END
+# (b) chegada do CO2 a 75 bar: calcita n0 (de novo) + CO2(g) + sais possiveis
+USE solution 22
+EQUILIBRIUM_PHASES 22
+ CO2(g) 1.8693 50
+ Calcite 0 24.3
+ Halite 0 0
+ Sylvite 0 0
+ Gypsum 0 0
+ Anhydrite 0 0
+ Celestite 0 0
+ Glauberite 0 0
+ Polyhalite 0 0
+ Carnallite 0 0
+ Bischofite 0 0
+ Syngenite 0 0
+ Kieserite 0 0
+ Epsomite 0 0
+ Hexahydrite 0 0
+ Bloedite 0 0
+ Kainite 0 0
+ Thenardite 0 0
+ Mirabilite 0 0
+ Arcanite 0 0
+ Glaserite 0 0
+ Nahcolite 0 0
+SAVE solution 32
+SAVE equilibrium_phases 32
+END
+# (c) secagem em volume fechado de 0 a 99 % da agua
+USER_GRAPH 1
+ -headings dCal_Ketzin Ca_sulfatos_Ketzin
+ -start
+ 10 IF CELL_NO < 31 THEN GOTO 900
+ 20 PLOT_XY RXN * 0.01801528, EQUI("Calcite") - 24.3, color = Red, symbol = None, line_width = 2
+ 30 PLOT_XY RXN * 0.01801528, EQUI("Gypsum") + EQUI("Anhydrite") + EQUI("Glauberite") + 2 * EQUI("Polyhalite") + EQUI("Syngenite"), color = Red, symbol = Circle, symbol_size = 4, line_width = 0, y-axis = 2
+ 900 REM fim
+ -end
+USE solution 32
+USE equilibrium_phases 32
+REACTION 32
+ H2O -1
+ 0.0000 1.1102 2.2203 3.3305 4.4407 5.5508 6.6610 7.7712 8.8813 9.9915 11.1017 12.2119 13.3220 14.4322 15.5424 16.6525 17.7627 18.8729 19.9830 21.0932 22.2034 23.3135 24.4237 25.5339 26.6440 27.7542 28.8644 29.9746 31.0847 32.1949 33.3051 34.4152 35.5254 36.6356 37.7457 38.8559 39.9661 41.0762 42.1864 43.2966 44.4067 45.5169 46.6271 47.7373 48.8474 49.4025 49.9576 50.5127 51.0678 51.6228 52.1779 52.7330 53.2881 53.8432 54.3983 54.9534 moles
+END
+# ================= Utsira: Utsira/Sleipner 37 C/100 bar agua do mar (~0.6 m) =================
+# (a) pre-injecao: salmoura em equilibrio com a calcita
+SOLUTION 3 Utsira_formacao
+ units mol/kgw
+ temp 37
+ pressure 98.69   # atm = 100 bar
+ pH 8.1
+ Na 0.486
+ K 0.01058
+ Mg 0.05474
+ Ca 0.01065
+ Sr 9.4e-05
+ Cl 0.5658 charge
+ S(6) 0.02927
+ Br 0.000873
+ Alkalinity 0.00238
+EQUILIBRIUM_PHASES 3
+ Calcite 0 24.3
+SAVE solution 23
+END
+# (b) chegada do CO2 a 100 bar: calcita n0 (de novo) + CO2(g) + sais possiveis
+USE solution 23
+EQUILIBRIUM_PHASES 23
+ CO2(g) 1.9943 50
+ Calcite 0 24.3
+ Halite 0 0
+ Sylvite 0 0
+ Gypsum 0 0
+ Anhydrite 0 0
+ Celestite 0 0
+ Glauberite 0 0
+ Polyhalite 0 0
+ Carnallite 0 0
+ Bischofite 0 0
+ Syngenite 0 0
+ Kieserite 0 0
+ Epsomite 0 0
+ Hexahydrite 0 0
+ Bloedite 0 0
+ Kainite 0 0
+ Thenardite 0 0
+ Mirabilite 0 0
+ Arcanite 0 0
+ Glaserite 0 0
+ Nahcolite 0 0
+SAVE solution 33
+SAVE equilibrium_phases 33
+END
+# (c) secagem em volume fechado de 0 a 99 % da agua
+USER_GRAPH 1
+ -headings dCal_Utsira Ca_sulfatos_Utsira
+ -start
+ 10 IF CELL_NO < 31 THEN GOTO 900
+ 20 PLOT_XY RXN * 0.01801528, EQUI("Calcite") - 24.3, color = Green, symbol = None, line_width = 2
+ 30 PLOT_XY RXN * 0.01801528, EQUI("Gypsum") + EQUI("Anhydrite") + EQUI("Glauberite") + 2 * EQUI("Polyhalite") + EQUI("Syngenite"), color = Green, symbol = Circle, symbol_size = 4, line_width = 0, y-axis = 2
+ 900 REM fim
+ -end
+USE solution 33
+USE equilibrium_phases 33
+REACTION 33
+ H2O -1
+ 0.0000 1.1102 2.2203 3.3305 4.4407 5.5508 6.6610 7.7712 8.8813 9.9915 11.1017 12.2119 13.3220 14.4322 15.5424 16.6525 17.7627 18.8729 19.9830 21.0932 22.2034 23.3135 24.4237 25.5339 26.6440 27.7542 28.8644 29.9746 31.0847 32.1949 33.3051 34.4152 35.5254 36.6356 37.7457 38.8559 39.9661 41.0762 42.1864 43.2966 44.4067 45.5169 46.6271 47.7373 48.8474 49.4025 49.9576 50.5127 51.0678 51.6228 52.1779 52.7330 53.2881 53.8432 54.3983 54.9534 moles
+END

@@ -1,0 +1,33 @@
+{
+ "ref": "S0_cg0_om0_cwdecl_tau0.003_d2",
+ "eps_pedido": 0.75,
+ "N": 4001.5,
+ "dt": 0.00024054729476446338,
+ "dt_sobre_tau": 0.08018243158815445,
+ "tau": 0.003,
+ "f_star": 0.5,
+ "passo_fV": 0.00024990628514307136,
+ "eps_real": 0.75,
+ "n_on": 2001,
+ "n_previsto": 2001,
+ "f_V_on": 0.5000637060935128,
+ "razao": 0.2549199331914905,
+ "cota_5passos": 0.00024990628514289794,
+ "K": 1.3513513513513513,
+ "R0_fechado": 1.0196797351406452,
+ "razao_fechada": 0.2549199337851613,
+ "cortes_nesta_rodada": 0,
+ "n_cuts_modelo": 0,
+ "n_passos": 2003,
+ "conjunto": "S0",
+ "c_s": 0.26,
+ "c_g": 0.0,
+ "c_w": 0.08,
+ "omega_r": 0.13,
+ "a": 0.92,
+ "patches": [
+  "P2: set_state(m, **residual_brine_state(p, omega=omega_r))"
+ ],
+ "tempo_s": 54.63,
+ "data": "2026-10-09T11:46:41"
+}

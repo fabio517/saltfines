@@ -1,0 +1,13 @@
+{
+ "cfg": {
+  "id": "S1_cw0p00155879_ceDCa_pm1p05_eps0p015_L1_tolapertada",
+  "conjunto": "S1",
+  "c_w": 0.0015587918200960975,
+  "c_e_nome": "ceDCa",
+  "porta": "1p05",
+  "eps": 0.015,
+  "nivel": 1,
+  "tol": "apertada"
+ },
+ "falha": "RuntimeError: Newton falhou com dt < dt_min em t = 48.8847"
+}

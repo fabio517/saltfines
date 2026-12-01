@@ -1,0 +1,31 @@
+{
+ "id": "S0_cg0_om0_cwdecl_tau0.2_d2",
+ "nivel": "L12b",
+ "rtol": 1e-12,
+ "atol": 1e-12,
+ "tol_efetiva_snes": {
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "stol": 0.0,
+  "max_it": 40
+ },
+ "n_steps": 4309,
+ "n_cuts": 0,
+ "t_dry": 0.8925244875000223,
+ "solves": 4309,
+ "fails": 0,
+ "its": 4794,
+ "its_fail": 0,
+ "its_max": 4,
+ "its_por_solve": 1.1125551171965653,
+ "salt_err_modelo": 1.2215284691603986e-12,
+ "water_err_modelo": 0.010689999211463946,
+ "inv_salt0_global": 0.021762,
+ "ident_max_abs_res_rel": 6.335806563889247e-14,
+ "ident_max_abs_diff": 4.682761055739814e-16,
+ "ident_soma_res": 1.0450706890435737e-12,
+ "ident_soma_drf": 1.2215284691603984e-12,
+ "ident_res_pos": 1.242310375135586e-12,
+ "ident_res_neg": -1.9723968609201228e-13,
+ "tempo_total_s": 238.5
+}

@@ -1,0 +1,230 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "ce_fisico",
+  "data": "2026-10-09T11:41:27",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/compara.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4",
+   "matplotlib": "3.10.9"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null,
+  "decisao": "00_mapas/DECISAO_AUTOR_gamma_diss.md",
+  "nota": "c_e fisico de S3 e banda; a RH vf/v e algebrica (sem simulacao)"
+ },
+ "dados": {
+  "c_e": {
+   "central": 0.0011719917970174425,
+   "definicao": "(Ca_eq - Ca_form) V_cal / V_b",
+   "Ca_eq": 0.03977042620407,
+   "Ca_form": 0.005155763996947,
+   "V_cal": 36.9,
+   "V_b_central": 1089.837862938412,
+   "bases_cm3_kgw": {
+    "v_eq": 1089.837862938412,
+    "v_bCO2": 1088.263674475,
+    "v_b0": 1059.63994673,
+    "v_form": 1059.9380893985983
+   },
+   "Ca_fechado_V06": 0.03950960769639,
+   "dCa_aberto": 0.034614662207123004,
+   "dCa_fechado_hibrido": 0.034353843699443005,
+   "variantes": [
+    {
+     "eixo": "central",
+     "nome": "aberto_v_eq",
+     "valor": 0.0011719917970174425,
+     "rel": 0.0,
+     "descricao": "Ca aberto (CO2(g) fixo), V_b = SOLN_VOL/kgw da salmoura em equilibrio (CO2 + Ca)"
+    },
+    {
+     "eixo": "base",
+     "nome": "aberto_v_bCO2",
+     "valor": 0.0011736870993686566,
+     "rel": 0.0014465138369810226,
+     "descricao": "V_b = SOLN_VOL da salmoura m0 saturada em CO2, sem Ca"
+    },
+    {
+     "eixo": "base",
+     "nome": "aberto_v_b0",
+     "valor": 0.0012053915477464483,
+     "rel": 0.028498280290018663,
+     "descricao": "V_b = v_b0, salmoura seca sem CO2 (base de omega_0, c_s e de n em V06)"
+    },
+    {
+     "eixo": "base",
+     "nome": "aberto_v_form",
+     "valor": 0.0012050524914785914,
+     "rel": 0.028208981108301057,
+     "descricao": "V_b = salmoura de formacao (calcita, SI -1), sem CO2"
+    },
+    {
+     "eixo": "aberto_fechado",
+     "nome": "fechado_v_eq",
+     "valor": 0.0011631609394553433,
+     "rel": -0.007534914138966342,
+     "descricao": "Ca fechado da coluna V06 (0.0395096) menos Ca_form; V_b = v_eq (hibrido: ver nota)"
+    },
+    {
+     "eixo": "aberto_fechado",
+     "nome": "fechado_v_b0",
+     "valor": 0.001196309025930343,
+     "rel": 0.020748634055958837,
+     "descricao": "idem com V_b = v_b0"
+    },
+    {
+     "eixo": "SI_formacao",
+     "nome": "aberto_si-2.0",
+     "valor": 0.0012637361995134497,
+     "rel": 0.07828075480518204,
+     "descricao": "salmoura de formacao com SI(CO2) = -2.0"
+    },
+    {
+     "eixo": "SI_formacao",
+     "nome": "aberto_si-3.5",
+     "valor": 0.001315367961866596,
+     "rel": 0.12233546788810812,
+     "descricao": "salmoura de formacao com SI(CO2) = -3.5"
+    },
+    {
+     "eixo": "banco_pressao",
+     "nome": "aberto_pitzer_148.043atm",
+     "valor": 0.001170209566453355,
+     "rel": -0.0015206851862128445,
+     "descricao": "pitzer, 148.043 atm, SI -1"
+    },
+    {
+     "eixo": "banco_pressao",
+     "nome": "aberto_phreeqc.dat_150atm",
+     "valor": 0.001554756254666376,
+     "rel": 0.3265931200397614,
+     "descricao": "phreeqc.dat, 150 atm, SI -1"
+    },
+    {
+     "eixo": "banco_pressao",
+     "nome": "aberto_phreeqc.dat_148.043atm",
+     "valor": 0.0015524689606693793,
+     "rel": 0.3246414903416548,
+     "descricao": "phreeqc.dat, 148.043 atm, SI -1"
+    }
+   ],
+   "estendidas": [
+    {
+     "eixo": "definicao",
+     "nome": "absoluto_aberto_v_eq",
+     "valor": 0.0013465569300129142,
+     "rel": 0.14894740171366028,
+     "descricao": "Ca_eq inteiro, sem subtrair Ca_form (c_e absoluto, limite superior de V01: salmoura de NaCl puro, sem calcita previa)"
+    },
+    {
+     "eixo": "definicao",
+     "nome": "absoluto_fechado_v_b0",
+     "valor": 0.0013758489650147838,
+     "rel": 0.17394078057212492,
+     "descricao": "Ca fechado inteiro da coluna V06 na base v_b0 (valor que reproduz a frente C2 do PHREEQC, V06)"
+    }
+   ],
+   "banda": {
+    "min": 0.0011631609394553433,
+    "max": 0.001554756254666376,
+    "largura_rel": 0.3341280341787278,
+    "rel_min": -0.007534914138966342,
+    "rel_max": 0.3265931200397614,
+    "por_eixo": {
+     "base": {
+      "min": 0.0011719917970174425,
+      "max": 0.0012053915477464483,
+      "rel_min": 0.0,
+      "rel_max": 0.028498280290018663
+     },
+     "aberto_fechado": {
+      "min": 0.0011631609394553433,
+      "max": 0.001196309025930343,
+      "rel_min": -0.007534914138966342,
+      "rel_max": 0.020748634055958837
+     },
+     "SI_formacao": {
+      "min": 0.0011719917970174425,
+      "max": 0.001315367961866596,
+      "rel_min": 0.0,
+      "rel_max": 0.12233546788810812
+     },
+     "banco_pressao": {
+      "min": 0.001170209566453355,
+      "max": 0.001554756254666376,
+      "rel_min": -0.0015206851862128445,
+      "rel_max": 0.3265931200397614
+     }
+    }
+   },
+   "banda_estendida": {
+    "min": 0.0011631609394553433,
+    "max": 0.001554756254666376,
+    "largura_rel": 0.3341280341787278
+   },
+   "razao_declarado_fisico": 12.798724392246541
+  },
+  "desagregacao": {
+   "S3": {
+    "gamma": 0.042,
+    "phi_max_ratio": 1.05,
+    "fator_1_sobre_gamma": 23.809523809523807,
+    "mineral_dissolvido_por_vol_salmoura": 0.0011719917970174425,
+    "poro_criado_por_vol_salmoura": 0.027904566595653393,
+    "nao_dissolvido_por_vol_salmoura": 0.02673257479863595,
+    "D_max": 0.015000000000000013,
+    "n_carbonato": 0.002100000000000002,
+    "vf_v_RH": 0.35818910001111903,
+    "declarado": {
+     "c_e": 0.015,
+     "gamma": 0.042,
+     "poro_criado_por_vol_salmoura": 0.3571428571428571
+    }
+   },
+   "S3A": {
+    "gamma": 1.0,
+    "phi_max_ratio": 1.05,
+    "fator_1_sobre_gamma": 1.0,
+    "mineral_dissolvido_por_vol_salmoura": 0.0011719917970174425,
+    "poro_criado_por_vol_salmoura": 0.0011719917970174425,
+    "nao_dissolvido_por_vol_salmoura": 0.0,
+    "D_max": 0.015000000000000013,
+    "n_carbonato": 0.050000000000000044,
+    "vf_v_RH": 0.022902993529475064,
+    "declarado": {
+     "c_e": 0.015,
+     "gamma": 0.042,
+     "poro_criado_por_vol_salmoura": 0.3571428571428571
+    }
+   },
+   "S0": {
+    "gamma": 0.042,
+    "phi_max_ratio": 1.05,
+    "fator_1_sobre_gamma": 23.809523809523807,
+    "mineral_dissolvido_por_vol_salmoura": 0.015,
+    "poro_criado_por_vol_salmoura": 0.3571428571428571,
+    "nao_dissolvido_por_vol_salmoura": 0.3421428571428571,
+    "D_max": 0.015000000000000013,
+    "n_carbonato": 0.002100000000000002,
+    "vf_v_RH": 0.8771929824561403,
+    "declarado": {
+     "c_e": 0.015,
+     "gamma": 0.042,
+     "poro_criado_por_vol_salmoura": 0.3571428571428571
+    }
+   }
+  }
+ }
+}

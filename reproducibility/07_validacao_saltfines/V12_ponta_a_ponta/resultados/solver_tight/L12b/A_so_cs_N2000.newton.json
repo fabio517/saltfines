@@ -1,0 +1,31 @@
+{
+ "tag": "A_so_cs_N2000",
+ "nivel": "L12b",
+ "rtol": 1e-12,
+ "atol": 1e-12,
+ "tol_efetiva_snes": {
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "stol": 0.0,
+  "max_it": 40
+ },
+ "n_steps": 901,
+ "n_cuts": 0,
+ "solves": 901,
+ "fails": 0,
+ "its": 16857,
+ "its_fail": 0,
+ "its_max": 29,
+ "its_por_solve": 18.709211986681463,
+ "inv_salt0": 1.954021676779257,
+ "inv_fines0": 4.000000000000001,
+ "ident_salt_max_diff_rel": 4.2031105614903406e-16,
+ "ident_salt_soma_res_rel": -1.4095803429182276e-16,
+ "ident_salt_soma_drf_rel": -1.5027186129185435e-15,
+ "ident_salt_max_passo_rel": 5.211704813246973e-18,
+ "ident_fines_max_diff_rel": 6.47927136715122e-16,
+ "ident_fines_soma_res_rel": 3.9183472120181543e-16,
+ "ident_fines_soma_drf_rel": 2.0920604051671412e-16,
+ "ident_fines_max_passo_rel": 9.815021608458961e-17,
+ "tempo_total_s": 452.1
+}

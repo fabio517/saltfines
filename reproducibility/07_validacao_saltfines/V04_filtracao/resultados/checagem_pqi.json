@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "teste": "V04_filtracao",
+  "nome": "checagem_pqi",
+  "data": "2026-10-07T18:29:34",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "F3_bateria_copia.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/F3_bateria_copia.pqi  (CRLF: nao)"
+  },
+  "v04a_F3_N160.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04a_F3_N160.pqi  (CRLF: nao)"
+  },
+  "v04a_F3_N320.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04a_F3_N320.pqi  (CRLF: nao)"
+  },
+  "v04a_F3_N40.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04a_F3_N40.pqi  (CRLF: nao)"
+  },
+  "v04a_F3_N80.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04a_F3_N80.pqi  (CRLF: nao)"
+  },
+  "v04b_filtracao_amplificada_N160.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_filtracao_amplificada_N160.pqi  (CRLF: nao)"
+  },
+  "v04b_filtracao_amplificada_N320.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_filtracao_amplificada_N320.pqi  (CRLF: nao)"
+  },
+  "v04b_filtracao_amplificada_N40.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_filtracao_amplificada_N40.pqi  (CRLF: nao)"
+  },
+  "v04b_filtracao_amplificada_N80.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_filtracao_amplificada_N80.pqi  (CRLF: nao)"
+  },
+  "v04b_sens_tol1e-10_N160.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_sens_tol1e-10_N160.pqi  (CRLF: nao)"
+  },
+  "v04b_sens_tol1e-10_N40.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_sens_tol1e-10_N40.pqi  (CRLF: nao)"
+  },
+  "v04b_sens_tol1e-14_N160.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_sens_tol1e-14_N160.pqi  (CRLF: nao)"
+  },
+  "v04b_sens_tol1e-14_N40.pqi": {
+   "ok": true,
+   "texto": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V04_filtracao/pqi/v04b_sens_tol1e-14_N40.pqi  (CRLF: nao)"
+  }
+ }
+}

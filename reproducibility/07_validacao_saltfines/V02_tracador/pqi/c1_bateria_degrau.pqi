@@ -1,0 +1,485 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE C1 - Tracador conservativo (degrau): dispersao numerica do DG0 upwind implicito
+# ID: C1_degrau   Grupo G3 (transporte reativo 1D)
+# Objetivo: referencia para calibrar a comparacao FEM (DG0 upwind + Euler implicito)
+#   x PHREEQC. O TRANSPORT do PHREEQC faz adveccao exata (Cr = 1, sem dispersao
+#   numerica); o DG0 implicito tem dispersividade numerica alpha_num = dx(1+Cr)/2.
+# Cenario: BASE 60 C, 150 bar (148.04 atm), NaCl 2.0 mol/kgw; tracador Br 1e-3 mol/kgw
+# Banco: pitzer.dat (tracador conservativo: o banco nao altera o resultado)
+# Coluna: 50 celulas x 0.02 m = 1 m; v = 1e-4 m/s; -time_step = dx/v = 200 s
+# Simulacoes (uma janela de grafico cada):
+#   sim A: alpha = 0         (adveccao pura, frente abrupta)
+#   sim B: alpha = 0.015 m   (= alpha_num do DG0 implicito com Cr = 0.5)
+#   sim C: alpha = 0.020 m   (Cr = 1)
+#   sim D: alpha = 0.030 m   (Cr = 2)
+# Resultado esperado (rodado): C/C0 no efluente em 1 VP = 0.500 (alpha=0) e
+#   0.534 / 0.539 / 0.548 (alpha = 0.015 / 0.020 / 0.030 m; termo exp(Pe) do
+#   Ogata-Banks); |PHREEQC - Ogata-Banks| < 0.006. O DG0 implicito da 0.519-0.522.
+# Como comparar com o FEM: rode o FEM com alpha_fis = 0, dx = 0.02 m e Cr = 0.5/1/2;
+#   compare com as sim B/C/D (mesmo 2o momento) e com a sim A (erro de dispersao
+#   numerica). Tempo do efluente do PHREEQC = (STEP_NO + 0.5)*dt (valor centrado na
+#   celula); o efluente do FEM e c_N^n em t = (n - 0.5)*dt_FEM (fluxo do passo n).
+#   Detalhes em LEIAME.md e C1_compara.py (momentos, erros L2 e maximo).
+# Colunas do SELECTED_OUTPUT: sim, alpha_m, shift, cell, x_m, t_s, VP (efluente),
+#   C_C0 (PHREEQC), C_C0_analit (Ogata-Banks, concentracao de fluxo em x = 1 m)
+SOLUTION 100 influente com tracador (Br)
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ Br 0.001
+SOLUTION 101 salmoura de fundo (sem tracador)
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+END
+PRINT
+ -reset false
+ -user_print true
+END
+# ---------------- sim A: alpha = 0.000 m
+COPY solution 101 1-50
+COPY solution 100 0
+END
+SELECTED_OUTPUT 1
+ -file C1_tracador_degrau.xls
+ -reset false
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP C_C0 C_C0_analit
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0000
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, pv, TOT("Br") / 0.001, y
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+USER_GRAPH 1 C1 degrau, alpha = 0.000 m
+ -headings PHREEQC Ogata-Banks
+ -chart_title "C1 degrau: efluente em x = 1 m, alpha = 0.000 m"
+ -axis_titles "Volumes porosos (VP)" "C/C0 no efluente"
+ -axis_scale x_axis 0 2
+ -axis_scale y_axis 0 1.1
+ -initial_solutions false
+ -plot_concentration_vs t
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0000
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PLOT_XY pv, TOT("Br") / 0.001, color = Blue, symbol = Circle, symbol_size = 4, line_width = 0
+ 95 PLOT_XY pv, y, color = Red, symbol = None, line_width = 2
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*0.02
+ -time_step 200   # s = dx/v
+ -dispersivities 50*0.0000
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 50
+ -print_frequency 1
+END
+# ---------------- sim B: alpha = 0.015 m (FEM Cr = 0.5)
+COPY solution 101 1-50
+COPY solution 100 0
+END
+USER_GRAPH 1
+ -detach
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP C_C0 C_C0_analit
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0150
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, pv, TOT("Br") / 0.001, y
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+USER_GRAPH 2 C1 degrau, alpha = 0.015 m (FEM Cr = 0.5)
+ -headings PHREEQC Ogata-Banks
+ -chart_title "C1 degrau: efluente em x = 1 m, alpha = 0.015 m (FEM Cr = 0.5)"
+ -axis_titles "Volumes porosos (VP)" "C/C0 no efluente"
+ -axis_scale x_axis 0 2
+ -axis_scale y_axis 0 1.1
+ -initial_solutions false
+ -plot_concentration_vs t
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0150
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PLOT_XY pv, TOT("Br") / 0.001, color = Blue, symbol = Circle, symbol_size = 4, line_width = 0
+ 95 PLOT_XY pv, y, color = Red, symbol = None, line_width = 2
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*0.02
+ -time_step 200   # s = dx/v
+ -dispersivities 50*0.0150
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 50
+ -print_frequency 1
+END
+# ---------------- sim C: alpha = 0.020 m (FEM Cr = 1)
+COPY solution 101 1-50
+COPY solution 100 0
+END
+USER_GRAPH 2
+ -detach
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP C_C0 C_C0_analit
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0200
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, pv, TOT("Br") / 0.001, y
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+USER_GRAPH 3 C1 degrau, alpha = 0.020 m (FEM Cr = 1)
+ -headings PHREEQC Ogata-Banks
+ -chart_title "C1 degrau: efluente em x = 1 m, alpha = 0.020 m (FEM Cr = 1)"
+ -axis_titles "Volumes porosos (VP)" "C/C0 no efluente"
+ -axis_scale x_axis 0 2
+ -axis_scale y_axis 0 1.1
+ -initial_solutions false
+ -plot_concentration_vs t
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0200
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PLOT_XY pv, TOT("Br") / 0.001, color = Blue, symbol = Circle, symbol_size = 4, line_width = 0
+ 95 PLOT_XY pv, y, color = Red, symbol = None, line_width = 2
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*0.02
+ -time_step 200   # s = dx/v
+ -dispersivities 50*0.0200
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 50
+ -print_frequency 1
+END
+# ---------------- sim D: alpha = 0.030 m (FEM Cr = 2)
+COPY solution 101 1-50
+COPY solution 100 0
+END
+USER_GRAPH 3
+ -detach
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP C_C0 C_C0_analit
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0300
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, pv, TOT("Br") / 0.001, y
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+USER_GRAPH 4 C1 degrau, alpha = 0.030 m (FEM Cr = 2)
+ -headings PHREEQC Ogata-Banks
+ -chart_title "C1 degrau: efluente em x = 1 m, alpha = 0.030 m (FEM Cr = 2)"
+ -axis_titles "Volumes porosos (VP)" "C/C0 no efluente"
+ -axis_scale x_axis 0 2
+ -axis_scale y_axis 0 1.1
+ -initial_solutions false
+ -plot_concentration_vs t
+ -start
+ 10 pv = (TOTAL_TIME / 200 + 0.5) / 50
+ 20 alpha = 0.0300
+ 30 tt = pv
+ 40 GOSUB 1000
+ 50 y = ob
+ 90 PLOT_XY pv, TOT("Br") / 0.001, color = Blue, symbol = Circle, symbol_size = 4, line_width = 0
+ 95 PLOT_XY pv, y, color = Red, symbol = None, line_width = 2
+ 100 END
+ 1000 REM ob = Ogata-Banks em x = L = 1 m para tt volumes porosos
+ 1010 ob = 0
+ 1020 IF tt <= 0 THEN RETURN
+ 1030 IF alpha > 0 THEN GOTO 1070
+ 1040 IF tt > 1 THEN ob = 1
+ 1050 IF tt = 1 THEN ob = 0.5
+ 1060 RETURN
+ 1070 Pec = 1.0 / alpha
+ 1080 z = (1 - tt) / SQRT(4 * tt / Pec)
+ 1090 PA = 0
+ 1100 GOSUB 2000
+ 1110 e1 = e_erfc
+ 1120 z = (1 + tt) / SQRT(4 * tt / Pec)
+ 1130 PA = Pec
+ 1140 GOSUB 2000
+ 1150 ob = 0.5 * (e1 + e_erfc)
+ 1160 RETURN
+ 2000 REM e_erfc = EXP(PA) * ERFC(z)
+ 2010 a1 = 0.254829592
+ 2020 a2 = -0.284496736
+ 2030 a3 = 1.421413741
+ 2040 a4 = -1.453152027
+ 2050 a5 = 1.061405429
+ 2060 a6 = 0.3275911
+ 2070 sgz = SGN(z)
+ 2080 z = ABS(z)
+ 2090 b = 1 / (1 + a6 * z)
+ 2100 e_erfc = b * (a1 + b * (a2 + b * (a3 + b * (a4 + b * a5)))) * EXP(PA - z * z)
+ 2110 IF sgz = -1 THEN e_erfc = 2 * EXP(PA) - e_erfc
+ 2120 RETURN
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*0.02
+ -time_step 200   # s = dx/v
+ -dispersivities 50*0.0300
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 50
+ -print_frequency 1
+END

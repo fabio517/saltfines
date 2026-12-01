@@ -1,0 +1,242 @@
+# V01 ancoras termodinamicas, NaCl, 35 C, 98.6923 atm, pitzer.dat
+# Gerado por V01_ancoras/gera_pqi.py (nao editar a mao)
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+SELECTED_OUTPUT 1
+ -file termo_TP_T35C_P100bar.sel
+ -reset false
+ -simulation true
+ -state true
+ -solution true
+ -step true
+ -high_precision true
+USER_PUNCH 1
+ -headings mu aw rho vol mw na cl ca mg c4 ph alk si_hal si_cal si_dol si_co2 gas_p gas_vm n_co2g n_h2og phi_co2 hal d_hal
+ 10 PUNCH MU, ACT("H2O"), RHO, SOLN_VOL, TOT("water"), TOT("Na"), TOT("Cl"), TOT("Ca"), TOT("Mg")
+ 20 PUNCH TOT("C(4)"), -LA("H+"), ALK, SI("Halite"), SI("Calcite"), SI("Dolomite"), SI("CO2(g)")
+ 30 PUNCH GAS_P, GAS_VM, GAS("CO2(g)"), GAS("H2O(g)"), PR_PHI("CO2(g)"), EQUI("Halite"), EQUI_DELTA("Halite")
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+EQUILIBRIUM_PHASES 1
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+EQUILIBRIUM_PHASES 1
+ Halite 0 10
+SAVE solution 10
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+EQUILIBRIUM_PHASES 1
+ Halite 0 10
+ CO2(g) 1.994283 50
+END
+USE solution 10
+EQUILIBRIUM_PHASES 1
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 98.6923
+ -volume 2
+ -temperature 35
+ CO2(g) 98.6923
+ H2O(g) 0
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 98.6923
+ -volume 2
+ -temperature 35
+ CO2(g) 98.6923
+ H2O(g) 0
+END
+USE solution 10
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 98.6923
+ -volume 2
+ -temperature 35
+ CO2(g) 98.6923
+ H2O(g) 0
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+GAS_PHASE 1
+ -fixed_pressure
+ -pressure 98.6923
+ -volume 2
+ -temperature 35
+ CO2(g) 98.6923
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) -1.00 10
+SAVE solution 20
+END
+USE solution 20
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) -1.00 10
+SAVE solution 30
+END
+USE solution 30
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) -2.00 10
+SAVE solution 21
+END
+USE solution 21
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) -2.00 10
+SAVE solution 31
+END
+USE solution 31
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) -3.50 10
+SAVE solution 22
+END
+USE solution 22
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) -3.50 10
+SAVE solution 32
+END
+USE solution 32
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) 1.994283 50
+END
+USE solution 10
+EQUILIBRIUM_PHASES 1
+ Calcite 0 10
+ CO2(g) 1.994283 50
+END
+SOLUTION 1
+ units mol/kgw
+ temp 35
+ pressure 98.6923
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) 1.994283 50
+END
+USE solution 10
+EQUILIBRIUM_PHASES 1
+ Dolomite 0 10
+ CO2(g) 1.994283 50
+END

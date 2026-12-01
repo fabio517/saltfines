@@ -1,0 +1,514 @@
+{
+ "bacci": {
+  "colunas_de_porcentagem": {
+   "KC_n3_beta_0": {
+    "modelo": [
+     0.849497893925892,
+     0.5885312540123685,
+     0.4746385208168782,
+     0.30307990258155104
+    ],
+    "rms": 0.1639257626658709
+   },
+   "KC_n3_beta_1000": {
+    "modelo": [
+     0.07654699600061385,
+     0.018113971116825323,
+     0.010740352588447482,
+     0.004544490719111024
+    ],
+    "rms": 0.40223196212795775
+   },
+   "KC_n3_beta_9.445": {
+    "modelo": [
+     0.7755326615079431,
+     0.45361358324205675,
+     0.3371129774302489,
+     0.18703314851928057
+    ],
+    "rms": 0.05472140022200079
+   },
+   "KC_n3_mais_beta": {
+    "beta_s": 15.139292615165857,
+    "beta_s_por_ciclo": [
+     22.39914939556282,
+     14.70020971198395,
+     10.11741484532128,
+     18.331343330946
+    ],
+    "parametros": 1,
+    "rms": 0.03178174744360082
+   },
+   "KC_n_livre": {
+    "n": 5.394655855137606,
+    "parametros": 1,
+    "rms": 0.041226685146841274
+   },
+   "agrupado_sem_KC": {
+    "B": 51.19568301193443,
+    "B_por_ciclo": [
+     43.91264312442626,
+     47.1795960965245,
+     46.94265039966626,
+     95.48733497505128
+    ],
+    "parametros": 1,
+    "rms": 0.05067564559701962
+   },
+   "lei_de_potencia": {
+    "expoente": 5.913631184724297,
+    "parametros": 1,
+    "rms": 0.04214557402953774
+   },
+   "verma_pruess": {
+    "Gamma": 0.0025428588361581595,
+    "parametros": 2,
+    "phi_r": 0.5832422349843281,
+    "rms": 0.06330947989959189
+   },
+   "verma_pruess_PM2009": {
+    "Gamma": 0.8,
+    "modelo": [
+     0.311227736101835,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parametros": 0,
+    "phi_r": 0.9,
+    "rms": 0.32994204891782547
+   }
+  },
+  "k_k0": [
+   0.6928000000000001,
+   0.4023,
+   0.33030000000000004,
+   0.13749999999999996
+  ],
+  "peysson_moliere_agrupado": [
+   161.8122977346278,
+   97.08737864077669
+  ],
+  "phi0": 0.2259,
+  "previsao_em_serie_para_Rostami": {
+   "KC_n3": {
+    "desvios_abaixo_do_medido": -0.8147361174086818,
+    "ent": 0.7702190977190205,
+    "sai": 0.8572675182261279,
+    "serie": 0.8127236646607986
+   },
+   "KC_n3_mais_beta": {
+    "desvios_abaixo_do_medido": 2.44506554272927,
+    "ent": 0.6074448479080492,
+    "sai": 0.7406527479765531,
+    "serie": 0.6694584777588393
+   },
+   "KC_n_livre": {
+    "desvios_abaixo_do_medido": 1.5572883651869056,
+    "ent": 0.6492811581204686,
+    "sai": 0.7750028106584981,
+    "serie": 0.7084754415278921
+   },
+   "agrupado_sem_KC": {
+    "desvios_abaixo_do_medido": 4.399996347721644,
+    "ent": 0.5246139447880932,
+    "sai": 0.6525561818773444,
+    "serie": 0.5835411256136238
+   },
+   "lei_de_potencia": {
+    "desvios_abaixo_do_medido": 1.427179990330429,
+    "ent": 0.6558551660164296,
+    "sai": 0.7794765406978311,
+    "serie": 0.7141935810298318
+   },
+   "verma_pruess": {
+    "desvios_abaixo_do_medido": 0.5735054207028176,
+    "ent": 0.6969053651318825,
+    "sai": 0.8118249897334446,
+    "serie": 0.7517117675706576
+   },
+   "verma_pruess_PM2009": {
+    "desvios_abaixo_do_medido": 14.093607800572524,
+    "ent": 0.09936330136289612,
+    "sai": 0.35085819862663514,
+    "serie": 0.1575161089600389
+   }
+  },
+  "previsao_para_o_composto_de_Rostami": {
+   "sigma_medido": {
+    "KC_n3_mais_beta": 0.6699854686461866,
+    "KC_n_livre": 0.7092277954004954,
+    "agrupado_sem_KC": 0.5816322806972251,
+    "lei_de_potencia": 0.7148435867161966,
+    "medido": 0.7769167861124295,
+    "verma_pruess": 0.7527052999060904,
+    "verma_pruess_PM2009": 0.2049921142859041
+   },
+   "sigma_modelo": {
+    "KC_n3_mais_beta": 0.7363464906760345,
+    "KC_n_livre": 0.7719037103517724,
+    "agrupado_sem_KC": 0.6471454386556497,
+    "lei_de_potencia": 0.7767021773416468,
+    "medido": 0.7769167861124295,
+    "verma_pruess": 0.8093281184540092,
+    "verma_pruess_PM2009": 0.3440517333075414
+   }
+  },
+  "sigma_s": [
+   0.010097729999999997,
+   0.03149046,
+   0.043192079999999994,
+   0.06569172
+  ],
+  "valores_absolutos_da_tabela": {
+   "KC_n3_beta_0": {
+    "modelo": [
+     0.849466169017823,
+     0.5884306808729584,
+     0.4745676021038481,
+     0.24829095764714895
+    ],
+    "rms": 0.15879633892049977
+   },
+   "KC_n3_beta_1000": {
+    "modelo": [
+     0.07652848369529938,
+     0.018105559411475656,
+     0.01073682357701014,
+     0.003271290614586943
+    ],
+    "rms": 0.39726070871794944
+   },
+   "KC_n3_beta_9.445": {
+    "modelo": [
+     0.7754885198798683,
+     0.4535045703287629,
+     0.3370447000173727,
+     0.14541764787332098
+    ],
+    "rms": 0.055406169943636105
+   },
+   "KC_n3_mais_beta": {
+    "beta_s": 15.282355392301264,
+    "beta_s_por_ciclo": [
+     22.38922087030739,
+     17.352967580347677,
+     10.10714750295376,
+     10.752076294808267
+    ],
+    "parametros": 1,
+    "rms": 0.03387026206511854
+   },
+   "KC_n_livre": {
+    "n": 5.38366586492016,
+    "parametros": 1,
+    "rms": 0.04863791173158797
+   },
+   "agrupado_sem_KC": {
+    "B": 51.27445743193822,
+    "B_por_ciclo": [
+     43.902349418615366,
+     51.69455169455174,
+     46.92679060383342,
+     83.72534095304644
+    ],
+    "parametros": 1,
+    "rms": 0.039687404746842535
+   },
+   "k_k0": [
+    0.6928020565552698,
+    0.38046272493573263,
+    0.33033419023136246,
+    0.13753213367609254
+   ],
+   "lei_de_potencia": {
+    "expoente": 5.907491206442008,
+    "parametros": 1,
+    "rms": 0.04995221780664608
+   },
+   "sigma_s": [
+    0.010099999999999998,
+    0.03149999999999997,
+    0.04319999999999999,
+    0.0749
+   ],
+   "verma_pruess": {
+    "Gamma": 0.0021956385075808196,
+    "parametros": 2,
+    "phi_r": 0.5814039657737463,
+    "rms": 0.07951912839275091
+   },
+   "verma_pruess_PM2009": {
+    "Gamma": 0.8,
+    "modelo": [
+     0.3111155764934956,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "parametros": 0,
+    "phi_r": 0.9,
+    "rms": 0.32344714373324535
+   }
+  }
+ },
+ "rostami": {
+  "beta_s_por_n": {
+   "2.0": 13.956721095714535,
+   "3.0": 9.445039518784661,
+   "4.0": 5.122124092566881,
+   "5.0": 0.9800799517748506
+  },
+  "beta_s_publicado": 9.445039518784661,
+  "coeficiente_agrupado": {
+   "comp_sigma_medido": 20.43694910631386,
+   "comp_sigma_modelo": 26.96074492363958,
+   "ent_sigma_medido": 26.186589643595806,
+   "sai_sigma_medido": 11.706042782505842
+  },
+  "desvios": {
+   "composto_abs_correlacionado": 0.043949050230220596,
+   "composto_abs_independente": 0.031151293403094384,
+   "composto_rel_correlacionado": 0.0565685424949238,
+   "composto_rel_independente": 0.04009604884323661,
+   "plugue_rel": 0.0565685424949238
+  },
+  "dois_plugues_sigma_modelo": {
+   "beta_s": 8.931700357573256,
+   "chi2_em_beta_publicado": 11.215901743099952,
+   "chi2_min": 11.200411341741965,
+   "gl": 1,
+   "intervalo_95_perfil": [
+    1.1763970075664878,
+    17.319500404184808
+   ],
+   "k_ent": 0.7815141492520234,
+   "k_sai": 0.7801199104840121,
+   "p": 0.0008177920165348684,
+   "p_em_beta_publicado_2gl": 0.0036685790506444382,
+   "residuo_ent_dp": 2.286563131301126,
+   "residuo_sai_dp": -2.4469431521133345
+  },
+  "envelope_estrutural": [
+   3.2594689374547756,
+   16.643220943417738
+  ],
+  "escala_linear": {
+   "residuo_ent_dp": 2.441031424577008,
+   "residuo_sai_dp": -2.285141067334623,
+   "z_nulo_correlacionado": 1.7782867463387004,
+   "z_nulo_independente": 2.5088529239306556
+  },
+  "estimativas_estruturais": {
+   "S_wr_0418": 13.010848690565295,
+   "S_wr_0544": 6.742045324201189,
+   "central": 9.445039518784661,
+   "dois_plugues": 8.931700357573256,
+   "dphi_medido_composto": 3.2594689374547756,
+   "n_2": 13.956721095714535,
+   "n_4": 5.122124092566876,
+   "referencia_limpa": 6.49565473389129,
+   "so_NaCl": 16.643220943417738
+  },
+  "fechamento_direto_sigma_medido": {
+   "ajuste_conjunto_beta_s": 4.135422762314864,
+   "beta_s_implicito": {
+    "comp": 3.2594689374547756,
+    "ent": 7.18743956734728,
+    "sai": -3.6890668492338974
+   },
+   "chi2_min": 2.8157134675992115,
+   "p_1gl": 0.09334538489712996,
+   "sigma_s_medido": {
+    "comp": 0.014050000000000012,
+    "ent": 0.017699999999999997,
+    "sai": 0.01039999999999999
+   },
+   "so_KC": {
+    "comp": 0.8124961087574849,
+    "ent": 0.7702190977190205,
+    "sai": 0.8572675182261279
+   }
+  },
+  "incerteza_do_porosimetro": {
+   "conjunto_linear": {
+    "beta": 2.052528066892527,
+    "chi2": 1.5430174626386541,
+    "dp": 4.371166358914914,
+    "p_1gl": 0.21416922015591455,
+    "z_de_zero": 0.46956073010271815
+   },
+   "ent": {
+    "beta_mediana": 7.184014786665362,
+    "beta_p16": 2.20321080025123,
+    "beta_p2_5": -1.3654399836640907,
+    "beta_p84": 14.49396224076615,
+    "beta_p97_5": 25.872572469548395,
+    "dp_da_perda_de_porosidade": 0.0035132213084888963,
+    "dp_relativo_da_perda": 0.19851023700845344,
+    "fracao_descartada": 6.249999999996536e-05,
+    "linear": {
+     "beta": 7.18743956734728,
+     "dp": 6.016248565686068,
+     "dp_da_perda_de_porosidade": 0.0035130153714437408,
+     "dp_so_permeabilidade": 3.6025458394164964,
+     "dp_so_porosidade": 4.81839291455383
+    },
+    "prob_beta_negativo": 0.05937871116944809
+   },
+   "sai": {
+    "beta_mediana": -3.791040571580052,
+    "beta_p16": -8.956185423847856,
+    "beta_p2_5": -13.319092119848031,
+    "beta_p84": 4.3407729179117025,
+    "beta_p97_5": 19.89903230981607,
+    "dp_da_perda_de_porosidade": 0.0034933633432849727,
+    "dp_relativo_da_perda": 0.33606041729415587,
+    "fracao_descartada": 0.01298750000000004,
+    "linear": {
+     "beta": -3.6890668492338974,
+     "dp": 6.361734846382262,
+     "dp_da_perda_de_porosidade": 0.0034924676090122876,
+     "dp_so_permeabilidade": 5.230597806093901,
+     "dp_so_porosidade": 3.6211209378533615
+    },
+    "prob_beta_negativo": 0.703866465723585
+   }
+  },
+  "medidas_do_sal": {
+   "dano_por_unidade_de_massa_ent_sobre_sai": 2.713373476978138,
+   "ent": {
+    "Sw_controle": 0.4179,
+    "beta_s_ref_inicial": {
+     "ganho_de_massa_como_halita": 48.66438098100508,
+     "ganho_de_volume_de_solidos": 31.1345433304633,
+     "massa_removida_na_limpeza_como_halita": 13.599136054473938,
+     "perda_de_porosidade": 7.18743956734728,
+     "perda_de_volume_de_poros": 3.965541547442793,
+     "poros_devolvidos_pela_limpeza": 16.390448934347607,
+     "solidos_removidos_na_limpeza": 11.704823618532446
+    },
+    "beta_s_ref_limpo": {
+     "ganho_de_massa_como_halita": 38.326253006574206,
+     "ganho_de_volume_de_solidos": 23.662665203547217,
+     "massa_removida_na_limpeza_como_halita": 9.03260116058152,
+     "perda_de_porosidade": 3.7089537216429105,
+     "perda_de_volume_de_poros": 1.0461164867326942,
+     "poros_devolvidos_pela_limpeza": 11.356462892389779,
+     "solidos_removidos_na_limpeza": 7.4573242229048615
+    },
+    "densidade_do_removido": 2.0341880341880025,
+    "massa_ganha_g": 1.1400000000000148,
+    "massa_removida_g": 2.3799999999999955,
+    "perda_de_k": 0.31670775649535365,
+    "sigma_s": {
+     "ganho_de_massa_como_halita": 0.006728327261116434,
+     "ganho_de_volume_de_solidos": 0.009072323025811499,
+     "massa_removida_na_limpeza_como_halita": 0.014046858667944627,
+     "perda_de_porosidade": 0.017699999999999997,
+     "perda_de_volume_de_poros": 0.02044467160746232,
+     "poros_devolvidos_pela_limpeza": 0.012905698952210599,
+     "solidos_removidos_na_limpeza": 0.014950166112957013
+    },
+    "variacao_do_volume_total": -0.8900000000000006
+   },
+   "faixa_beta_ent": [
+    3.965541547442793,
+    48.66438098100508
+   ],
+   "faixa_beta_sai": [
+    -4.764009080072356,
+    4.842934605708117
+   ],
+   "faixa_sigma_ent": [
+    0.006728327261116434,
+    0.02044467160746232
+   ],
+   "faixa_sigma_sai": [
+    0.00589746314502809,
+    0.011563478679836195
+   ],
+   "razao_ent_sobre_sai": {
+    "ganho_de_massa_como_halita": 1.1408850035440767,
+    "ganho_de_volume_de_solidos": 1.344971888576532,
+    "massa_removida_na_limpeza_como_halita": 1.3501382338591583,
+    "perda_de_porosidade": 1.7019230769230782,
+    "perda_de_volume_de_poros": 1.7680381633870004,
+    "poros_devolvidos_pela_limpeza": 1.3562419329272408,
+    "solidos_removidos_na_limpeza": 1.3790697674418704
+   },
+   "sai": {
+    "Sw_controle": 0.544,
+    "beta_s_ref_inicial": {
+     "ganho_de_massa_como_halita": 4.842934605708117,
+     "ganho_de_volume_de_solidos": 2.3252307209418843,
+     "massa_removida_na_limpeza_como_halita": -3.6932281842962826,
+     "perda_de_porosidade": -3.6890668492338974,
+     "perda_de_volume_de_poros": -4.764009080072356,
+     "poros_devolvidos_pela_limpeza": -2.680009262499672,
+     "solidos_removidos_na_limpeza": -4.125946721644081
+    },
+    "beta_s_ref_limpo": {
+     "ganho_de_massa_como_halita": 3.713071777848051,
+     "ganho_de_volume_de_solidos": 1.3468262432462077,
+     "massa_removida_na_limpeza_como_halita": -4.301703805109179,
+     "perda_de_porosidade": -4.297805321561457,
+     "perda_de_volume_de_poros": -5.304255787269846,
+     "poros_devolvidos_pela_limpeza": -3.3520628971137323,
+     "solidos_removidos_na_limpeza": -4.706999151711703
+    },
+    "densidade_do_removido": 2.0777777777777695,
+    "massa_ganha_g": 1.0600000000000023,
+    "massa_removida_g": 1.8700000000000045,
+    "perda_de_k": 0.10853008377760853,
+    "sigma_s": {
+     "ganho_de_massa_como_halita": 0.00589746314502809,
+     "ganho_de_volume_de_solidos": 0.006745362563237887,
+     "massa_removida_na_limpeza_como_halita": 0.010404015170945783,
+     "perda_de_porosidade": 0.01039999999999999,
+     "perda_de_volume_de_poros": 0.011563478679836195,
+     "poros_devolvidos_pela_limpeza": 0.009515779330281892,
+     "solidos_removidos_na_limpeza": 0.01084076126234649
+    },
+    "variacao_do_volume_total": -0.3999999999999915
+   },
+   "sal_in_situ_sai_sobre_ent_pelo_controle": 1.3017468293850205
+  },
+  "medido": {
+   "k_comp": 0.7769167861124295,
+   "k_comp_ref_limpo": 0.7997426446123522,
+   "k_comp_tabela_aritmetica": 0.7871983277380123,
+   "k_ent": 0.6832922435046463,
+   "k_ent_ref_limpo": 0.7201199200532978,
+   "k_limpo_sobre_inicial_ent": 0.9488589670649219,
+   "k_limpo_sobre_inicial_sai": 0.9936532114749936,
+   "k_sai": 0.8914699162223915,
+   "k_sai_ref_limpo": 0.8971640265712826
+  },
+  "n_que_zera_beta_s": 5.243004531553754,
+  "nulo_composto_correlacionado": {
+   "p_bilateral": 0.09018498445806555,
+   "p_unilateral": 0.04509249222903278,
+   "z": 1.6944227239799312
+  },
+  "nulo_composto_independente": {
+   "p_bilateral": 0.016823827525283885,
+   "p_unilateral": 0.008411913762641943,
+   "z": 2.3905353926660386
+  },
+  "referencia_estado_limpo": {
+   "beta_s_composto": 6.49565473389129,
+   "z_nulo_correlacionado": 1.182535159804932
+  },
+  "sigma_s_modelo": {
+   "comp": 0.010650267110829796,
+   "ent": 0.010610350379364905,
+   "sai": 0.010687858595801588
+  },
+  "so_kozeny_carman": {
+   "k_comp": 0.8550707996510046,
+   "k_ent": 0.8555800257438361,
+   "k_sai": 0.8545917911309241
+  }
+ }
+}

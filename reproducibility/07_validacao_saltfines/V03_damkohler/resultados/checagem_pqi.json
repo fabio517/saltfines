@@ -1,0 +1,45 @@
+{
+ "meta": {
+  "teste": "V03_damkohler",
+  "nome": "checagem_pqi",
+  "data": "2026-10-07T18:46:49",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "C3_taxa_linear_bateria.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/pqi/C3_taxa_linear_bateria.pqi  (CRLF: nao)"
+  },
+  "c3_N050.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/pqi/c3_N050.pqi  (CRLF: nao)"
+  },
+  "c3_N100.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/pqi/c3_N100.pqi  (CRLF: nao)"
+  },
+  "c3_N200.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/pqi/c3_N200.pqi  (CRLF: nao)"
+  },
+  "c3_N400.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V03_damkohler/pqi/c3_N400.pqi  (CRLF: nao)"
+  }
+ }
+}

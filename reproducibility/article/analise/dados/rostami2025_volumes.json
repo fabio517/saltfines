@@ -1,0 +1,11 @@
+{
+ "referencia": "Rostami, Al-Masri, Mohammadkhani & Olsen (2025), Energy Fuels 39(9), 4395-4411, doi:10.1021/acs.energyfuels.4c06131",
+ "fonte": "Tabelas 5 (apos o ensaio, com o sal) e 7 (apos a limpeza), p. 4401; Tabela 9 (controle com CO2 umido), p. 4403",
+ "unidades": "volumes em mL, massas em g, porosidade em %, permeabilidade em mD, saturacao em %",
+ "entrada_C10": {"Vb_pre": 78.26, "Vb_pos": 77.37, "Vb_limpo": 77.21, "Vp_pre": 20.12, "Vp_pos": 18.52, "Vp_limpo": 19.53,
+                 "m_pre": 154.51, "m_pos": 155.65, "m_limpo": 153.27, "phi_pre": 25.71, "phi_pos": 23.94, "phi_limpo": 25.26,
+                 "k_pre": 158.19, "k_pos": 108.09, "k_limpo": 150.1, "Sw_controle": 41.79},
+ "saida_C13":   {"Vb_pre": 83.02, "Vb_pos": 82.62, "Vb_limpo": 82.51, "Vp_pre": 20.93, "Vp_pos": 19.97, "Vp_limpo": 20.76,
+                 "m_pre": 164.85, "m_pos": 165.91, "m_limpo": 164.04, "phi_pre": 25.21, "phi_pos": 24.17, "phi_limpo": 25.16,
+                 "k_pre": 157.56, "k_pos": 140.46, "k_limpo": 156.56, "Sw_controle": 54.40}
+}

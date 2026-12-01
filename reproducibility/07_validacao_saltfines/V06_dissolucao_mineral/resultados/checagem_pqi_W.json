@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "teste": "V06_dissolucao_mineral",
+  "nome": "checagem_pqi_W",
+  "data": "2026-10-09T12:17:17",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/roda_phreeqc_W.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "v06_W_N050_a0.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N050_a0.pqi  (CRLF: nao)"
+  },
+  "v06_W_N050_adx.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N050_adx.pqi  (CRLF: nao)"
+  },
+  "v06_W_N100_a0.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N100_a0.pqi  (CRLF: nao)"
+  },
+  "v06_W_N100_adx.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N100_adx.pqi  (CRLF: nao)"
+  },
+  "v06_W_N200_a0.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N200_a0.pqi  (CRLF: nao)"
+  },
+  "v06_W_N200_adx.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N200_adx.pqi  (CRLF: nao)"
+  },
+  "v06_W_N050_form_a0.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N050_form_a0.pqi  (CRLF: nao)"
+  },
+  "v06_W_N100_form_a0.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N100_form_a0.pqi  (CRLF: nao)"
+  },
+  "v06_W_N200_form_a0.pqi": {
+   "ok": true,
+   "saida": "[OK] /home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V06_dissolucao_mineral/pqi/v06_W_N200_form_a0.pqi  (CRLF: nao)"
+  }
+ }
+}

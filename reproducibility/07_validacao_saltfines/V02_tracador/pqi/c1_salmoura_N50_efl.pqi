@@ -1,0 +1,134 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE V02 - tracador conservativo (degrau), portador da salmoura
+# Gerado por V02_tracador/gera_c1.py (nao editar a mao).
+# Numeros de SOLUTION 1000/1001 (a bateria usa 100/101 com 50 celulas: com N >= 100 o COPY 1-N
+# sobrescreveria a solucao 100).
+# Copia parametrizada de 03_transporte_reativo_1D/C1_tracador_degrau.pqi (bateria).
+# Cenario: 50 C, 150 atm, NaCl 2.5568 mol/kgw; tracador Br 0.001 mol/kgw; pitzer.dat.
+# Coluna: 50 celulas de dx = 2 (unidades do modelo, L = 100), v = 3.33333333333, -time_step = dx/v = 0.6
+# Portador: salmoura, psi_l = 1 (v_l = u/phi0). Simulacoes A-D: alpha = 0 e alpha_num = dx (1 + Cr)/2 para Cr = 0.5, 1, 2
+# Modo efl: celula N a cada shift (efluente)
+# Colunas: sim, alpha, shift, cell, x, t, c (= Br/Br_influente)
+SOLUTION 1000 influente com tracador (Br)
+ units mol/kgw
+ temp 50
+ pressure 150
+ pH 7 charge
+ Na 2.5568
+ Cl 2.5568
+ Br 0.001
+SOLUTION 1001 salmoura de fundo (sem tracador)
+ units mol/kgw
+ temp 50
+ pressure 150
+ pH 7 charge
+ Na 2.5568
+ Cl 2.5568
+END
+PRINT
+ -reset false
+END
+# ---------------- sim A: alpha = 0
+COPY solution 1001 1-50
+COPY solution 1000 0
+END
+SELECTED_OUTPUT 1
+ -file c1_salmoura_N50_efl.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings sim alpha shift cell x t c
+ -start
+ 10 alpha = 0
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOT("Br") / 0.001
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*2
+ -time_step 0.6
+ -dispersivities 50*0
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 1
+ -print_frequency 500
+END
+# ---------------- sim B: alpha = 1.5
+COPY solution 1001 1-50
+COPY solution 1000 0
+END
+USER_PUNCH 1
+ -headings sim alpha shift cell x t c
+ -start
+ 10 alpha = 1.5
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOT("Br") / 0.001
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*2
+ -time_step 0.6
+ -dispersivities 50*1.5
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 1
+ -print_frequency 500
+END
+# ---------------- sim C: alpha = 2
+COPY solution 1001 1-50
+COPY solution 1000 0
+END
+USER_PUNCH 1
+ -headings sim alpha shift cell x t c
+ -start
+ 10 alpha = 2
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOT("Br") / 0.001
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*2
+ -time_step 0.6
+ -dispersivities 50*2
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 1
+ -print_frequency 500
+END
+# ---------------- sim D: alpha = 3
+COPY solution 1001 1-50
+COPY solution 1000 0
+END
+USER_PUNCH 1
+ -headings sim alpha shift cell x t c
+ -start
+ 10 alpha = 3
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOT("Br") / 0.001
+ -end
+TRANSPORT
+ -shifts 100
+ -initial_time 0
+ -cells 50
+ -lengths 50*2
+ -time_step 0.6
+ -dispersivities 50*3
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 50
+ -punch_frequency 1
+ -print_cells 1
+ -print_frequency 500
+END

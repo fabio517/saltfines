@@ -1,0 +1,31 @@
+{
+ "id": "S1_cgS_omr_cwef_tau0.2_d0",
+ "nivel": "L12b",
+ "rtol": 1e-12,
+ "atol": 1e-12,
+ "tol_efetiva_snes": {
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "stol": 0.0,
+  "max_it": 40
+ },
+ "n_steps": 1038,
+ "n_cuts": 1,
+ "t_dry": 55.38402921905557,
+ "solves": 1039,
+ "fails": 1,
+ "its": 1134,
+ "its_fail": 2,
+ "its_max": 8,
+ "its_por_solve": 1.0914340712223292,
+ "salt_err_modelo": 3.5538727962188193e-13,
+ "water_err_modelo": 1.830092475554107e-05,
+ "inv_salt0_global": 0.010616653371116445,
+ "ident_max_abs_res_rel": 1.2556908305167517e-13,
+ "ident_max_abs_diff": 2.0468472991940875e-16,
+ "ident_soma_res": 3.9421378882063753e-13,
+ "ident_soma_drf": 3.5538727962188193e-13,
+ "ident_res_pos": 3.982270311970276e-13,
+ "ident_res_neg": -4.0132423763899864e-15,
+ "tempo_total_s": 56.4
+}

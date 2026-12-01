@@ -1,0 +1,3 @@
+include pyproject.toml
+recursive-include saltfines *.py *.json *.md *.txt *.msh
+global-exclude __pycache__ *.py[cod]

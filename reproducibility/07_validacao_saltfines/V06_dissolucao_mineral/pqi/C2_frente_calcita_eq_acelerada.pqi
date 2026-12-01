@@ -1,0 +1,227 @@
+DATABASE /usr/local/share/doc/phreeqc/database/pitzer.dat
+TITLE C2 - Frente de dissolucao de calcita em equilibrio (acelerada, calcita 0.25 mol/kgw)
+# ID: C2_acelerada   Grupo G3 (transporte reativo 1D)
+# Objetivo: benchmark da equacao de concentracao mineral do FEM: salmoura saturada
+#   em CO2 (sem Ca) entra numa coluna com calcita em equilibrio local. A frente de
+#   dissolucao e um choque com velocidade analitica (Rankine-Hugoniot)
+#       v_f / v = dCa / (n_cal + dCa)
+#   (dCa = Ca a jusante da frente - Ca do influente; n_cal = calcita inicial, mol/kgw).
+#   A variante com alpha > 0 mostra o efeito QUIMICO da dispersao numerica do FEM:
+#   a mistura na frente de CO2 (que anda com a agua) dissolve calcita extra.
+# Cenario: BASE 60 C, 150 bar (148.04 atm), NaCl 2.0 mol/kgw; banco pitzer.dat
+# Rocha: calcita reduzida para 0.25 mol/kgw (~0.18 %vol) so para a frente andar rapido e
+#   ficar bem resolvida (mesma quimica e mesma formula do caso BASE).
+# Coluna: 50 celulas x 0.02 m = 1 m; v = 1e-4 m/s; -time_step 200 s (1 VP = 50 shifts)
+# Influente (solucao 0): salmoura saturada em CO2 a 148.04 atm, sem Ca (preparada com
+#   EQUILIBRIUM_PHASES 100, fora da faixa de celulas). Agua inicial: equilibrio com
+#   calcita e CO2(g) 0.1 atm (EQUILIBRIUM_PHASES 101). REACTION_PRESSURE 1-50 fixa
+#   148.04 atm nas celulas; todas as solucoes estao a 60 C (sem transporte de calor).
+# Resultado esperado (rodado): dCa = 0.0361 mol/kgw; v_f/v = 0.126; apos 100 shifts (2 VP)
+#   a frente esta em ~12.6 celulas (0.25 m) com alpha = 0.
+# Como comparar com o FEM: rode o FEM com a mesma coluna e compare posicao da frente
+#   (celula com calcita = n_cal/2), calcita total dissolvida, patamares de pH e Ca.
+#   FEM com Cr = 1 e alpha_fis = 0 <-> sim com alpha = 0.02 m (mesma dispersao).
+#   A diferenca entre alpha = 0 e alpha = alpha_num e o erro QUIMICO do upwind.
+# Colunas: sim, alpha_m, shift, cell, x_m, t_s, VP, pH, Ca, C(4), calcita (mol/kgw),
+#   calcita_rel (= calcita/n_cal), SI_calcita
+SOLUTION 100 salmoura de formacao NaCl 2 m (base)
+ units mol/kgw
+ temp 60
+ pressure 148.04   # atm = 150 bar
+ pH 7 charge
+ Na 2.0
+ Cl 2.0
+ C(4) 1e-3
+END
+USE solution 100
+EQUILIBRIUM_PHASES 100   # influente: saturacao em CO2 a 150 bar (numero > celulas)
+ CO2(g) 2.1704 50         # SI alvo = log10(148.04 atm); phi de Peng-Robinson aplicado
+SAVE solution 0
+END
+USE solution 100
+EQUILIBRIUM_PHASES 101   # agua inicial da coluna: calcita + CO2(g) 0.1 atm
+ CO2(g) -1.0 10
+ Calcite 0 10
+SAVE solution 102
+END
+PRINT
+ -reset false
+ -user_print true
+END
+# ---------------- sim A: alpha = 0.000 m
+COPY solution 102 1-50
+EQUILIBRIUM_PHASES 1-50
+ Calcite 0 0.2500   # mol/kgw
+REACTION_PRESSURE 1-50
+ 148.04   # atm = 150 bar
+END
+SELECTED_OUTPUT 1
+ -file C2_frente_calcita_eq_acelerada.xls
+ -reset false
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP pH Ca_mol/kgw C_mol/kgw calcita_mol/kgw calcita_rel SI_calcita
+ -start
+ 10 alpha = 0.0000
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOTAL_TIME / 10000, -LA("H+"), TOT("Ca"), TOT("C(4)"), EQUI("Calcite"), EQUI("Calcite") / 0.2500, SI("Calcite")
+ -end
+USER_GRAPH 1 C2 acelerada, calcita 0.25 mol/kgw, alpha = 0.000 m
+ -headings Calcita/Calcita0 Ca/0.036 pH
+ -chart_title "C2 acelerada, calcita 0.25 mol/kgw: perfis a cada 25 shifts, alpha = 0.000 m"
+ -axis_titles "Distancia (m)" "Calcita/Calcita0, Ca/0.036" "pH"
+ -axis_scale x_axis 0 1
+ -axis_scale y_axis 0 1.2
+ -axis_scale sy_axis 2.5 7
+ -initial_solutions false
+ -plot_concentration_vs x
+ -start
+ 10 PLOT_XY DIST, EQUI("Calcite") / 0.2500, color = Black, symbol = Circle, symbol_size = 4, line_width = 0
+ 20 PLOT_XY DIST, TOT("Ca") / 0.036, color = Blue, symbol = Triangle, symbol_size = 4, line_width = 0
+ 30 PLOT_XY DIST, -LA("H+"), color = Red, symbol = Plus, symbol_size = 5, line_width = 0, y-axis = 2
+ -end
+TRANSPORT
+ -cells 50
+ -lengths 50*0.02
+ -shifts 100
+ -time_step 200   # s
+ -initial_time 0
+ -dispersivities 50*0.0000
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-50
+ -punch_frequency 25
+ -print_cells 1-50
+ -print_frequency 25
+END
+# ---------------- sim B: alpha = 0.015 m
+COPY solution 102 1-50
+EQUILIBRIUM_PHASES 1-50
+ Calcite 0 0.2500   # mol/kgw
+REACTION_PRESSURE 1-50
+ 148.04   # atm = 150 bar
+END
+USER_GRAPH 1
+ -detach
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP pH Ca_mol/kgw C_mol/kgw calcita_mol/kgw calcita_rel SI_calcita
+ -start
+ 10 alpha = 0.0150
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOTAL_TIME / 10000, -LA("H+"), TOT("Ca"), TOT("C(4)"), EQUI("Calcite"), EQUI("Calcite") / 0.2500, SI("Calcite")
+ -end
+USER_GRAPH 2 C2 acelerada, calcita 0.25 mol/kgw, alpha = 0.015 m
+ -headings Calcita/Calcita0 Ca/0.036 pH
+ -chart_title "C2 acelerada, calcita 0.25 mol/kgw: perfis a cada 25 shifts, alpha = 0.015 m"
+ -axis_titles "Distancia (m)" "Calcita/Calcita0, Ca/0.036" "pH"
+ -axis_scale x_axis 0 1
+ -axis_scale y_axis 0 1.2
+ -axis_scale sy_axis 2.5 7
+ -initial_solutions false
+ -plot_concentration_vs x
+ -start
+ 10 PLOT_XY DIST, EQUI("Calcite") / 0.2500, color = Black, symbol = Circle, symbol_size = 4, line_width = 0
+ 20 PLOT_XY DIST, TOT("Ca") / 0.036, color = Blue, symbol = Triangle, symbol_size = 4, line_width = 0
+ 30 PLOT_XY DIST, -LA("H+"), color = Red, symbol = Plus, symbol_size = 5, line_width = 0, y-axis = 2
+ -end
+TRANSPORT
+ -cells 50
+ -lengths 50*0.02
+ -shifts 100
+ -time_step 200   # s
+ -initial_time 0
+ -dispersivities 50*0.0150
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-50
+ -punch_frequency 25
+ -print_cells 1-50
+ -print_frequency 25
+END
+# ---------------- sim C: alpha = 0.020 m
+COPY solution 102 1-50
+EQUILIBRIUM_PHASES 1-50
+ Calcite 0 0.2500   # mol/kgw
+REACTION_PRESSURE 1-50
+ 148.04   # atm = 150 bar
+END
+USER_GRAPH 2
+ -detach
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP pH Ca_mol/kgw C_mol/kgw calcita_mol/kgw calcita_rel SI_calcita
+ -start
+ 10 alpha = 0.0200
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOTAL_TIME / 10000, -LA("H+"), TOT("Ca"), TOT("C(4)"), EQUI("Calcite"), EQUI("Calcite") / 0.2500, SI("Calcite")
+ -end
+USER_GRAPH 3 C2 acelerada, calcita 0.25 mol/kgw, alpha = 0.020 m
+ -headings Calcita/Calcita0 Ca/0.036 pH
+ -chart_title "C2 acelerada, calcita 0.25 mol/kgw: perfis a cada 25 shifts, alpha = 0.020 m"
+ -axis_titles "Distancia (m)" "Calcita/Calcita0, Ca/0.036" "pH"
+ -axis_scale x_axis 0 1
+ -axis_scale y_axis 0 1.2
+ -axis_scale sy_axis 2.5 7
+ -initial_solutions false
+ -plot_concentration_vs x
+ -start
+ 10 PLOT_XY DIST, EQUI("Calcite") / 0.2500, color = Black, symbol = Circle, symbol_size = 4, line_width = 0
+ 20 PLOT_XY DIST, TOT("Ca") / 0.036, color = Blue, symbol = Triangle, symbol_size = 4, line_width = 0
+ 30 PLOT_XY DIST, -LA("H+"), color = Red, symbol = Plus, symbol_size = 5, line_width = 0, y-axis = 2
+ -end
+TRANSPORT
+ -cells 50
+ -lengths 50*0.02
+ -shifts 100
+ -time_step 200   # s
+ -initial_time 0
+ -dispersivities 50*0.0200
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-50
+ -punch_frequency 25
+ -print_cells 1-50
+ -print_frequency 25
+END
+# ---------------- sim D: alpha = 0.030 m
+COPY solution 102 1-50
+EQUILIBRIUM_PHASES 1-50
+ Calcite 0 0.2500   # mol/kgw
+REACTION_PRESSURE 1-50
+ 148.04   # atm = 150 bar
+END
+USER_GRAPH 3
+ -detach
+USER_PUNCH 1
+ -headings sim alpha_m shift cell x_m t_s VP pH Ca_mol/kgw C_mol/kgw calcita_mol/kgw calcita_rel SI_calcita
+ -start
+ 10 alpha = 0.0300
+ 20 PUNCH SIM_NO, alpha, STEP_NO, CELL_NO, DIST, TOTAL_TIME, TOTAL_TIME / 10000, -LA("H+"), TOT("Ca"), TOT("C(4)"), EQUI("Calcite"), EQUI("Calcite") / 0.2500, SI("Calcite")
+ -end
+USER_GRAPH 4 C2 acelerada, calcita 0.25 mol/kgw, alpha = 0.030 m
+ -headings Calcita/Calcita0 Ca/0.036 pH
+ -chart_title "C2 acelerada, calcita 0.25 mol/kgw: perfis a cada 25 shifts, alpha = 0.030 m"
+ -axis_titles "Distancia (m)" "Calcita/Calcita0, Ca/0.036" "pH"
+ -axis_scale x_axis 0 1
+ -axis_scale y_axis 0 1.2
+ -axis_scale sy_axis 2.5 7
+ -initial_solutions false
+ -plot_concentration_vs x
+ -start
+ 10 PLOT_XY DIST, EQUI("Calcite") / 0.2500, color = Black, symbol = Circle, symbol_size = 4, line_width = 0
+ 20 PLOT_XY DIST, TOT("Ca") / 0.036, color = Blue, symbol = Triangle, symbol_size = 4, line_width = 0
+ 30 PLOT_XY DIST, -LA("H+"), color = Red, symbol = Plus, symbol_size = 5, line_width = 0, y-axis = 2
+ -end
+TRANSPORT
+ -cells 50
+ -lengths 50*0.02
+ -shifts 100
+ -time_step 200   # s
+ -initial_time 0
+ -dispersivities 50*0.0300
+ -diffusion_coefficient 0
+ -boundary_conditions flux flux
+ -correct_disp false
+ -punch_cells 1-50
+ -punch_frequency 25
+ -print_cells 1-50
+ -print_frequency 25
+END

@@ -1,0 +1,121 @@
+{
+ "meta": {
+  "teste": "V09_frente_seca_residual",
+  "nome": "pq_ponte_bateria",
+  "data": "2026-10-07T21:20:33",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "tag": "bateria",
+  "ncel": 5,
+  "n_pacotes": 190,
+  "CO2_total_mol": 30000.0,
+  "W0_kg": 1.0,
+  "W_1o_pacote_celulas_1_e_ultima": [
+   0.97492,
+   0.99998
+  ],
+  "aposentadorias": {
+   "1": {
+    "pacote": 58,
+    "CO2_mol": 8957.4
+   },
+   "2": {
+    "pacote": 111,
+    "CO2_mol": 16933.0
+   },
+   "3": {
+    "pacote": 164,
+    "CO2_mol": 24886.0
+   }
+  },
+  "n_int_mol": [
+   7975.6,
+   7953.0
+  ],
+  "n_int_medio_mol": 7964.3,
+  "n_int_analitico_mol": 7966.512500632702,
+  "y0": 0.0069195,
+  "y0_cadeia_ultima_celula_pacote1": 0.0069195,
+  "y0_celula1": 0.006905,
+  "n_int_analitico_com_y0_da_cadeia_mol": 7966.512500632702,
+  "n_int_sobre_analitico_menos_1": -0.0002777251190562158,
+  "n_int_sobre_analitico_menos_1_por_intervalo": [
+   0.001140712371514807,
+   -0.0016961626096273497
+  ],
+  "delta_PQ": {
+   "1": 0.12239999999999995,
+   "2": 0.12517999999999996,
+   "3": 0.12548000000000004
+  },
+  "delta_PQ_medio_2a_6a": 0.12533,
+  "W_final_kg": {
+   "1": 0.0018325,
+   "2": 0.0018926,
+   "3": 0.0018582,
+   "4": 0.2877,
+   "5": 0.9417
+  },
+  "halita_final_mol": {
+   "1": 1.9885,
+   "2": 1.9881,
+   "3": 1.9883,
+   "4": 0.19462,
+   "5": 0.0
+  },
+  "y_sat_celula3": 0.0055615,
+  "y_sat_sobre_y0": 0.8037430450177036,
+  "aw_inicio_halita_celula3": 0.73857,
+  "agua_perdida_celulas_mol": 208.98995298440767,
+  "h2o_gas_saida_mol": 208.979538,
+  "balanco_agua_rel": -4.983485693425393e-05,
+  "perda_a_jusante": {
+   "1": 0.12239999999999995,
+   "2": 0.12517999999999996,
+   "3": 0.12548000000000004
+  },
+  "referencia_M2": {
+   "intervalos_mol": [
+    7974.9,
+    7954.0
+   ],
+   "perda_jusante": 0.1218,
+   "nota": "M2_bateria_phreeqc.md, D3 local; valores da bateria: 7966 +- 0,2 %, 12,2-12,6 %"
+  },
+  "meta_phreeqc": {
+   "pqi": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/pqi/D3_bateria_adveccao_gas_CO2.pqi",
+   "pqi_md5": "bbdbd2e8b085c0e2152f4a4d29aa92ba",
+   "phreeqc": "/usr/local/bin/phreeqc",
+   "versao": "3.8.6",
+   "db": "/usr/local/share/doc/phreeqc/database/pitzer.dat",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_error": 0,
+   "n_warning": 4,
+   "avisos": [
+    "Database file from DATABASE keyword is used; command line argument ignored.",
+    "Maximum iterations exceeded, 800",
+    "Numerical method failed with this set of convergence parameters.",
+    "Trying smaller step size, pe step size 10, 5 ... "
+   ],
+   "tempo_s": 0.7162,
+   "data": "2026-10-07T21:20:33"
+  }
+ }
+}

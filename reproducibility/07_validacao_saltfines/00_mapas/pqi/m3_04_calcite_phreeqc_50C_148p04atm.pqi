@@ -1,0 +1,58 @@
+# M3.4 Capacidade de dissolucao de Calcite em salmoura saturada de CO2, 50 C, 148.043 atm, phreeqc.dat
+# Gerado por ferramentas/gerar_pqi_m3.py (nao editar a mao)
+DATABASE /usr/local/share/doc/phreeqc/database/phreeqc.dat
+SELECTED_OUTPUT 1
+ -file m3_04_calcite_phreeqc_50C_148p04atm.sel
+ -reset false
+ -high_precision true
+USER_PUNCH 1
+ -headings mu  aw  rho  vol  si_halite  c4  ph  na  ca  mg  mw
+ 10 PUNCH MU
+ 20 PUNCH ACT("H2O")
+ 30 PUNCH RHO
+ 40 PUNCH SOLN_VOL
+ 50 PUNCH SI("Halite")
+ 60 PUNCH TOT("C(4)")
+ 70 PUNCH -LA("H+")
+ 80 PUNCH TOT("Na")
+ 90 PUNCH TOT("Ca")
+ 100 PUNCH TOT("Mg")
+ 110 PUNCH TOT("water")
+END
+SOLUTION 1
+ units mol/kgw
+ temp 50
+ pressure 148.043
+ pH 7.0
+END
+USE SOLUTION 1
+EQUILIBRIUM_PHASES 1
+ CO2(g) 2.170388
+ Calcite 0 10
+END
+SOLUTION 2
+ units mol/kgw
+ temp 50
+ pressure 148.043
+ pH 7.0
+ Na 2.556800
+ Cl 2.556800
+END
+USE SOLUTION 2
+EQUILIBRIUM_PHASES 1
+ CO2(g) 2.170388
+ Calcite 0 10
+END
+SOLUTION 3
+ units mol/kgw
+ temp 50
+ pressure 148.043
+ pH 7.0
+ Na 6.317900
+ Cl 6.317900
+END
+USE SOLUTION 3
+EQUILIBRIUM_PHASES 1
+ CO2(g) 2.170388
+ Calcite 0 10
+END

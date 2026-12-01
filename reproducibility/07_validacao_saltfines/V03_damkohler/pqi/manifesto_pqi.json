@@ -1,0 +1,133 @@
+{
+ "C3_taxa_linear_bateria": {
+  "descricao": "copia da bateria; so a linha DATABASE muda"
+ },
+ "c3_N050": {
+  "1": {
+   "N": 50,
+   "Da": 0.1,
+   "k": 0.0005,
+   "Da_nominal_N50": 0.1,
+   "dx_m": 0.02,
+   "dt_s": 200.0,
+   "shifts": 60,
+   "arquivo_sel": "c3_N050_sim1.sel"
+  },
+  "2": {
+   "N": 50,
+   "Da": 1.0,
+   "k": 0.005,
+   "Da_nominal_N50": 1.0,
+   "dx_m": 0.02,
+   "dt_s": 200.0,
+   "shifts": 60,
+   "arquivo_sel": "c3_N050_sim2.sel"
+  },
+  "3": {
+   "N": 50,
+   "Da": 10.0,
+   "k": 0.05,
+   "Da_nominal_N50": 10.0,
+   "dx_m": 0.02,
+   "dt_s": 200.0,
+   "shifts": 60,
+   "arquivo_sel": "c3_N050_sim3.sel"
+  }
+ },
+ "c3_N100": {
+  "1": {
+   "N": 100,
+   "Da": 0.05,
+   "k": 0.0005,
+   "Da_nominal_N50": 0.1,
+   "dx_m": 0.01,
+   "dt_s": 100.0,
+   "shifts": 110,
+   "arquivo_sel": "c3_N100_sim1.sel"
+  },
+  "2": {
+   "N": 100,
+   "Da": 0.5,
+   "k": 0.005,
+   "Da_nominal_N50": 1.0,
+   "dx_m": 0.01,
+   "dt_s": 100.0,
+   "shifts": 110,
+   "arquivo_sel": "c3_N100_sim2.sel"
+  },
+  "3": {
+   "N": 100,
+   "Da": 5.0,
+   "k": 0.05,
+   "Da_nominal_N50": 10.0,
+   "dx_m": 0.01,
+   "dt_s": 100.0,
+   "shifts": 110,
+   "arquivo_sel": "c3_N100_sim3.sel"
+  }
+ },
+ "c3_N200": {
+  "1": {
+   "N": 200,
+   "Da": 0.025,
+   "k": 0.0005,
+   "Da_nominal_N50": 0.1,
+   "dx_m": 0.005,
+   "dt_s": 50.0,
+   "shifts": 210,
+   "arquivo_sel": "c3_N200_sim1.sel"
+  },
+  "2": {
+   "N": 200,
+   "Da": 0.25,
+   "k": 0.005,
+   "Da_nominal_N50": 1.0,
+   "dx_m": 0.005,
+   "dt_s": 50.0,
+   "shifts": 210,
+   "arquivo_sel": "c3_N200_sim2.sel"
+  },
+  "3": {
+   "N": 200,
+   "Da": 2.5,
+   "k": 0.05,
+   "Da_nominal_N50": 10.0,
+   "dx_m": 0.005,
+   "dt_s": 50.0,
+   "shifts": 210,
+   "arquivo_sel": "c3_N200_sim3.sel"
+  }
+ },
+ "c3_N400": {
+  "1": {
+   "N": 400,
+   "Da": 0.0125,
+   "k": 0.0005,
+   "Da_nominal_N50": 0.1,
+   "dx_m": 0.0025,
+   "dt_s": 25.0,
+   "shifts": 410,
+   "arquivo_sel": "c3_N400_sim1.sel"
+  },
+  "2": {
+   "N": 400,
+   "Da": 0.125,
+   "k": 0.005,
+   "Da_nominal_N50": 1.0,
+   "dx_m": 0.0025,
+   "dt_s": 25.0,
+   "shifts": 410,
+   "arquivo_sel": "c3_N400_sim2.sel"
+  },
+  "3": {
+   "N": 400,
+   "Da": 1.25,
+   "k": 0.05,
+   "Da_nominal_N50": 10.0,
+   "dx_m": 0.0025,
+   "dt_s": 25.0,
+   "shifts": 410,
+   "arquivo_sel": "c3_N400_sim3.sel"
+  }
+ }
+}

@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the article below (preferred citation)
+  and the archived software release.
+type: software
+title: "saltfines: CO2 injection into a saline aquifer with coupled kinetic salt precipitation and fines migration"
+version: 3.1.0
+license: MIT
+repository-code: "https://github.com/fabio517/saltfines"
+# identifiers:
+#   - type: doi
+#     value: 10.5281/zenodo.XXXXXXX   # Zenodo DOI, to be assigned on archiving
+abstract: >-
+  Python/Firedrake model of CO2 injection into a saline aquifer with coupled
+  kinetic halite precipitation and fines migration: nine conservation laws
+  discretised with DG0 finite volumes and solved by a monolithic semismooth
+  Newton method, in 1D and in a 2D quarter five-spot, with a skin that
+  separates formation damage from the change of mobility. Includes the
+  scripts and stored results that reproduce the accompanying article.
+keywords:
+  - CO2 storage
+  - injectivity
+  - dry-out
+  - salt precipitation
+  - fines migration
+  - formation damage
+  - skin factor
+  - Firedrake
+authors:
+  - family-names: Martins
+    given-names: Fábio F.
+    affiliation: "School of Civil Engineering, Architecture and Urban Design, University of Campinas (Unicamp), Campinas, SP, Brazil"
+  - family-names: dos Santos
+    given-names: Thiago D.
+    affiliation: "School of Civil Engineering, Architecture and Urban Design, University of Campinas (Unicamp), Campinas, SP, Brazil"
+preferred-citation:
+  type: article
+  title: "Salt and fines near CO2 injection wells: a coupled model with PHREEQC chemistry, verified against MRST"
+  status: submitted
+  journal: "International Journal of Greenhouse Gas Control"
+  year: 2026
+  authors:
+    - family-names: Martins
+      given-names: Fábio F.
+      affiliation: "School of Civil Engineering, Architecture and Urban Design, University of Campinas (Unicamp), Campinas, SP, Brazil"
+    - family-names: dos Santos
+      given-names: Thiago D.
+      affiliation: "School of Civil Engineering, Architecture and Urban Design, University of Campinas (Unicamp), Campinas, SP, Brazil"

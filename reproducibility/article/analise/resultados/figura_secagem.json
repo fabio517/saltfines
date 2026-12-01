@@ -1,0 +1,13 @@
+{
+ "desvio_rodadas_da_forma_fechada": 0.0016110624206229218,
+ "desvio_forma_fechada_do_PHREEQC": 0.008233753300274094,
+ "v_theta0": 0.2793547911500436,
+ "v_theta1": 0.2985287435263134,
+ "v_D_simulada": 0.30023642533520906,
+ "S_l_a_frente": 0.5723856051345777,
+ "omega_a_frente": 0.06261361549633829,
+ "Gamma_PHREEQC_kg_kg": 429.12929958333336,
+ "Gamma_forma_fechada_kg_kg": 432.66264437002195,
+ "c_g_S1": 0.026302484367808097,
+ "omega_0_S1": 0.06513405589264168
+}

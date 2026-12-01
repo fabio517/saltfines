@@ -1,0 +1,4 @@
+S0_cw0p08_ceDCa_pm3p0_eps15_L2 4183 0 120.0
+S0_cw0p08_ceDCa_pm3p0_eps1p5_L2 3997 0 128.0
+S0_cw0p08_ceDCa_pm3p0_eps0p15_L2 3456 0 109.0
+S0_cw0p08_ceDCa_pm3p0_eps0p015_L2 4298 0 134.8

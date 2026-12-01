@@ -1,0 +1,73 @@
+# saltfines: CO2 injection into a saline aquifer with kinetic salt
+# precipitation and fines migration (Firedrake, DG0 finite volumes,
+# monolithic Newton).
+#
+# PREREQUISITE: Firedrake is NOT installed by pip from here. Install Firedrake
+# first (https://www.firedrakeproject.org/install.html), activate its virtual
+# environment, and then, from the root of this repository:
+#
+#     pip install -e .              # or: pip install .
+#     saltfines --help              # same as: python -m saltfines --help
+#
+# Without network access (setuptools must already be in the environment):
+#     pip install --no-build-isolation -e .
+#
+# Tested with Python 3.12.3, Firedrake 2026.4.0, PETSc/petsc4py 3.25.0,
+# numpy 2.4.4, matplotlib 3.10.9, pytest 9.0.3.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saltfines"
+version = "3.1.0"
+description = "CO2 injection into a saline aquifer with coupled kinetic salt precipitation and fines migration (Firedrake, DG0, monolithic Newton)"
+readme = "saltfines/README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Fábio F. Martins"}, {name = "Thiago D. dos Santos"}]
+keywords = ["CO2 storage", "salt precipitation", "fines migration",
+            "injectivity", "Firedrake", "finite volumes"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Intended Audience :: Science/Research",
+]
+# Firedrake (which brings PETSc, petsc4py and UFL) is a prerequisite and is
+# deliberately not listed: it cannot be installed from PyPI as a plain
+# dependency. The parts that do not need it (case files, parameters, scenario
+# catalogue, chemistry audit) import without it; Model/FiveSpotModel load it
+# on first use.
+dependencies = ["numpy", "matplotlib"]
+
+[project.optional-dependencies]
+# Offline recalibration of the equilibrium constants with PHREEQC 3
+# (`saltfines chemistry --refresh/--benchmarks`). phreeqpython ships IPhreeqc
+# and the standard databases (pitzer.dat, phreeqc.dat); no PHREEQC binary or
+# database path has to be configured. The model itself never calls PHREEQC.
+chemistry = ["phreeqpython"]
+test = ["pytest"]
+
+[project.scripts]
+saltfines = "saltfines.cli:main"
+
+[project.urls]
+Repository = "https://github.com/fabio517/saltfines"
+
+[tool.setuptools.packages.find]
+include = ["saltfines*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+saltfines = ["*.json", "*.md",
+             "exemplos/*.json", "exemplos/*.txt", "exemplos/*.msh",
+             "exemplos/*.py",
+             "chemistry/*.md", "chemistry/reference/*.json",
+             "tests/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["saltfines/tests"]
+# Fast tests run by default; convergence studies are marked `slow` and run
+# only with `--runslow` (see saltfines/tests/conftest.py).
+markers = ["slow: convergence study, minutes per test (needs --runslow)"]

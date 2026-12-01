@@ -1,0 +1,31 @@
+{
+ "id": "S1co2_cgS_omr_cwdecl_tau0.2_d0",
+ "nivel": "L12b",
+ "rtol": 1e-12,
+ "atol": 1e-12,
+ "tol_efetiva_snes": {
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "stol": 0.0,
+  "max_it": 40
+ },
+ "n_steps": 1566,
+ "n_cuts": 0,
+ "t_dry": 0.9032399708553704,
+ "solves": 1566,
+ "fails": 0,
+ "its": 1977,
+ "its_fail": 0,
+ "its_max": 6,
+ "its_por_solve": 1.2624521072796935,
+ "salt_err_modelo": 1.182549347809875e-12,
+ "water_err_modelo": 0.0016136979820948398,
+ "inv_salt0_global": 0.010337493617369088,
+ "ident_max_abs_res_rel": 6.498980692888073e-14,
+ "ident_max_abs_diff": 4.285084546475591e-16,
+ "ident_soma_res": 1.1259382508719404e-12,
+ "ident_soma_drf": 1.1825493478098748e-12,
+ "ident_res_pos": 1.183465376312876e-12,
+ "ident_res_neg": -5.752712544093589e-14,
+ "tempo_total_s": 87.3
+}

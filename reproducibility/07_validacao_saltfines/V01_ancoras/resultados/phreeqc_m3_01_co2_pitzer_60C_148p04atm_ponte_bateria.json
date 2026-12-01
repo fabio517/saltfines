@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "teste": "V01_ancoras",
+  "nome": "phreeqc_m3_01_co2_pitzer_60C_148p04atm_ponte_bateria",
+  "data": "2026-10-07T17:35:18",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null,
+  "phreeqc_run": {
+   "pqi": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V01_ancoras/pqi/m3_01_co2_pitzer_60C_148p04atm_ponte_bateria.pqi",
+   "pqi_md5": "5a8d989db11c4e4aff9221d7fc2e3096",
+   "phreeqc": "/usr/local/bin/phreeqc",
+   "versao": "3.8.6",
+   "db": "/usr/local/share/doc/phreeqc/database/pitzer.dat",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_error": 0,
+   "n_warning": 1,
+   "tempo_s": 0.006,
+   "data": "2026-10-07T17:35:18"
+  },
+  "manifesto": {
+   "origem": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/00_mapas/pqi/m3_01_co2_pitzer_60C_148p04atm_ponte_bateria.pqi",
+   "alteracao": "nenhuma"
+  }
+ },
+ "dados": [
+  {
+   "mu": 2.000001072917,
+   "aw": 0.9306287491661,
+   "rho": 1.061182585284,
+   "vol": 1.052491485127,
+   "si_halite": -1.37298729091,
+   "c4": 0.0,
+   "ph": 7.0,
+   "na": 2.0,
+   "ca": 0.0,
+   "mg": 0.0,
+   "mw": 1.0,
+   "_arquivo": "m3_01_co2_pitzer_60C_148p04atm_ponte_bateria.sel"
+  },
+  {
+   "mu": 2.001131618231,
+   "aw": 0.9128569728321,
+   "rho": 1.065692408656,
+   "vol": 1.082505118488,
+   "si_halite": -1.314979379303,
+   "c4": 0.8346206765475,
+   "ph": 2.881948568144,
+   "na": 2.000039319019,
+   "ca": 0.0,
+   "mg": 0.0,
+   "mw": 0.9999803408772,
+   "_arquivo": "m3_01_co2_pitzer_60C_148p04atm_ponte_bateria.sel"
+  }
+ ]
+}

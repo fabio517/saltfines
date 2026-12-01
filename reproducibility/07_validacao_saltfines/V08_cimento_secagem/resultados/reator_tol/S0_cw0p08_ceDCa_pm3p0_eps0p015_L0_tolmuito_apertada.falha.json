@@ -1,0 +1,13 @@
+{
+ "cfg": {
+  "id": "S0_cw0p08_ceDCa_pm3p0_eps0p015_L0_tolmuito_apertada",
+  "conjunto": "S0",
+  "c_w": 0.08,
+  "c_e_nome": "ceDCa",
+  "porta": "3p0",
+  "eps": 0.015,
+  "nivel": 0,
+  "tol": "muito_apertada"
+ },
+ "falha": "RuntimeError: Newton falhou com dt < dt_min em t = 0.410297"
+}

@@ -1,0 +1,193 @@
+{
+ "meta": {
+  "teste": "V11_captura_amplificada",
+  "nome": "resumo_phreeqc_rev",
+  "data": "2026-10-09T12:04:37",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V11_captura_amplificada/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": [
+  {
+   "entrada": "v11_F3amp_v3_sal_l2.5_b20_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 60.1776,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_sal_l2.5_b5_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 53.4555,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_sal_l2.5_b0_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 50.9028,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_sal_l0.5_b20_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 39.0645,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_sal_l0.5_b5_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 36.7755,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_sal_l0.5_b0_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 37.3223,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_S1_sal_l2.5_b20_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 64.002,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_S1_sal_l2.5_b5_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 55.3919,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_S1_sal_l2.5_b0_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 48.6847,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_S1_sal_l0.5_b20_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 36.9581,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_S1_sal_l0.5_b5_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 37.1524,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_S1_sal_l0.5_b0_N640_c1",
+   "linhas": 1280,
+   "tempo_s": 36.7446,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l2.5_b20_N640_c0.001",
+   "linhas": 2560,
+   "tempo_s": 92.0485,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l2.5_b20_N640_c1e-05",
+   "linhas": 2560,
+   "tempo_s": 75.3334,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l2.5_b5_N640_c0.001",
+   "linhas": 2560,
+   "tempo_s": 112.6778,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l2.5_b5_N640_c1e-05",
+   "linhas": 2560,
+   "tempo_s": 83.6487,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l2.5_b0_N640_c0.001",
+   "linhas": 2560,
+   "tempo_s": 131.7551,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l2.5_b0_N640_c1e-05",
+   "linhas": 2560,
+   "tempo_s": 112.7155,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l0.5_b20_N640_c0.001",
+   "linhas": 2560,
+   "tempo_s": 175.1449,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l0.5_b20_N640_c1e-05",
+   "linhas": 2560,
+   "tempo_s": 131.8686,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  },
+  {
+   "entrada": "v11_F3amp_v3_full_l0.5_b5_N640_c0.001",
+   "linhas": 2560,
+   "tempo_s": 170.9266,
+   "versao": "3.8.6",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_warning": 1
+  }
+ ]
+}

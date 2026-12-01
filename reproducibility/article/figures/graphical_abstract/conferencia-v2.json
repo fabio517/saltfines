@@ -1,0 +1,94 @@
+{
+ "qualidade": "final",
+ "tamanho_mm": [
+  130.0,
+  50.0
+ ],
+ "png_px": [
+  3070,
+  1181
+ ],
+ "dpi": 600,
+ "menor_corpo_pt": 8.0,
+ "n_palavras": 43,
+ "textos": [
+  [
+   "dry CO$_2$",
+   8.0
+  ],
+  [
+   "brine",
+   8.0
+  ],
+  [
+   "two-phase region",
+   8.0
+  ],
+  [
+   "dry-out region",
+   8.0
+  ],
+  [
+   "strained fines",
+   8.0
+  ],
+  [
+   "halite at grain contacts",
+   8.0
+  ],
+  [
+   "One model for salt and fines",
+   8.5
+  ],
+  [
+   "nine balance laws",
+   8.0
+  ],
+  [
+   "retained",
+   8.0
+  ],
+  [
+   "distance from the well",
+   8.0
+  ],
+  [
+   "evaporation front",
+   8.0
+  ],
+  [
+   "PHREEQC equilibrium constants",
+   8.0
+  ],
+  [
+   "dry-core damage coefficients",
+   8.0
+  ],
+  [
+   "skin near one, a lower bound",
+   8.5
+  ],
+  [
+   "salt",
+   8.0
+  ],
+  [
+   "fines",
+   8.0
+  ]
+ ],
+ "proibidas_ausentes": [
+  "bank",
+  "bridge",
+  "semismooth",
+  "phantom",
+  "column",
+  "hawkins",
+  "graphical abstract"
+ ],
+ "renders": {
+  "bloco": "/home/labmec/Documentos/artigo_ijggc/figures/graphical_abstract/renders/bloco_ga_final.png",
+  "poro": "/home/labmec/Documentos/thesis/visuals/build/pore_final.png"
+ },
+ "numero_final": null
+}

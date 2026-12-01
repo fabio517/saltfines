@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "teste": "V09_frente_seca_residual",
+  "nome": "pq_resumo_n15",
+  "data": "2026-10-07T21:20:42",
+  "script": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/roda_phreeqc.py",
+  "host": "usuario-B760M-G-P-WIFI-DDR4",
+  "versoes": {
+   "python": "3.12.3",
+   "numpy": "2.4.4"
+  },
+  "saltfines_git": {
+   "rev": "28ee03a",
+   "alteracoes_locais": true
+  },
+  "phreeqc_versao": "3.8.6",
+  "params": null,
+  "patches": [],
+  "dx": null,
+  "dt": null,
+  "n_steps": null,
+  "n_cuts": null
+ },
+ "dados": {
+  "tag": "n15",
+  "ncel": 15,
+  "n_pacotes": 439,
+  "CO2_total_mol": 69497.0,
+  "W0_kg": 1.0,
+  "W_1o_pacote_celulas_1_e_ultima": [
+   0.97953,
+   0.99998
+  ],
+  "aposentadorias": {
+   "1": {
+    "pacote": 68,
+    "CO2_mol": 10992.0
+   },
+   "2": {
+    "pacote": 130,
+    "CO2_mol": 20782.0
+   },
+   "3": {
+    "pacote": 191,
+    "CO2_mol": 30528.0
+   },
+   "4": {
+    "pacote": 253,
+    "CO2_mol": 40271.0
+   },
+   "5": {
+    "pacote": 315,
+    "CO2_mol": 50013.0
+   },
+   "6": {
+    "pacote": 377,
+    "CO2_mol": 59755.0
+   },
+   "7": {
+    "pacote": 439,
+    "CO2_mol": 69497.0
+   }
+  },
+  "n_int_mol": [
+   9790.0,
+   9746.0,
+   9743.0,
+   9742.0,
+   9742.0,
+   9742.0
+  ],
+  "n_int_medio_mol": 9750.833333333334,
+  "n_int_analitico_mol": 9762.293589305222,
+  "y0": 0.005653849369622304,
+  "y0_cadeia_ultima_celula_pacote1": 0.0056557,
+  "y0_celula1": 0.0056426,
+  "n_int_analitico_com_y0_da_cadeia_mol": 9759.081056364215,
+  "n_int_sobre_analitico_menos_1": -0.0011739306820728324,
+  "n_int_sobre_analitico_menos_1_por_intervalo": [
+   0.002838104636100125,
+   -0.0016690329128261627,
+   -0.0019763377457074904,
+   -0.0020787726900012293,
+   -0.0020787726900012293,
+   -0.0020787726900012293
+  ],
+  "delta_PQ": {
+   "1": 0.12248000000000003,
+   "2": 0.12670000000000003,
+   "3": 0.12722,
+   "4": 0.12734999999999996,
+   "5": 0.12736999999999998,
+   "6": 0.12736999999999998,
+   "7": 0.12736999999999998
+  },
+  "delta_PQ_medio_2a_6a": 0.12720199999999998,
+  "W_final_kg": {
+   "1": 0.0019639,
+   "2": 0.0017337,
+   "3": 0.0018413,
+   "4": 0.0016487,
+   "5": 0.0016463,
+   "6": 0.0016464,
+   "7": 0.0016462,
+   "8": 0.87263,
+   "9": 0.99333,
+   "10": 0.99974,
+   "11": 0.99997,
+   "12": 0.99998,
+   "13": 0.99998,
+   "14": 0.99998,
+   "15": 0.99998
+  },
+  "halita_final_mol": {
+   "1": 2.5446,
+   "2": 2.5461,
+   "3": 2.5454,
+   "4": 2.5466,
+   "5": 2.5466,
+   "6": 2.5466,
+   "7": 2.5466,
+   "8": 0.0,
+   "9": 0.0,
+   "10": 0.0,
+   "11": 0.0,
+   "12": 0.0,
+   "13": 0.0,
+   "14": 0.0,
+   "15": 0.0
+  },
+  "y_sat_celula3": 0.0046694,
+  "y_sat_sobre_y0": 0.8258798023676268,
+  "aw_inicio_halita_celula3": 0.73998,
+  "agua_perdida_celulas_mol": 395.3463722502539,
+  "h2o_gas_saida_mol": 395.316557,
+  "balanco_agua_rel": -7.541551496787066e-05,
+  "laco_vs_pqi": {
+   "n_linhas_laco": 5285,
+   "n_linhas_pqi": 5285,
+   "max_abs_dW_kg": 1.000000000001e-06,
+   "max_abs_dhalita_mol": 9.99999999995449e-06
+  },
+  "meta_phreeqc": {
+   "pqi": "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V09_frente_seca_residual/pqi/v09_D3_50C_150atm_n15.pqi",
+   "pqi_md5": "0eb6f77e835859d21b5161e3a646d611",
+   "phreeqc": "/usr/local/bin/phreeqc",
+   "versao": "3.8.6",
+   "db": "/usr/local/share/doc/phreeqc/database/pitzer.dat",
+   "db_md5": "0cb9cd2a566e256ff616982e5f2c2169",
+   "n_error": 0,
+   "n_warning": 164,
+   "avisos": [
+    "Database file from DATABASE keyword is used; command line argument ignored.",
+    "Maximum iterations exceeded, 1600",
+    "Maximum iterations exceeded, 800",
+    "Numerical method failed with this set of convergence parameters.",
+    "Trying delay removal of equilibrium phases 1 ...",
+    "Trying diagonal scaling ...",
+    "Trying diagonal scaling and reduced tolerance 1e-16 ...",
+    "Trying increased tolerance 1e-14 ...",
+    "Trying reduced tolerance 1e-16 ...",
+    "Trying reduced tolerance 1e-17 ...",
+    "Trying reduced tolerance 1e-18 ...",
+    "Trying smaller step size, pe step size 10, 5 ... ",
+    "viscosity < 0, reset to viscosity of pure water"
+   ],
+   "tempo_s": 3.2604,
+   "data": "2026-10-07T21:20:42"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+S0_cgS_omr_cwdecl_tau0.2_d0
+S1_cgS_omr_cwdecl_tau0.2_d2
+S0_cg0_om0_cwdecl_tau0.0125_d2
+S1_cgS_omr_cwdecl_tau0.2_d1
+S1co2_cgS_omr_cwdecl_tau0.2_d0
+S1_cgS_omr_cwdecl_tau0.05_d0
+S0_cg0_om0_cwdecl_tau0.05_d1
+S0_cg0_om0_cwdecl_tau0.2_d2
+S1_cgS_om0_cwdecl_tau0.003_d0
+S0_cgS_om0_cwdecl_tau0.003_d0
+S1_cgS_omr_cwef_tau0.0125_d1
+S1co2_cgS_om0_cwaq_tau0.05_d0
+S1_cgS_omr_cwdecl_tau0.003_d2
+S0_cgS_om0_cwdecl_tau0.05_d0
