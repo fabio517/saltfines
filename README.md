@@ -212,11 +212,9 @@ OMP_NUM_THREADS=1 python -m pytest                # about 6 min
 OMP_NUM_THREADS=1 python -m pytest --runslow      # adds the convergence studies (much longer)
 ```
 
-With the tested environment the fast suite gives 235 passed, 66 skipped and
-1 xfailed. Of the skipped tests, 61 are convergence studies that need
+With the tested environment the fast suite gives 236 passed and 66 skipped.
+Of the skipped tests, 61 are convergence studies that need
 `--runslow` and 5 need the optional `phreeqpython` (`pip install -e ".[chemistry]"`).
-The expected failure, `test_passo_de_tempo_vem_do_courant_local`, marks a
-feature not yet implemented (a local time scale for `FiveSpotModel`).
 
 ## Citation
 

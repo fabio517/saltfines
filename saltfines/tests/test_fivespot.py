@@ -96,9 +96,6 @@ def test_pvi_usa_o_volume_poroso_do_dominio(modelo):
                                              rel=1e-12)
 
 
-@pytest.mark.xfail(reason="FiveSpotModel.local_time_scale (dt_max pelo Courant "
-                          "local) ainda nao existe em fivespot.py",
-                   raises=AttributeError, strict=True)
 def test_passo_de_tempo_vem_do_courant_local(modelo):
     """O dt_max de 1D daria Courant da ordem de 50 na malha refinada."""
     assert modelo.p.dt_max == pytest.approx(2.0 * modelo.local_time_scale(),

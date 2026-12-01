@@ -98,7 +98,7 @@ round-off (about `1e-12`) marked `OK`. For a complete check run the test suite
 from the repository root:
 
 ```bash
-python -m pytest              # about 6 min: 235 passed, 66 skipped, 1 xfailed
+python -m pytest              # about 6 min: 236 passed, 66 skipped
 ```
 
 The skips are the 61 slow convergence tests (`--runslow`) and the 5 tests that

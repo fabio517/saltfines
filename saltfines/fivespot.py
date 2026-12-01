@@ -22,6 +22,7 @@ totalmente implicita acoplaria pressao e nove campos de transporte no mesmo
 Newton, o que nao se justifica enquanto o passo estiver limitado pela cinetica.
 """
 
+import dataclasses
 import math
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
@@ -36,6 +37,11 @@ from .parameters import Params
 # Marcadores do gerador de malha `exemplos/fivespot_mesh_generator.py` (a malha
 # gerada esta em `exemplos/fivespot.msh`).
 INJECTOR, PRODUCER, WALL = 1, 2, 3
+
+
+def _mpi_min():
+    from mpi4py import MPI
+    return MPI.MIN
 
 CSV_COLUMNS = ("t", "pvi", "k_glob", "dp", "J", "skin", "skin_k", "skin_mob",
                "II_ratio", "p_inj", "q_in", "q_wall",
@@ -102,6 +108,45 @@ class FiveSpotModel(Model):
         # fator de forma do dominio, medido e nao tabelado
         self.shape_factor = 2.0 * math.pi * lam_ref * self.dp_0 / rate
         self.pore_volume = p.porosidade * self.diag.domain_measure
+
+        # --- passo maximo pelo Courant local --------------------------------
+        # O dt_max de Params foi calibrado para a malha 1D uniforme (CFL ~0.7
+        # com 1000 celulas). Na malha nao estruturada, refinada junto aos
+        # pocos, o mesmo teto daria Courant da ordem de 50 nas celulas do
+        # injetor. O teto passa a ser COURANT_LOCAL vezes o menor tempo de
+        # residencia de celula, salvo se o usuario ja pediu um teto menor.
+        dt_loc = self.COURANT_LOCAL * self.local_time_scale()
+        if dt_loc < self.p.dt_max:
+            self.p = dataclasses.replace(
+                self.p, dt_max=dt_loc, dt_init=min(self.p.dt_init, dt_loc),
+                dt_min=min(self.p.dt_min, dt_loc))
+
+    # Courant local admitido no teto do passo. O transporte e implicito, entao
+    # o limite nao e de estabilidade, e sim de precisao da frente.
+    COURANT_LOCAL = 2.0
+
+    def local_time_scale(self) -> float:
+        """Menor tempo de residencia de celula, min_K phi0 |K| / Q_K.
+
+        Q_K e a vazao de Darcy total que SAI da celula K (soma de max(u.n, 0)
+        sobre as faces de K, incluindo o produtor), com a velocidade corrente
+        do solver misto. Com dt igual a esse tempo, o Courant da celula mais
+        solicitada vale 1.
+        """
+        malha = self.darcy.velocity.function_space().mesh()
+        dg0 = fd.FunctionSpace(malha, "DG", 0)
+        w = fd.TestFunction(dg0)
+        u, n = self.darcy.velocity, fd.FacetNormal(malha)
+        sai = lambda lado: fd.max_value(fd.dot(u(lado), n(lado)), 0.0)
+        forma = (sai("+") * w("+") + sai("-") * w("-")) * fd.dS \
+            + fd.max_value(fd.dot(u, n), 0.0) * w * fd.ds
+        q_sai = fd.assemble(forma).dat.data_ro
+        vol = fd.assemble(w * fd.dx).dat.data_ro
+        ativo = q_sai > 0.0
+        if not np.any(ativo):
+            raise RuntimeError("velocidade nula: resolva a pressao antes")
+        tau = float(np.min(self.p.porosidade * vol[ativo] / q_sai[ativo]))
+        return float(malha.comm.allreduce(tau, op=_mpi_min()))
 
     # ------------------------------------------------------------ escoamento
     def _update_flow(self) -> None:

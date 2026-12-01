@@ -90,6 +90,14 @@ the skin into permeability and mobility parts. The example mesh has 1796
 cells; `exemplos/fivespot_mesh_generator.py` regenerates it.
 Pressure-limited injection is not available in 2D.
 
+The time-step cap is set from the local Courant number. `dt_max` in `Params`
+is calibrated for the uniform 1D mesh; on the unstructured mesh, refined near
+the wells, it would give a Courant number of order 50 in the injector cells.
+`FiveSpotModel` therefore lowers `dt_max` to `COURANT_LOCAL` (2) times
+`local_time_scale()`, the smallest cell residence time
+min_K φ0 |K| / Q_K, where Q_K is the Darcy flux leaving cell K. A smaller
+`dt_max` given by the user is kept.
+
 ### `verify`: numerical verification
 
 ```bash
