@@ -4,7 +4,7 @@ Data: 2026-10-07. Objeto: `V01_ancoras/` (scripts, `pqi/`, `resultados/`, `figur
 Veredito da auditoria: **issues** (um ponto material; todas as métricas-chave foram recalculadas e concordam).
 
 Scripts e saídas desta auditoria (fora do projeto, somente leitura nos arquivos de V01):
-`/tmp/claude-1001/-home-labmec-Documentos/9eb07181-f416-4057-b498-a6985db7783e/scratchpad/aud/`
+(diretório temporário da auditoria, não arquivado)
 (`audit.py`, `extra.py`, `audit_out.json`, `tab/gen.py`, reexecuções do PHREEQC em subpastas, `selftest.log`).
 Nenhum arquivo de V01, do pacote, da bateria ou de resultados armazenados foi alterado. O único arquivo gravado em V01 é este.
 

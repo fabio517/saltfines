@@ -78,7 +78,7 @@ With the complete 09 run files in place (see [Re-running](#re-running-the-simula
 - `tabelas/*.tex`: all eight files identical to `article/reference/tabelas/`.
 - Figures: the six data figures and `regions.pdf` render pixel-identical (300 dpi, `pdftoppm`) to the PDFs used by
   the manuscript.
-- `numeros.tex`: differs from `article/reference/numeros.tex` in one value and 18 extra macros (see next section).
+- `numeros.tex`: every macro used by the manuscript matches `article/reference/numeros.tex`; the regenerated file has 18 extra, unused macros (see next section).
 
 ### Known differences in numeros.tex
 
@@ -86,10 +86,10 @@ The manuscript v0.9 uses the `numeros.tex` generated for draft v0.4 (repository 
 renamed from `numeros_v04.tex` when v0.9 became the main file. The analysis scripts were changed twice after that, and
 the scripts here are the current ones:
 
-1. `aguaPoroAberto`: `+1.9` in the manuscript, `+2.0` here. On 2026-11-23 the pore volume opened by dissolution was
-   put on the same basis as the total water defect (initial water instead of initial pore volume; commit `6fc59c7`
-   of the article: "na base da agua inicial o poro aberto passa de +1,9% para +2,0%"). The manuscript text (Section 3.2,
-   Code checks, water balance) still prints +1.9 %. **Author decision pending:** update the text to +2.0 % or keep v0.4.
+1. `aguaPoroAberto` (resolved on 2026-12-01): the opened pore volume is on the initial-water basis (article commit
+   `6fc59c7`), +2.0 %. The manuscript printed +1.9 % until 2026-12-01 because that fix was lost when `numeros_v04.tex`
+   became `numeros.tex`; `article/reference/numeros.tex` now carries +2.0, and every macro used by the manuscript
+   matches the regenerated file.
 2. Eighteen macros added on 2026-11-24 (commit `2e26695`: `betaSDados`, `kSecoCinquenta`, `salFechadoVolCinquenta`,
    `salFechadoVolMinUm`, `salUmAnoCinquenta`, `salTrintaAnosCinquenta`, `capSapBaseArr`, `linVDArr`, `linVDAnalArr`,
    `linXDArr`, `radSAnalArr`, `radSMrstArr`, `radSSfArr`, `radSapArr`, `radSigmaArr`, `radVDAnalArr`, `radVDMrstArr`,

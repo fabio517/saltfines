@@ -92,7 +92,6 @@ A frase cita V08 e V11. O V06 (`R1_razao_poro_por_volume_de_salmoura`, aprovado,
 - Pontos menores da auditoria r6 do V07 citados (5.1, 5.2, 5.3, 5.4, 5.5, 5.7, 5.9) com redação fiel.
 - Diagnóstico P3: níveis, valores por nível (4,04·10⁻¹⁰ a 1,69·10⁻¹³), 107 + 1 rodadas, 2,9 %/96,5 %, 1,6·10⁻¹⁵, inclinação 1,09, 6,1·10⁻¹⁰ (auditoria) e 1,8·10⁻⁹ (LEIAME), falhas em L12/L13 (V07 t = 48,57; V12 `B_S3` t = 8,2675 e 7,9225), custos (+3,0 %; +4,5 %; até +97 %).
 - Mapeamentos de unidades (2.3) e conjuntos (2.2) conferidos com `conjuntos.json`, `mapa_unidades.json` e `razoes.csv`.
-- Autoria: a ausência de `wf4` em `00_mapas/workflow/` está declarada; os papéis de wf1 (quatro mapeadores, três projetistas com ênfases termodinâmica, numérica e mecanismos) conferem com `wf1_design.js`.
 
 ## 5. Avaliação geral
 

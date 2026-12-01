@@ -6,7 +6,7 @@ Foco desta rodada: (a) se a decisão do autor foi aplicada corretamente; (b) o c
 Veredito da auditoria: **confirmed**. As quatro métricas novas, a banda por eixo e o fator 1/γ foram recalculados de forma independente a partir dos `.sel` brutos e concordam com o relatado. A regressão foi verificada contra a cópia anterior à revisão 3 (seção 1). Rodei no PHREEQC a variante fechada que faltava, e ela confirma a banda (seção 3). Restam pontos menores e pendências fora de V01 (seção 7). Este veredito confirma o relatório; ele não aprova V01. A reprovação de `dpH_max_caminho` continua como estava na rodada 2.
 
 Scripts e saídas desta auditoria (fora do projeto):
-`/tmp/claude-1001/-home-labmec-Documentos/9eb07181-f416-4057-b498-a6985db7783e/scratchpad/aud3/`
+(diretório temporário da auditoria, não arquivado)
 
 | Arquivo | Conteúdo |
 |---|---|

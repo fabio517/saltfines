@@ -4,7 +4,7 @@ Data: 2026-10-07. Objeto: `V01_ancoras/` após a revisão r2 (`compara.py`, `LEI
 Veredito da auditoria: **confirmed**. Todas as métricas-chave foram recalculadas de forma independente e concordam. O ponto material da rodada 1 foi corrigido. Restam só pontos menores (seção 8). A reprovação de `dpH_max_caminho` continua valendo e, pela regra 2.7 da matriz, a escada segue parada até a decisão do autor. Este veredito confirma o relatório; ele não aprova V01.
 
 Scripts e saídas desta auditoria (fora do projeto):
-`/tmp/claude-1001/-home-labmec-Documentos/9eb07181-f416-4057-b498-a6985db7783e/scratchpad/aud2/`
+(diretório temporário da auditoria, não arquivado)
 (`audit2.py`, `audit2_out.json`, `extra2.py`, `extra3.py`, `tab/gen.py`, `ph/`, uma subpasta por `.pqi` rerodado, `selftest.log`).
 `audit2.py` foi escrito do zero nesta rodada. Ele não importa `compara.py` nem o `audit.py` da rodada 1, usa outro estimador de f\* e escolhe os casos da ponte pelas condições (T, P, m), não pelo número do caso. Não alterei nenhum arquivo de V01, do pacote, da bateria nem dos resultados armazenados; o único arquivo gravado em V01 é este. `md5` de `veredito.json` antes e depois do autoteste de `vcomum`: `04724903928f4bfe41904d93088cbc06`, inalterado.
 

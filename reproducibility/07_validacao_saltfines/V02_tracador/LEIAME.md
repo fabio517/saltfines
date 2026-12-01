@@ -280,7 +280,7 @@ Reprovam, por até duas a três ordens de grandeza, os critérios de precisão d
 - A fórmula n_it ≈ ln(10⁻⁹)/ln(Cr/(1 + Cr)) foi conferida só no traçador C em N = 50 (e N = 100 com Cr = 1), com 5 valores de Cr; a contagem da tentativa falha em Cr = 2 não foi registrada. A leitura do jacobiano (derivada nula de `clip`) é hipótese de mecanismo consistente com as medidas e com a regra de derivação do UFL; o jacobiano não foi montado e inspecionado.
 - Horizonte da salmoura com P presente em S_g = 0,20 (0,4 L/v_l) e em S_g = 0,35 (0,8 L/v_g) reduzido (desvio 2). Em S_g = 0,20 sem P o horizonte completo foi rodado.
 - A deriva de S_l em (b) é amostrada a cada 20 passos e nos instantes de perfil (seção 6.2).
-- A matriz atribui 15 min; o tempo medido foi ~75 min em relógio com ~10 agentes concorrentes (execução original) mais ~30 min na revisão 1.
+- A matriz atribui 15 min; o tempo medido foi ~75 min em relógio com ~10 processos concorrentes (execução original) mais ~30 min na revisão 1.
 
 ## 12. Histórico de revisão
 

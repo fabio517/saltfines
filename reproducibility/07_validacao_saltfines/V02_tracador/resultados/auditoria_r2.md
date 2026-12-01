@@ -1,6 +1,6 @@
 # V02 — Auditoria adversarial, rodada 2
 
-Data: 2026-10-07. Auditor independente. Esta rodada não reutilizou `compara.py`, `v02_util.py` nem o `C1_fem_referencia.py` da bateria: o DG0 de referência, os momentos e as métricas foram reescritos. Scripts e saídas ficam fora da pasta do teste, em `/tmp/claude-1001/-home-labmec-Documentos/9eb07181-f416-4057-b498-a6985db7783e/scratchpad/aud2/`:
+Data: 2026-10-07. Auditor independente. Esta rodada não reutilizou `compara.py`, `v02_util.py` nem o `C1_fem_referencia.py` da bateria: o DG0 de referência, os momentos e as métricas foram reescritos. Scripts e saídas ficam fora da pasta do teste, em (diretório temporário da auditoria, não arquivado):
 
 - `aud2_recomputo.py` e `.json`: recomputo dos grupos (a) e (b), incluindo `byl_*` e `bs5_*`, a partir dos `sf_*.json`, `sf_efl_*.csv` e `phreeqc_*.csv`;
 - `aud2_previsao.py` e `.json`: estado bifásico e previsão de primeira ordem da deriva causada por P, com derivação própria;

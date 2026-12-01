@@ -90,7 +90,7 @@ wait
 $PY compara.py                          # ~20 s: métricas, veredito.json, figuras, tabela da seção 7
 ```
 
-Os dois blocos do saltfines rodam em dois processos (máximo permitido). Nota de procedimento: uma primeira tentativa foi interrompida de fora (um `pkill` de outro agente casou com o nome `roda_saltfines.py`); as rodadas N = 320 do bloco a e Cr = 1 do bloco b foram refeitas com o mesmo script chamado por links simbólicos de outro nome, após fixar `AQUI` no script. O código é o mesmo; o campo `meta.script` dessas rodadas mostra o caminho do link.
+Os dois blocos do saltfines rodam em dois processos (máximo permitido). Nota de procedimento: uma primeira tentativa foi interrompida de fora (um `pkill` de outro processo casou com o nome `roda_saltfines.py`); as rodadas N = 320 do bloco a e Cr = 1 do bloco b foram refeitas com o mesmo script chamado por links simbólicos de outro nome, após fixar `AQUI` no script. O código é o mesmo; o campo `meta.script` dessas rodadas mostra o caminho do link.
 
 ## 6. Resultados
 
