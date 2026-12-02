@@ -1,6 +1,6 @@
 # V06: auditoria adversarial, rodada 5 (pontos de rotulagem e contagem da r4)
 
-Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Não rodei o saltfines nem o PHREEQC: a rodada 4 não mudou entradas nem rodadas, e as rerodadas da r4 já mostraram que os resultados gravados se reproduzem até o último dígito. Meus scripts ficam fora do repositório, em `v06r5/` no scratchpad da sessão:
+Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Não rodei o saltfines nem o PHREEQC: a rodada 4 não mudou entradas nem rodadas, e as rerodadas da r4 já mostraram que os resultados gravados se reproduzem até o último dígito. Meus scripts ficam fora do repositório, em `v06r5/` num diretório temporário não arquivado:
 
 - `aud5.py` lê diretamente:
   - os `sf_{W,G1}_N*_serie.csv`, com o ajuste próprio de x_f(t) na janela [1,5 − 10⁻⁹; 3,3 + 10⁻⁹];
@@ -9,7 +9,7 @@ Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei
 - A RH_corr é resolvida por brentq a partir da minha própria dedução dos saltos de φM − γD e de φC.
 - O script não importa `compara.py`, `compara_W.py` nem `vcomum`. Usei `vcomum` só para conferir a tabela do LEIAME.
 
-Para conferir o patch, comparei com as cópias anteriores à rodada 4, de 12:21, guardadas pelo executor no scratchpad (`bak/`). São estas:
+Para conferir o patch, comparei com as cópias anteriores à rodada 4, de 12:21, guardadas pelo executor num diretório temporário (`bak/`). São estas:
 
 - `compara_W.py`, `compara.py` e `veredito.json`;
 - `metricas_*.json`;

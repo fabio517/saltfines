@@ -1,6 +1,6 @@
 # V05 — Auditoria adversarial, rodada 1
 
-Data: 2026-10-07. Escopo: `V05_redissolucao/` (scripts, `pqi/`, `resultados/`, `figuras/`, `LEIAME.md`) contra a seção V05 de `00_mapas/MATRIZ_VALIDACAO.md` e a entrada `V05` de `00_mapas/matriz_validacao.json`. Nenhum arquivo do teste foi alterado; scripts e saídas da auditoria estão no scratchpad da sessão (`aud05/pq.py`, `pqa.py`, `sfa.py`, `xc.py`, `tr.py`, `tw.py`). `compara.py` não foi reutilizado.
+Data: 2026-10-07. Escopo: `V05_redissolucao/` (scripts, `pqi/`, `resultados/`, `figuras/`, `LEIAME.md`) contra a seção V05 de `00_mapas/MATRIZ_VALIDACAO.md` e a entrada `V05` de `00_mapas/matriz_validacao.json`. Nenhum arquivo do teste foi alterado; scripts e saídas da auditoria estão num diretório temporário não arquivado (`aud05/pq.py`, `pqa.py`, `sfa.py`, `xc.py`, `tr.py`, `tw.py`). `compara.py` não foi reutilizado.
 
 **Veredito: issues.** Todas as métricas-chave foram recalculadas de forma independente e coincidem com o relatado. As falhas de classe D e a explicação por transitório de formação da onda se sustentam (verificação nova abaixo). Há dois pontos materiais: (1) a aprovação de `offset_ordem_tau_*` resulta de um critério trocado depois de ver resultados parciais, e a interpretação física do offset no LEIAME está errada; (2) o achado 3 para o autor (comprimento cinético v_f·τ, largura = 2,57 v_f·τ) é contrariado pelos próprios dados e pela solução de onda progressiva.
 

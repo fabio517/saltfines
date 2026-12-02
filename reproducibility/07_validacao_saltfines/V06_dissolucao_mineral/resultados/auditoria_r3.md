@@ -1,6 +1,6 @@
 # V06: auditoria adversarial, rodada 3 (adendo W, leitura do autor)
 
-Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Meus scripts e saídas ficam fora do repositório, na pasta `v06r3/` do scratchpad da sessão:
+Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Meus scripts e saídas ficam fora do repositório, na pasta `v06r3/` de um diretório temporário não arquivado:
 
 - `aud.py`: lê diretamente os CSV e JSON brutos de `resultados/` (`sf_W*_serie.csv`, `phreeqc_v06_W_*_a0.csv`) e de `V01_ancoras/resultados/`, sem importar `compara.py` nem `compara_W.py`. A RH_corr é resolvida por brentq.
 - `rerun.py`: refaz pelo harness, sem patch e sem gravar em `resultados/`, a rodada W com N = 50 e uma rodada de controle `G1` com N = 50. `G1` tem γ = 1 e φ_max_ratio = 1 + γ·0,05 = 1,0021, isto é, o mesmo inventário n = 0,0021, mas com poro criado igual ao mineral dissolvido.
@@ -79,7 +79,7 @@ O diagnóstico `pqf/form_infl.pqi` testa isso: mesma coluna W, N = 100, α = 0, 
 - qualificar o achado 3 da seção 13.7, o resumo e as notas de `W_rel_P_decomp_agua_de_formacao`: o c_e absoluto é o coerente **com a coluna C2, cujo influente não tem Ca**; o c_e por ΔCa (S3) é o coerente com um influente de salmoura de formação, que é também a situação de campo, onde o CO2 se dissolve na salmoura residente;
 - dizer ao autor que a escolha depende do influente, e não apenas do c_e.
 
-Recomendo registrar o diagnóstico como linha registrada, ou como uma rodada própria do executor com `.pqi` gerado por script. O meu fica só no scratchpad.
+Recomendo registrar o diagnóstico como linha registrada, ou como uma rodada própria do executor com `.pqi` gerado por script. O meu fica só num diretório temporário.
 
 ### 2.3 `W_inventario_n_igual` é tautológica e o valor 0 não corresponde à entrada real
 

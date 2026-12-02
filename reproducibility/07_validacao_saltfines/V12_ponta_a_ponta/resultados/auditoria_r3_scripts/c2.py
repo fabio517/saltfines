@@ -1,7 +1,7 @@
 import sys as _rp_sys, pathlib as _rp_pl  # reproducibility: shared locations (paths.py)
 _rp_sys.path.insert(0, str(next(q for q in _rp_pl.Path(__file__).resolve().parents if (q / "paths.py").is_file())))
 import paths as RP  # noqa: E402
-# Auditoria r3: veredito.json atual contra a copia da r2 (scratchpad/resultados_r2/veredito.json) e contra o B_S3 antigo.
+# Auditoria r3: veredito.json atual contra a copia da r2 (tmp/resultados_r2/veredito.json) e contra o B_S3 antigo.
 import json, sys
 V = (RP.CCS_STR + "/07_validacao_saltfines/V12_ponta_a_ponta/resultados/")
 r2 = json.load(open(sys.argv[1])); r3 = json.load(open(V + "veredito.json"))

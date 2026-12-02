@@ -2,7 +2,7 @@
 """Utilidades comuns das figuras do artigo IJGGC: estilo (base_case.py da tese), tamanhos finais e
 captura das figuras originais da tese para conferir por asserção que os dados plotados são os mesmos.
 Nenhum arquivo da tese ou de 07_validacao_saltfines é alterado: as originais são executadas com a saída
-redirecionada para o scratchpad e a figura é capturada antes de fechar."""
+redirecionada para um diretório temporário e a figura é capturada antes de fechar."""
 import sys as _rp_sys, pathlib as _rp_pl  # reproducibility: shared locations (paths.py)
 _rp_sys.path.insert(0, str(next(q for q in _rp_pl.Path(__file__).resolve().parents if (q / "paths.py").is_file())))
 import paths as RP  # noqa: E402

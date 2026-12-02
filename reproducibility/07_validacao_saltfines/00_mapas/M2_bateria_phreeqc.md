@@ -124,7 +124,7 @@ Os 12 casos de `F4_varredura.csv` foram refeitos pelo CLI, trocando em cópias d
 
 ## 5. Âncoras numéricas para o saltfines (50 °C, 148,04 atm, `pitzer.dat`, CLI 3.8.6)
 
-Cálculos novos [local]/[cálc.], complementares a M3 (que traz `c_s`, `c_g`, `c_e`, `gamma_diss`). Arquivos em `scratchpad/m2/extra/` (efêmero; os `.pqi` são curtos e se refazem em minutos).
+Cálculos novos [local]/[cálc.], complementares a M3 (que traz `c_s`, `c_g`, `c_e`, `gamma_diss`). Arquivos em `tmp/m2/extra/` (efêmero; os `.pqi` são curtos e se refazem em minutos).
 
 | Grandeza | Valor | Observação |
 |---|---|---|
@@ -386,4 +386,4 @@ python 00_mapas/ferramentas/m2_rodar_bateria_local.py --saida /tmp/bateria_local
 python 00_mapas/ferramentas/m2_rodar_bateria_local.py --saida /tmp/x --casos C1_tracador_degrau F3_filtracao_profunda
 ```
 
-O script copia cada `.pqi` para `--saida/<caso>/`, troca a linha `DATABASE` e compara com `resultados/`. Os números derivados (frentes, vazões de CO₂ por célula, varredura F4) vieram de scripts de análise em `scratchpad/m2/` (efêmero) que repetem as definições da bateria; as fórmulas estão nas fichas acima.
+O script copia cada `.pqi` para `--saida/<caso>/`, troca a linha `DATABASE` e compara com `resultados/`. Os números derivados (frentes, vazões de CO₂ por célula, varredura F4) vieram de scripts de análise em `tmp/m2/` (efêmero) que repetem as definições da bateria; as fórmulas estão nas fichas acima.

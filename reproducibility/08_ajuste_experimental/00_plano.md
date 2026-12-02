@@ -1,6 +1,6 @@
 # 08 — Ajuste do saltfines a ensaios de testemunho: plano (etapa 1)
 
-Data: 2026-11-16. Estado: **aguardando aprovação do orquestrador**. Nada foi rodado além dos dois testes curtos da seção 5.
+Data: 2026-11-16. Estado: **aguardando aprovação do autor**. Nada foi rodado além dos dois testes curtos da seção 5.
 saltfines na revisão `0a5f861` (com `README.md` e `physics.py` modificados e não commitados no repositório; não toquei neles).
 Páginas = página física do PDF em `remote/`.
 
@@ -53,7 +53,7 @@ Quatro pares (Δφ, k/k0) medidos secos num mesmo testemunho (Tab. 2, p. 5). Com
 | `yusof2022b.json` | RIC a 0 ppm; passos do protocolo | pp. 5–6 |
 | `bacci2011b.json` | quatro pares (Δφ, Δk), com a divergência entre tabela e texto | Tab. 2, pp. 5–6 |
 
-Nenhuma digitalização é necessária para o ajuste. Só se o orquestrador quiser a série temporal da permeabilidade aparente ao CO2 de Rostami (Fig. 4, p. 7) é que haverá leitura de figura, com `pdftoppm -r 300` e incerteza registrada.
+Nenhuma digitalização é necessária para o ajuste. Só se o autor quiser a série temporal da permeabilidade aparente ao CO2 de Rostami (Fig. 4, p. 7) é que haverá leitura de figura, com `pdftoppm -r 300` e incerteza registrada.
 
 ## 3. Mapeamento experimento → `Params`
 
@@ -141,6 +141,6 @@ Sinal prévio (100 células): a zona seca cobre 3 % do domínio a 10 VPI e 8 % a
 6. Salmoura de Rostami com Ca e Mg: os cloretos de Ca e Mg não secam como halita.
 7. Prazo: se as rodadas de 200 VPI não convergirem com dt_max grande, reduzo a sensibilidade antes de reduzir a malha.
 
-## 9. Alternativa, se o orquestrador preferir
+## 9. Alternativa, se o autor preferir
 
 Fazer de Yusof o conjunto principal (série de salinidade com sal e finos, sete pontos, ajuste de β_a e β_f em dois pontos e previsão dos demais). A conta prévia indica boa concordância (dano aproximadamente linear em ω0). Não recomendo: a concordância dependeria de supor que o sal estava no lugar numa medida feita depois de 30 VP de salmoura, e um árbitro veria isso.

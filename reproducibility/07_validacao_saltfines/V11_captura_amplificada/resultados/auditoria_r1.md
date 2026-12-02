@@ -1,6 +1,6 @@
 # V11 — Auditoria adversarial, rodada 1
 
-Auditor independente. Data: 2026-10-09. Escopo: `V11_captura_amplificada/` (scripts, `pqi/`, `resultados/`, `LEIAME.md`) contra `00_mapas/MATRIZ_VALIDACAO.md` (seção V11) e `matriz_validacao.json` (entrada `V11`). Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi alterado; os scripts do auditor estão no scratchpad da sessão (`audit_v11.py`, `ref_auditor.py`, `acc.py`, `fb.py`) e não importam `compara.py` nem `v11_comum.py`.
+Auditor independente. Data: 2026-10-09. Escopo: `V11_captura_amplificada/` (scripts, `pqi/`, `resultados/`, `LEIAME.md`) contra `00_mapas/MATRIZ_VALIDACAO.md` (seção V11) e `matriz_validacao.json` (entrada `V11`). Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi alterado; os scripts do auditor estão num diretório temporário não arquivado (`audit_v11.py`, `ref_auditor.py`, `acc.py`, `fb.py`) e não importam `compara.py` nem `v11_comum.py`.
 
 **Veredito: issues.** Todas as métricas-chave foram recalculadas a partir das saídas brutas e concordam com o reportado (tabela da seção 5). Os problemas estão na interpretação: uma atribuição de causa no LEIAME é contrariada pelos próprios dados (seção 7, item M1). Há ainda uma alegação de erro na especificação que não procede (item m1) e várias imprecisões menores.
 

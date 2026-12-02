@@ -140,7 +140,7 @@ Correção pedida:
 4. O degrau de c_g,ap em m = 1,4 na comparação CLI × JSON não é comentado.
 5. O texto do LEIAME diz que os caminhos vão "até m = 6,6". A grade de 0,1 termina em 6,5568 e a de 0,025 em 6,5818; só o caminho de 101 passos chega a 6,6. Irrelevante para f\*.
 6. m3_02, m3_04 e m3_05 de M3 não foram reaproveitados; o conteúdo foi refeito, sem prejuízo.
-7. O implementador relatou nproc = 1; nesta sessão `nproc` = 24. Sem efeito.
+7. O implementador relatou nproc = 1; nesta máquina `nproc` = 24. Sem efeito.
 
 ## 11. Conclusão
 

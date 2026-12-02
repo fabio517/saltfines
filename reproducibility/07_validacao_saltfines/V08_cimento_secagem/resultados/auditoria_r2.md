@@ -1,6 +1,6 @@
 # V08: auditoria adversarial, rodada 2
 
-Data: 2026-10-09. Escopo: a revisão r2 de `V08_cimento_secagem/` (LEIAME.md, gera_pqi.py, reator.py, roda_saltfines.py, v3_pos.py, compara.py, pqi/, resultados/, figuras/), com atenção às correções pedidas em `auditoria_r1.md`. Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi alterado. Os scripts e as saídas desta auditoria estão no scratchpad da sessão, em `v08aud2/`: `pq.py` (PHREEQC), `reat.py` e `cmp.py` (reator), `v3.py` e `v3b.py` (VTU do v3 lidos com vtk), `d1.py` (1D) e `rerun.py` (rerodada de controle). Não reutilizei `compara.py`, `reator.estado_np` nem `v3_pos.py`. As taxas, as saturações, os portadores e o skin foram reescritos a partir de `state.py`, `kinetics.py`, `relperm.py` e `observables.py` do pacote.
+Data: 2026-10-09. Escopo: a revisão r2 de `V08_cimento_secagem/` (LEIAME.md, gera_pqi.py, reator.py, roda_saltfines.py, v3_pos.py, compara.py, pqi/, resultados/, figuras/), com atenção às correções pedidas em `auditoria_r1.md`. Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi alterado. Os scripts e as saídas desta auditoria estão num diretório temporário (não arquivado), em `v08aud2/`: `pq.py` (PHREEQC), `reat.py` e `cmp.py` (reator), `v3.py` e `v3b.py` (VTU do v3 lidos com vtk), `d1.py` (1D) e `rerun.py` (rerodada de controle). Não reutilizei `compara.py`, `reator.estado_np` nem `v3_pos.py`. As taxas, as saturações, os portadores e o skin foram reescritos a partir de `state.py`, `kinetics.py`, `relperm.py` e `observables.py` do pacote.
 
 **Veredito: issues.** As correções da r1 estão feitas e conferem: ponte a 60 °C com `charge`, reclassificação do orçamento de finos com estudo de tolerância, e os itens menores. Quase todas as métricas-chave se reproduzem (seção 1). Restam dois problemas materiais, nenhum dos quais inverte uma conclusão:
 
@@ -51,7 +51,7 @@ Data: 2026-10-09. Escopo: a revisão r2 de `V08_cimento_secagem/` (LEIAME.md, ge
 
 Verificações de execução:
 
-- **Rerodada de controle.** `S0_cw0p08_ce0p015_pm3p0_eps15_L1` foi rerodada com `reator.roda_reator` numa pasta do scratchpad. Os campos coincidem com o `.npz` armazenado bit a bit (diferença 0; 2104 passos; n_cuts = 0).
+- **Rerodada de controle.** `S0_cw0p08_ce0p015_pm3p0_eps15_L1` foi rerodada com `reator.roda_reator` numa pasta temporária. Os campos coincidem com o `.npz` armazenado bit a bit (diferença 0; 2104 passos; n_cuts = 0).
 - **Opção de tolerância.** Ao mudar `SOLVER_PARAMETERS` antes de `build_model`, o SNES construído passa a ter `getTolerances()` = (10⁻¹⁰, 10⁻¹², 0, 40). Um modelo construído depois da restauração volta a (10⁻⁹, 10⁻¹¹), e o primeiro mantém a tolerância nova. A troca tem efeito e não vaza para as rodadas da grade.
 - **Sequência de dt.** No estudo de tolerância, a sequência de dt é idêntica à da rodada-base nas 4 rodadas de dt fixo. Na rodada adaptativa os cortes mudam (2, 6 e 4), como o LEIAME declara.
 - **`.pqi` de 50 °C.** Os de r2 são idênticos byte a byte às cópias de r1 (`v08r2/bak/pqi`), e todos os `.pqi` são ASCII (`checar_pqi.py`: OK).
@@ -104,7 +104,7 @@ Verificações de execução:
 6. **Divergência do item menor 4 da r1 (x = 0,4375).** Está resolvida. Os dois textos falam do mesmo número. Nessa célula, D_bruto_rec = D(t = 1,2) = 0,004241, que é também o máximo de D sobre todos os snapshots (o que a r1 chamou de "máximo entre snapshots"). 0,0029 é o máximo só dos snapshots molhados. O valor 0,607 está correto, porque a célula seca em ≈ 1,2 também pela posição da frente. O 0,888 é um limite superior folgado.
 7. **Classe E com R_líq > 0.** Nas linhas de classe E com c_e = 0,015 e c_w físico, R_líq vai até 0,075. Uma parte não estrutural desse tamanho permanece (D irrecuperável por transporte de M). O limiar R_líq ≤ 0,1 para chamar a linha de "só estrutural" é uma escolha do implementador e convém declará-la como tal no desvio 7.
 8. **Harness P3.** `harness_saltfines.py` (linhas 120–140) traz agora `tight_solver` (P3), que faz o mesmo que o `tol_solver` de `reator.py`. Convém citá-lo no LEIAME (seção 3(e)) para não haver dois mecanismos não documentados entre si.
-9. **Processo** (já declarado pelo implementador): cópias de outro teste em `scratchpad/bak/` foram sobrescritas em r2. Os originais nas pastas dos testes não foram afetados. Nada a verificar nos resultados de V08.
+9. **Processo** (já declarado pelo implementador): cópias de outro teste em `tmp/bak/` foram sobrescritas em r2. Os originais nas pastas dos testes não foram afetados. Nada a verificar nos resultados de V08.
 
 ## 4. Itens verificados sem ressalva
 

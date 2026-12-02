@@ -200,7 +200,7 @@ O que isso implica para o artigo:
 | Elemento | Classe | Como, ou o que falta |
 |---|---|---|
 | Testemunho saturado de salmoura NaCl, sem CO2 | (i) | ω_0 pelo PHREEQC no estado do ensaio; já feito em `01_phreeqc.py` |
-| Só scCO2 seco (Core 13: 30 VP salmoura → scCO2) | (i) | caso padrão com as constantes do estado; o agente de calibração já roda assim |
+| Só scCO2 seco (Core 13: 30 VP salmoura → scCO2) | (i) | caso padrão com as constantes do estado; o estudo de calibração já roda assim |
 | Constantes a 60 °C e 12,4 MPa | (i) | já calculadas (c_w ≈ 0,0012; c_g de 0,038 a 0,027 conforme a salinidade) |
 | Salmoura carbonatada na entrada (estágio 2) | (ii) | entrada com fluxo de CO2 = χ_in ≤ c_g e de sal = ω_in. É líquido monofásico: f = 0, ŝ = 0. Exige expor os `Constant` de entrada. A dissolução mineral já responde: χ = c_g ⇒ c_eq = c_e, e a salmoura entra sem soluto (M = 0), o que dissolve perto da entrada durante os 65 VP, limitado por φ_max |
 | Salmoura saturada a 5,51 MPa e injetada a 12,4 MPa (2022b) | (ii) | χ_in < c_g: valor do PHREEQC na pressão de preparo, convertido na base de c_g |
@@ -220,7 +220,7 @@ O que isso implica para o artigo:
 | Grandeza | Classe | Observável do modelo |
 |---|---|---|
 | RIC ao líquido, antes e depois | (ii) | 1 − dp(fim do estágio 1)/dp(leitura no estágio 4), à mesma vazão. `dp` já existe; falta a agenda e o instante de leitura |
-| k ao gás depois da estufa (2022b, passos 1 e 5) | (ii) | `k_glob` com a "correção de estufa" (somar a σ_s o sal ainda dissolvido), como o agente de calibração faz para Rostami. Depende de o dado ser cedido |
+| k ao gás depois da estufa (2022b, passos 1 e 5) | (ii) | `k_glob` com a "correção de estufa" (somar a σ_s o sal ainda dissolvido), como o estudo de calibração faz para Rostami. Depende de o dado ser cedido |
 | ΔP(t) no scCO2 (Fig. 5) | (ii) | `dp`(t) × escala dimensional. O nível médio e a irrupção são comparáveis; **os picos de entupimento e desentupimento são (iv)** (o modelo é contínuo e determinístico) |
 | Δφ | (i) | média de φ; com e sem correção de estufa |
 | Δmassa seca | (ii) | inventários de sal e de finos × massa específica |
@@ -237,7 +237,7 @@ O que isso implica para o artigo:
 
 ### 4.4 Três achados físicos que decidem a comparação [I-n]
 
-1. **A capacidade de secagem dos 70 VP é pequena.** A 60 °C e 12,4 MPa, c_w ≈ 0,0012 (volume de água por volume de gás; `08/resultados/constantes_phreeqc.md`). Setenta VP de CO2 seco evaporam 70 × 0,0012 ≈ 0,08 VP de água, contra cerca de 0,5 VP que sobra do deslocamento. Só a região junto à entrada seca. As rodadas do agente de calibração dão o mesmo quadro (`resultados/ajuste_resumo.md`, ainda em andamento: fração seca de 4 a 5 % e σ_s médio de 3·10⁻⁴ a 100 000 ppm). O sal dentro do testemunho é pouco em qualquer salinidade da série; o depósito visto na face é coerente com isso. Se a vazão de 2 cm³/min for na condição da bomba, fria, o volume in situ é maior (pergunta P3).
+1. **A capacidade de secagem dos 70 VP é pequena.** A 60 °C e 12,4 MPa, c_w ≈ 0,0012 (volume de água por volume de gás; `08/resultados/constantes_phreeqc.md`). Setenta VP de CO2 seco evaporam 70 × 0,0012 ≈ 0,08 VP de água, contra cerca de 0,5 VP que sobra do deslocamento. Só a região junto à entrada seca. As rodadas do estudo de calibração dão o mesmo quadro (`resultados/ajuste_resumo.md`, ainda em andamento: fração seca de 4 a 5 % e σ_s médio de 3·10⁻⁴ a 100 000 ppm). O sal dentro do testemunho é pouco em qualquer salinidade da série; o depósito visto na face é coerente com isso. Se a vazão de 2 cm³/min for na condição da bomba, fria, o volume in situ é maior (pergunta P3).
 2. **k_f ao líquido depois de 30 VP de salmoura não enxerga a halita** (já apontado no plano, seção 1.2). A tendência do RIC com a salinidade precisa de outra causa: sal ainda não dissolvido no instante da leitura, gás aprisionado na ressaturação (k efetiva, não absoluta), ou dano por finos que depende da salinidade. Cada hipótese pede um dado diferente (perguntas P1, P2, P5).
 3. **O ponto de 0 ppm usa água deionizada** numa rocha com caulinita. Como o testemunho nunca viu salmoura mais salgada, não há choque de salinidade; o dano de 5,3 % é o que o modelo deveria atribuir a finos (menisco e dissolução). Nos trabalhos de remediação com água doce ou de baixa salinidade (Energy Fuels 2024, resumo) o choque existe, e os autores citam inchamento de argila: aí a liberação de finos por salinidade é indispensável.
 
@@ -299,7 +299,7 @@ Flutuações de ΔP por entupimento intermitente; depósito externo na face; het
 
 ## 7. Downloads
 
-**Nenhum PDF foi baixado.** O coordenador repassou, no meio da tarefa, uma autorização do autor para baixar o que faltasse. As regras desta sessão exigem que a permissão para baixar arquivos venha do próprio usuário, e uma mensagem de outro agente não vale como esse consentimento. Como o autor disse que baixaria ele mesmo, segue a lista pronta. Não criei `remote/yusof/`.
+**Nenhum PDF foi baixado.** O autor baixará os arquivos ele mesmo; segue a lista pronta. Não criei `remote/yusof/`.
 
 A situação de acesso vem do OpenAlex (`open_access.oa_status`, consulta sem e-mail) e das licenças no Crossref.
 

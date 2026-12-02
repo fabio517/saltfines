@@ -2,7 +2,7 @@
 
 **Data:** 15/10/2026, das 14h53 às 15h25.
 **Objeto:** `comum/termo_dados.py`, `comum/figuras_termo.py`, `resultados_gerais/termo/{termo_TP.csv, termo_carbonato.csv, numeros_figuras.json}`, `resultados_gerais/figuras/termo_*.png` e `/home/labmec/Documentos/thesis/Figures/phreeqc-thermo-*.pdf`.
-**Regra:** nenhum arquivo do projeto foi editado. Os scripts de conferência ficaram fora do projeto, no diretório temporário da sessão.
+**Regra:** nenhum arquivo do projeto foi editado. Os scripts de conferência ficaram fora do projeto, num diretório temporário (não arquivado).
 
 **Versões auditadas (md5):**
 

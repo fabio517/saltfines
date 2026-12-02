@@ -10,7 +10,7 @@ Scripts e saídas desta auditoria (fora do projeto):
 
 ## 1. O que mudou entre r1 e r2 (diff de `compara.py`)
 
-Comparei `compara.py` com a cópia da rodada 1 (`scratchpad/compara_r0.py`). O diff mostra só quatro grupos de mudança:
+Comparei `compara.py` com a cópia da rodada 1 (`tmp/compara_r0.py`). O diff mostra só quatro grupos de mudança:
 
 - piso de tolerância = largura total `(máx − mín)/central`, mais o bloco `piso_tolerancia_V05_V12_info` e a asserção de que o central está dentro da banda;
 - métrica registrada `suavidade_c_g_ap_CLI_vs_JSON`;

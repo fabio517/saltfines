@@ -5,7 +5,7 @@
 
 ## 1. Estado anterior usado na comparação
 
-O diretório não é versionado: `git status` mostra a pasta inteira como não monitorada. Por isso o estado anterior às decisões foi tirado do instantâneo `scratchpad/full_backup/`, de 09/10/2026 18:12. Três fatos mostram que esse instantâneo é o estado de antes:
+O diretório não é versionado: `git status` mostra a pasta inteira como não monitorada. Por isso o estado anterior às decisões foi tirado do instantâneo `tmp/full_backup/`, de 09/10/2026 18:12. Três fatos mostram que esse instantâneo é o estado de antes:
 
 - o `RELATORIO_VALIDACAO.md` dele tem o mesmo md5 (`7526e13c…`) da cópia `bak/` que o executor fez antes de editar;
 - os `veredito.json` de V03 e V06 têm o mesmo md5 do estado atual (são os testes que não foram reexecutados);
@@ -79,7 +79,7 @@ Nenhuma reprovação que seja falha genuína de modelo, de código ou de discret
 
 ## 5. Tabelas e figura geradas contra o relatório (item 4)
 
-Montei uma árvore temporária (`scratchpad/aud_dec_r1/`) com `comum/` copiado, links para V01..V12 e `00_mapas`, e uma `resultados_gerais/` vazia. Nela rodei `aplica_decisoes.py --verifica`, `gera_tabela_mestra.py`, `tabelas_relatorio.py` e `gera_painel.py`, todos com saída 0.
+Montei uma árvore temporária (`tmp/aud_dec_r1/`) com `comum/` copiado, links para V01..V12 e `00_mapas`, e uma `resultados_gerais/` vazia. Nela rodei `aplica_decisoes.py --verifica`, `gera_tabela_mestra.py`, `tabelas_relatorio.py` e `gera_painel.py`, todos com saída 0.
 
 - `tabela_mestra.csv`, `tabelas_relatorio.md`, `auditorias.csv`, `tempos_diagnostico_solver.csv` e `painel_validacao.png` saíram **idênticos byte a byte** aos armazenados.
 - `tabela_resumo.md` difere só no carimbo de hora da linha 3.

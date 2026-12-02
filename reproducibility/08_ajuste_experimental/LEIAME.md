@@ -1,6 +1,6 @@
 # 08 — Ajuste do saltfines a ensaios de testemunho
 
-Data: 2026-11-16. Etapa 2 do plano em [00_plano.md](00_plano.md), com os ajustes do orquestrador e do revisor (M5).
+Data: 2026-11-16. Etapa 2 do plano em [00_plano.md](00_plano.md), com os ajustes do autor e do revisor (M5).
 saltfines na revisão `0a5f861` (com `README.md` e `physics.py` modificados e não commitados, intocados). Nenhum arquivo do
 pacote, da tese ou da pasta 07 foi alterado. Sem commits. Páginas = página física do PDF em `remote/`.
 Notação: o artigo escreve **β_s**; no pacote e nos JSON o mesmo coeficiente é `beta_a`.
@@ -292,7 +292,7 @@ Leitura:
 
 Escolha do painel (c): Yusof ficou no texto e na tabela da seção 8. A comparação dele pede três leituras por ponto e
 uma explicação de protocolo, e não se lê num relance. Bacci mostra de imediato as três curvas de β_s contra dado
-independente. O caso base não entra nesta figura (vai na Fig. 6, de outro agente). Sem finos nas barras: a rodada
+independente. O caso base não entra nesta figura (vai na Fig. 6, feita à parte). Sem finos nas barras: a rodada
 central não tem finos, porque o ensaio não os viu. As curvas do painel (c) usam a porosidade inicial de Bacci (0,2259).
 
 ## 11. Limitações

@@ -1,6 +1,6 @@
 # V05: auditoria adversarial, rodada 2
 
-Data: 2026-10-07. Escopo: `V05_redissolucao/` após a revisão r1 (scripts, `pqi/`, `resultados/`, `figuras/`, `LEIAME.md`), comparado com a seção V05 de `00_mapas/MATRIZ_VALIDACAO.md` e com a entrada `V05` de `00_mapas/matriz_validacao.json`. A auditoria não alterou nenhum arquivo do teste. `compara.py` e `roda_phreeqc.py` não foram reutilizados. Os scripts da auditoria estão no scratchpad da sessão (`aud05r2/`):
+Data: 2026-10-07. Escopo: `V05_redissolucao/` após a revisão r1 (scripts, `pqi/`, `resultados/`, `figuras/`, `LEIAME.md`), comparado com a seção V05 de `00_mapas/MATRIZ_VALIDACAO.md` e com a entrada `V05` de `00_mapas/matriz_validacao.json`. A auditoria não alterou nenhum arquivo do teste. `compara.py` e `roda_phreeqc.py` não foram reutilizados. Os scripts da auditoria estão num diretório temporário não arquivado (`aud05r2/`):
 
 - `sweep.py`: reimplementação independente do esquema discreto;
 - `sfa.py`, `s0s1.py`, `extra.py`, `bal.py`: métricas;

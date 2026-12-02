@@ -80,7 +80,7 @@ O item (iii) de 1.2 e a seção 1.5 tratam a suspensão como dependente só da c
 
 ### 3.5 Tom e forma
 
-- O texto está em pt-BR acadêmico, sem jargão de IA. A única ocorrência de inglês fora de nomes de arquivo é o rótulo de veredito "issues" (tabelas 1.2 e 4.2, e "**issues**" na 5.6), copiado dos relatórios de auditoria. Sugestão: glosar uma vez ("issues, isto é, com pendência material") ou usar "com pendências" no texto corrido, mantendo o rótulo nas tabelas geradas.
+- O texto está em pt-BR acadêmico, sem jargão. A única ocorrência de inglês fora de nomes de arquivo é o rótulo de veredito "issues" (tabelas 1.2 e 4.2, e "**issues**" na 5.6), copiado dos relatórios de auditoria. Sugestão: glosar uma vez ("issues, isto é, com pendência material") ou usar "com pendências" no texto corrido, mantendo o rótulo nas tabelas geradas.
 - Glossário: "w_g = fração de água no gás (= c_w no fechamento constante)". Pelo `state.py` (matriz, V01), w_g = min(c_w, 1 − z). Corrigir para "min(c_w, 1 − z)".
 - Figura 1(b): o título diz "matrix 2.6", mas inclui o rótulo D [solver], que não é classe da 2.6 (a legenda avisa). O número "2" sobre a barra hachurada de V12 fica ilegível. Ajuste cosmético.
 

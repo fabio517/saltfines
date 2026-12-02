@@ -12,7 +12,7 @@ Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi
 
 ## 1. Aderência à especificação
 
-- As séries (a) a (d) seguem a matriz. Os Params lidos de cada `resultados/saltfines/*.json` são os seguintes (`recalc_r3.txt`; tabela de Params impressa na sessão):
+- As séries (a) a (d) seguem a matriz. Os Params lidos de cada `resultados/saltfines/*.json` são os seguintes (`recalc_r3.txt`; tabela de Params impressa no terminal):
   - (a): `mesh_cells = N` e `dt_max = 20/N` (0,04; 0,02; 0,01; 0,005);
   - (b) e (d): só a malha, com `dt_max = 0,02`;
   - (c): `domain_length = 6`, `tau_salt = τ`, `tau_strand = 0,25τ`, `dt_max = dx/5`, `dt_init = min(0,005; dt_max)`;

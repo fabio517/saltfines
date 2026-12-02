@@ -1,6 +1,6 @@
 # V02 — Auditoria adversarial, rodada 1
 
-Data: 2026-10-07. Auditor independente (não reutilizou `compara.py`). Scripts e saídas da auditoria ficam fora da pasta do teste, no diretório temporário da sessão: `aud_a.py` (recomputo do grupo a e do PHREEQC a partir dos brutos), `aud_b.py` (grupo b), `aud_fd.py` (rodadas Firedrake próprias, jobs A, B e T) e `aud_fd_{A,B,T}.json`. Nenhum arquivo do pacote, da bateria ou dos resultados do executor foi alterado. No máximo 2 processos Firedrake simultâneos, `OMP_NUM_THREADS=1`.
+Data: 2026-10-07. Auditor independente (não reutilizou `compara.py`). Scripts e saídas da auditoria ficam fora da pasta do teste, num diretório temporário não arquivado: `aud_a.py` (recomputo do grupo a e do PHREEQC a partir dos brutos), `aud_b.py` (grupo b), `aud_fd.py` (rodadas Firedrake próprias, jobs A, B e T) e `aud_fd_{A,B,T}.json`. Nenhum arquivo do pacote, da bateria ou dos resultados do executor foi alterado. No máximo 2 processos Firedrake simultâneos, `OMP_NUM_THREADS=1`.
 
 **Veredito: issues.** Todos os números-chave reportados foram reproduzidos (tabela da seção 2). O problema está na interpretação das três reprovações de "precisão de máquina": o mecanismo do traçador C (piso de cauda e corte de passo com Cr = 2) foi atribuído genericamente à tolerância do Newton. A causa real é um jacobiano degenerado em C = 0. Isso contradiz a frase da seção 8 do LEIAME ("sem qualquer sinal de defeito no fluxo de face"). Além disso, um desvio de escopo (horizonte da salmoura em (b)) foi feito por custo, embora fosse viável.
 

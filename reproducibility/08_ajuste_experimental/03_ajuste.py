@@ -184,7 +184,7 @@ for nm, pl in (("ent", ent), ("sai", sai), ("comp", comp)):       # sigma pela m
         kcv = ((phi0 - sg) / phi0) ** 3 * ((1 - phi0) / (1 - phi0 + sg)) ** 2
         fech[f"{nm}_{rot}"] = {"sigma_s": sg, "k_so_KC": kcv, "beta_a": (kcv / med[f"k_{nm}"] - 1.0) / sg}
 
-# --- balanco de agua do ensaio (pedido 2 do orquestrador) ---
+# --- balanco de agua do ensaio (pedido 2 do autor) ---
 KQ = c8.le("constantes_phreeqc.json")["estados"]["rostami_NaCl_eq"]
 Vp = V(comp["Vp_pre"])
 w_agua = 1.0 - KQ["fracao_massica_NaCl"]

@@ -5,7 +5,7 @@ Data: 2026-10-09. Objeto: `V10_deposito_sal/` na revisão r3 (LEIAME.md, compara
 Script e saídas desta auditoria em `resultados/auditoria_r4/`:
 
 - `recalc_r4.py` → `recalc_r4.txt`, `recalc_r4.json`. Lê só `resultados/saltfines/*.npz|json` e não importa `compara.py`. Recalcula x_dry(t) do perfil de S_l (cruzamento ascendente de 0,30 por interpolação linear) e o compara com o x_dry gravado. Calcula, por rodada (a, f × S0, S1, S1g × 500 a 4000 células; g1, g2 × S0, S1 × 500 e 1000), em dk = 2, 4 e 8: law_ratio(t), fração recuperada, F_a/(v T_a), depósito/T_a, law_ratio do estado final, excesso, deriva de Sa_prev, deriva de T_a sozinha, T_a final/primeira amostra e a decomposição da deriva em φ_a, S_l,a, ω_a e ψ_l,a. Faz também sensibilidades em 4000 células (x_dry próprio, v local recuada, v global ajustada, meia-janela do depósito de 0,1 e 0,5), a ordem observada e os limites de Richardson.
-- A variante pontual em x e a comparação veredito.json × veredito.md × tabela do LEIAME foram feitas com trechos curtos na sessão. Os resultados estão nas seções 3 e 5.
+- A variante pontual em x e a comparação veredito.json × veredito.md × tabela do LEIAME foram feitas com trechos curtos de código. Os resultados estão nas seções 3 e 5.
 
 Não rodei Firedrake nem o `compara.py`, que regravaria `resultados/`. Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi alterado. Os `npz`/`json` de `resultados/saltfines/` têm data de 2026-10-07 (nada foi regravado depois da r3), e nenhum arquivo de `co2-injection/` é mais novo que `auditoria_r3.md`.
 

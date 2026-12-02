@@ -1,6 +1,6 @@
 # V06: auditoria adversarial, rodada 6 (pontos de contabilidade da r4, regra 2.7 e contagens)
 
-Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Removi também um `__pycache__/roda_W.cpython-312.pyc` que a minha importação de `roda_W.py` tinha gerado. Meus scripts e saídas ficam fora do repositório, em `v06r6/` no scratchpad da sessão:
+Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Removi também um `__pycache__/roda_W.cpython-312.pyc` que a minha importação de `roda_W.py` tinha gerado. Meus scripts e saídas ficam fora do repositório, em `v06r6/` num diretório temporário não arquivado:
 
 - `aud6.py`: lê os `sf_*_serie.csv/json` das 23 rodadas e recalcula o balanço |φM − γD + saída|/(γ·D_tot,max) a partir das colunas M_tot, D_tot e M_saida_acum, com o γ do `meta`. Lê também `n_cuts` e `patches` do `meta`, e os passos com dt reduzido a partir das diferenças de `t`.
 - `aud6b.py`: compara linha a linha o `veredito.json` atual com a cópia anterior à rodada 5 (`v06r5/bak/`, de 13:01 a 13:03, isto é, o estado auditado na r5). Compara também `metricas_*.json` (dados e `meta`, sem o carimbo de data) e as figuras (md5). Por fim, refaz as contagens.

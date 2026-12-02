@@ -1,6 +1,6 @@
 # V06 — Auditoria adversarial, rodada 1
 
-Auditor independente. Nada em `V06_dissolucao_mineral/` foi alterado além deste arquivo. Scripts próprios de recomputação (fora do repositório): `scratchpad/v06aud/aud.py`, `aud2.py`, `aud3.py` (leitura direta dos CSV/JSON/.sel de `resultados/`, sem importar `compara.py`) e `rerun.py` (rodada saltfines independente via harness, sem gravar em `resultados/`).
+Auditor independente. Nada em `V06_dissolucao_mineral/` foi alterado além deste arquivo. Scripts próprios de recomputação (fora do repositório): `tmp/v06aud/aud.py`, `aud2.py`, `aud3.py` (leitura direta dos CSV/JSON/.sel de `resultados/`, sem importar `compara.py`) e `rerun.py` (rodada saltfines independente via harness, sem gravar em `resultados/`).
 
 **Veredito da auditoria: `issues`.** Todas as métricas numéricas foram recomputadas e conferem. Há dois pontos materiais de interpretação ou de decisão de aprovação (seção 1) e alguns pontos menores (seção 2).
 

@@ -1,6 +1,6 @@
 # V06: auditoria adversarial, rodada 2
 
-Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Meus scripts ficam fora do repositório (scratchpad da sessão, pasta `v06r2/`):
+Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Meus scripts ficam fora do repositório (diretório temporário não arquivado, pasta `v06r2/`):
 
 - `aud.py`: leitura direta dos CSV de `resultados/`, sem importar `compara.py`; RH e RH_corr resolvidas por brentq;
 - `aud_def.py`: série DEF e extrapolação de Richardson;

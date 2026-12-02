@@ -2,7 +2,7 @@
 
 Data: 2026-10-07. Objeto: `V04_filtracao/` (LEIAME.md, gera_f3.py, roda_phreeqc.py, roda_saltfines.py, ref_dg0.py, compara.py, resultados/, figuras/). O pacote saltfines, a bateria e os resultados armazenados foram apenas lidos. Nenhum arquivo do implementador foi alterado; esta auditoria é o único arquivo escrito em `resultados/`.
 
-Scripts e saídas da auditoria (escritos do zero, sem reaproveitar `compara.py` nem `ref_dg0.py`), no scratchpad da sessão:
+Scripts e saídas da auditoria (escritos do zero, sem reaproveitar `compara.py` nem `ref_dg0.py`), num diretório temporário não arquivado:
 (diretório temporário da auditoria, não arquivado)
 - `rec.py` → `rec.out`: recálculo de todas as métricas-chave a partir dos CSV brutos (PHREEQC e saltfines);
 - `myref.py` → `myref.out`: reimplementação própria do esquema DG0 upwind + Euler implícito com os fechamentos do pacote (Newton 2×2 com Jacobiana por diferenças finitas, independente de `ref_dg0.py`);

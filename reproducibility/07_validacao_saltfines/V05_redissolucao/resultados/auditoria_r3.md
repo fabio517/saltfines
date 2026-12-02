@@ -1,6 +1,6 @@
 # V05: auditoria adversarial, rodada 3
 
-Data: 2026-10-07. Escopo: `V05_redissolucao/` após a revisão r2 (70 rodadas do saltfines, 64 `.pqi`, `veredito.json` com 135 linhas, `LEIAME.md`), comparado com a seção V05 de `00_mapas/MATRIZ_VALIDACAO.md` e com a entrada `V05` de `00_mapas/matriz_validacao.json`. A auditoria não alterou nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados. `compara.py` não foi reutilizado. Os scripts da auditoria estão no scratchpad da sessão (`aud05r3/`):
+Data: 2026-10-07. Escopo: `V05_redissolucao/` após a revisão r2 (70 rodadas do saltfines, 64 `.pqi`, `veredito.json` com 135 linhas, `LEIAME.md`), comparado com a seção V05 de `00_mapas/MATRIZ_VALIDACAO.md` e com a entrada `V05` de `00_mapas/matriz_validacao.json`. A auditoria não alterou nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados. `compara.py` não foi reutilizado. Os scripts da auditoria estão num diretório temporário não arquivado (`aud05r3/`):
 
 - `r3_metricas.py`: conformidade de `Params`/patches/`n_cuts` e `vf_code` (janelas spec, dev e locais) das 70 rodadas, a partir de `sf_*.json` e `sf_*_serie.json`;
 - `r3_cruzadas.py`: `rel_P`, `delta_estr`, desvio físico, S0/S1 (janelas spec, dev e L = 40);

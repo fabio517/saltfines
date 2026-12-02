@@ -321,7 +321,7 @@ Coluna "Passou": sim, **não** ou registrado (sem critério numérico, ou classe
 5. Calcita "23,8 (valor da bateria)" (aceito): 23,8 vem do texto da matriz; o B4 usa 24,3 e o D4 usa 10. Corrigidos o `gera_pqi.py` (docstring) e a seção 2. Sem efeito nos resultados (5·10⁻¹²); os `.pqi` não mudam.
 6. Limiar 0,1 da classe E (aceito): é escolha desta revisão e agora está declarado no desvio 7 e na nota de cada linha E (que informa a parcela cinética residual).
 7. P3 `tight_solver` do harness (aceito): citado na seção 3(e). V08 mantém `reator.tol_solver`, equivalente; as rodadas de tolerância não foram refeitas.
-8. Backup em área compartilhada (já declarado): os backups desta revisão foram feitos num diretório próprio do scratchpad (`v08r3/bak`).
+8. Backup em área compartilhada (já declarado): os backups desta revisão foram feitos num diretório temporário próprio (`v08r3/bak`).
 9. Resolução do x = 0,4375 e verificações: os valores recalculados pelo auditor para as demais métricas concordam com as nossas; nada mais foi alterado.
 
 *Re-execução:* só `compara.py` (3,8 s; o `v3_pos.py` é chamado por ele). As 80 rodadas do reator, as 8 do 1D e as rodadas do PHREEQC não foram refeitas: nenhuma das duas correções muda dados de entrada.

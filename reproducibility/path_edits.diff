@@ -1632,7 +1632,7 @@
 -RAIZ = "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines"
 +RAIZ = (RP.CCS_STR + "/07_validacao_saltfines")
  AQUI = os.path.dirname(os.path.abspath(__file__))
--TRAB = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-1001/-home-labmec-Documentos/9eb07181-f416-4057-b498-a6985db7783e/scratchpad/replay_v07"
+-TRAB = sys.argv[1] if len(sys.argv) > 1 else "/tmp/scratch/replay_v07"
 +TRAB = sys.argv[1] if len(sys.argv) > 1 else str(RP.OUTPUT / "scratch" / "replay_v07")
  
  
@@ -2419,7 +2419,7 @@
      m.advance_to_pvi(0.02*k)
  s = snapshot(m, extra_rates=False)
  out = {k: np.asarray(s[k], float) for k in ("x","S_l","Y","A","Sa","phi","C","psi_l","f","Sf","D","P")}
--np.savez(f"/tmp/claude-1001/-home-labmec-Documentos/9eb07181-f416-4057-b498-a6985db7783e/scratchpad/aud/diag_{conj}.npz", **out, n_cuts=m.n_cuts, t=m.t)
+-np.savez(f"/tmp/scratch/aud/diag_{conj}.npz", **out, n_cuts=m.n_cuts, t=m.t)
 +np.savez(f"{RP.OUTPUT}/scratch/aud/diag_{conj}.npz", **out, n_cuts=m.n_cuts, t=m.t)
  print(conj, "n_cuts", m.n_cuts, "t", m.t, "salt_err", m.balance_errors()["salt_err"])
 --- original/07_validacao_saltfines/V10_deposito_sal/resultados/auditoria_r1/recalc_c.py
@@ -3437,7 +3437,7 @@
 +import sys as _rp_sys, pathlib as _rp_pl  # reproducibility: shared locations (paths.py)
 +_rp_sys.path.insert(0, str(next(q for q in _rp_pl.Path(__file__).resolve().parents if (q / "paths.py").is_file())))
 +import paths as RP  # noqa: E402
- # Auditoria r3: veredito.json atual contra a copia da r2 (scratchpad/resultados_r2/veredito.json) e contra o B_S3 antigo.
+ # Auditoria r3: veredito.json atual contra a copia da r2 (tmp/resultados_r2/veredito.json) e contra o B_S3 antigo.
  import json, sys
 -V = "/home/labmec/Documentos/hidro-geo-quim/CCS_Injetividade/07_validacao_saltfines/V12_ponta_a_ponta/resultados/"
 +V = (RP.CCS_STR + "/07_validacao_saltfines/V12_ponta_a_ponta/resultados/")
@@ -4044,7 +4044,7 @@
 @@ -3,6 +3,9 @@
  captura das figuras originais da tese para conferir por asserção que os dados plotados são os mesmos.
  Nenhum arquivo da tese ou de 07_validacao_saltfines é alterado: as originais são executadas com a saída
- redirecionada para o scratchpad e a figura é capturada antes de fechar."""
+ redirecionada para um diretório temporário e a figura é capturada antes de fechar."""
 +import sys as _rp_sys, pathlib as _rp_pl  # reproducibility: shared locations (paths.py)
 +_rp_sys.path.insert(0, str(next(q for q in _rp_pl.Path(__file__).resolve().parents if (q / "paths.py").is_file())))
 +import paths as RP  # noqa: E402

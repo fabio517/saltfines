@@ -7,7 +7,7 @@ Data: 2026-10-09. Objeto: a revisão 5 do V07 e a revisão "r4" do V12, que atri
 - `../00_mapas/MATRIZ_VALIDACAO.md` (seções 2.6 e 2.7, blocos V07 e V12) e `co2-injection/participants/fabio_martins/saltfines/model.py`.
 
 Scripts e saídas desta auditoria estão em `resultados/auditoria_r5_scripts/`. Nenhum deles importa `tight_solver`, `tight_build`, `newton_counter`, `compara.py`, `metricas.py` nem os `analisa_*.py` do executor.
-- `indep_v07.py` e `indep_v12.py`: trocam a tolerância **por um caminho diferente do P3**. Constroem o `Model` com o padrão do pacote e chamam `m.solver.snes.setTolerances(rtol, atol)` depois. Gravam só no rascunho da sessão; nada vai para `series/`, `saltfines/` ou `solver_tight/`.
+- `indep_v07.py` e `indep_v12.py`: trocam a tolerância **por um caminho diferente do P3**. Constroem o `Model` com o padrão do pacote e chamam `m.solver.snes.setTolerances(rtol, atol)` depois. Gravam só num diretório temporário; nada vai para `series/`, `saltfines/` ou `solver_tight/`.
 - `drift_v07.py`: deriva de sal por passo tirada de `Model.balance_errors()` (diferença entre passos consecutivos), sem a identidade do resíduo, cruzada com a norma final do SNES (monitor).
 - `a5_arquivos.py` → `a5_arquivos.out`: rechecagem dos arquivos gravados (níveis, reprodução L9, máximos, sequências de passos, séries alinhadas, custo, V12).
 - `a5_rodadas.jsonl`: as 18 rodadas Firedrake desta auditoria (no máximo 3 simultâneas, `OMP_NUM_THREADS=1`).

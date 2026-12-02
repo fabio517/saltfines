@@ -131,7 +131,7 @@ caso base for rodado de novo com outros χ, σ_ai ou λ_f: nesse caso, rode o `e
 `ga_snippet.tex` vai logo depois de `\begin{document}`, antes do `\twocolumn[{...}]`. Ele abre uma
 página em coluna única com "Graphical abstract" (título, autores, imagem a 13 cm) e "Highlights",
 e zera a numeração para o artigo começar na página 1. Testado com uma cópia do `main.tex` no
-scratchpad: compila sem erro e sem *overfull*. Ao usá-lo, apague a seção "Highlights (separate
+diretório temporário: compila sem erro e sem *overfull*. Ao usá-lo, apague a seção "Highlights (separate
 file at submission)" do fim do artigo. O highlight 5 segue como `\todo`.
 
 ## Pendências para o autor

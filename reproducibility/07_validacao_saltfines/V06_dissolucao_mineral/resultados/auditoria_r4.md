@@ -1,6 +1,6 @@
 # V06: auditoria adversarial, rodada 4 (adendo W revisado)
 
-Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Meus scripts e saídas ficam fora do repositório, na pasta `v06r4/` do scratchpad da sessão:
+Fiz esta auditoria de forma independente. Em `V06_dissolucao_mineral/` só criei este arquivo. Meus scripts e saídas ficam fora do repositório, na pasta `v06r4/` de um diretório temporário não arquivado:
 
 - `aud.py`: lê diretamente os `.sel` brutos de `resultados/saida_phreeqc/` (colunas `v06_W_N*_a0` e `v06_W_N*_form_a0`) e os `sf_{W,G1,W_eps2,W_cabs}_N*_serie.csv`, além de `V01_ancoras/resultados/{ancoras,conjuntos}.json`. Não importa `compara.py`, `compara_W.py` nem `vcomum`. A RH_corr é resolvida por brentq a partir da minha própria dedução das condições de salto.
 - `rerun.py`: refaz pelo harness, sem patch e sem gravar em `resultados/`, duas rodadas que a auditoria r3 não tinha refeito: `G1` com N = 200 e `W_cabs` com N = 100. O c_e de `W_cabs` foi recalculado por mim a partir do `.sel` (ΔCa = 0,0395096076964 → c_e = 0,001339065137588742, igual ao gravado no `meta`). Rodaram no máximo 2 processos Firedrake ao mesmo tempo, com `OMP_NUM_THREADS=1`.

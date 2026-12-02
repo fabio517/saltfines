@@ -29,7 +29,7 @@ Não alterei nenhum arquivo de V01, do pacote, da bateria nem dos resultados arm
 
 ## 1. Regressão: antes e depois da revisão 3
 
-Referência de comparação: a cópia `scratchpad/v01_bak/`. O md5 do seu `veredito.json`, `04724903928f4bfe41904d93088cbc06`, é o registrado na auditoria r2, logo ela é o estado auditado na r2. Fiz a comparação chave a chave (`regr.py`, `regr2.py`).
+Referência de comparação: a cópia `tmp/v01_bak/`. O md5 do seu `veredito.json`, `04724903928f4bfe41904d93088cbc06`, é o registrado na auditoria r2, logo ela é o estado auditado na r2. Fiz a comparação chave a chave (`regr.py`, `regr2.py`).
 
 - **`veredito.json`.** Passou de 48 para 52 linhas.
   - As 48 métricas anteriores, comparadas pelo nome, são idênticas em todos os campos (valor, referência, tolerância, passou, classe, nota, conjunto, grupo). Só muda o carimbo `data`.

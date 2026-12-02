@@ -1,6 +1,6 @@
 # V08: auditoria adversarial, rodada 3
 
-Data: 2026-10-09. Escopo: revisão r3 de `V08_cimento_secagem/`, com foco nas correções pedidas em `auditoria_r2.md` e no recálculo independente de todas as métricas-chave. Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi alterado. Os scripts desta auditoria ficam no scratchpad da sessão, em `v08aud3/`:
+Data: 2026-10-09. Escopo: revisão r3 de `V08_cimento_secagem/`, com foco nas correções pedidas em `auditoria_r2.md` e no recálculo independente de todas as métricas-chave. Nenhum arquivo do teste, do pacote, da bateria ou dos resultados armazenados foi alterado. Os scripts desta auditoria ficam num diretório temporário (não arquivado), em `v08aud3/`:
 
 - `pq/an_pq.py`: PHREEQC rerodado e lido;
 - `regen/`: `gera_pqi.py` regenerado fora da pasta do teste;

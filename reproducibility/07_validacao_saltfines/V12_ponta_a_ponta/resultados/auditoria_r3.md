@@ -7,7 +7,7 @@ Foco desta rodada: S3 com a leitura do autor (γ_diss = 0,042, c_e físico), pro
 Método: scripts próprios em `resultados/auditoria_r3_scripts/`, que não importam `compara.py` nem os scripts da r1 e da r2:
 
 - `c1.py`: recálculo, a partir dos `.json`/`.npz`, do skin_k e do k_glob offline (pesos de Hawkins integrados exatamente por célula, k_glob = L/Σ(dx/κ)), de ∫D, ∫Sf, da parcela de sal, da atribuição em 800, 1000 e 2000 células, das bandas centradas em S2 e em S3, do estado da rocha em x ≈ 5, da chegada do CO2 (primeiro passo com fluxo > 10⁻⁶ em x = L, em t_n − dt/2), da série de malha de S3 (com e sem o termo de sal) e de balanços e cortes nas 52 rodadas;
-- `c2.py`: comparação linha a linha de `veredito.json` com a cópia da r2 (`scratchpad/resultados_r2/veredito.json`, de 2026-10-08 00:18) e do `B_S3A.json` com a cópia do `B_S3.json` original (`scratchpad/B_S3_antigo.json.bak`, de 2026-10-07 23:33, mesma data do `.npz`). As duas cópias estão no scratchpad da sessão, que é temporário;
+- `c2.py`: comparação linha a linha de `veredito.json` com a cópia da r2 (`tmp/resultados_r2/veredito.json`, de 2026-10-08 00:18) e do `B_S3A.json` com a cópia do `B_S3.json` original (`tmp/B_S3_antigo.json.bak`, de 2026-10-07 23:33, mesma data do `.npz`). As duas cópias estão num diretório temporário, não arquivado;
 - `c3.py`: sobrescritas das 10 rodadas S3/S3A contra `V01_ancoras/resultados/conjuntos.json` e `V07_celula0D/resultados/phreeqc_derivados.json`, e porta de dissolução g_rock em PVI 0,35.
 
 Nenhuma rodada nova do Firedrake foi necessária. Os dados brutos bastaram para todas as verificações.
@@ -108,7 +108,7 @@ As questões materiais anteriores (M1 e M2 da r1) estão resolvidas, e a r2 não
 6. **Termo de sal omitido em PVI 0,35.** "Cerca de 3 %" é extrapolado de PVI 0,30 e 2000 células. Escrever "estimativa de ordem de grandeza (PVI 0,30, 2000 células)" em §6.5, achado 10 e §10.
 7. **Tabela C.** A ordem do k_glob de S3 (−0,028) e o "limite de Richardson" de 0,1729 não têm sentido, porque as diferenças entre malhas quase não mudam. O mesmo vale para o k_glob de S1 (−2,8). Imprimir "n/a" quando p ≤ 0 ou não é finito, como o texto já faz para o skin_k.
 8. **Cosmético.** A legenda da figura 10 cobre a barra de S3A. A parcela de sal de S3 na tabela A aparece como −7,105e-15 (imprimir 0). `compara.py` usa a própria `tabela_veredito`, e não `vcomum.tabela_veredito_md`, que existe (`comum/vcomum.py:473`). A consistência foi conferida (254 linhas, 27/2/225), então isso fica só como observação de padronização.
-9. **Rastreabilidade da renomeação.** A prova de que só `tag`, `conjunto` e `renomeado_de` mudaram depende de uma cópia no scratchpad da sessão (`B_S3_antigo.json.bak`), que é temporária. Convém guardar uma soma de verificação do `.npz` e um diff do `.json` no histórico.
+9. **Rastreabilidade da renomeação.** A prova de que só `tag`, `conjunto` e `renomeado_de` mudaram depende de uma cópia num diretório temporário não arquivado (`B_S3_antigo.json.bak`), que é temporária. Convém guardar uma soma de verificação do `.npz` e um diff do `.json` no histórico.
 
 ## 6. Itens sem problema
 
@@ -121,5 +121,5 @@ As questões materiais anteriores (M1 e M2 da r1) estão resolvidas, e a r2 não
 ## 7. Arquivos da auditoria
 
 - `resultados/auditoria_r3_scripts/c1.py`: observáveis offline e do pacote, atribuição, bandas, estado da rocha, chegada do CO2, série de malha de S3, balanços e cortes.
-- `c2.py`: veredito r3 contra a r2, linhas renomeadas e `B_S3A.json` contra o `B_S3.json` original (argumentos: caminhos das cópias no scratchpad).
+- `c2.py`: veredito r3 contra a r2, linhas renomeadas e `B_S3A.json` contra o `B_S3.json` original (argumentos: caminhos das cópias num diretório temporário).
 - `c3.py`: sobrescritas das rodadas S3/S3A contra V01 e V07, e porta g_rock em PVI 0,35 (S2, S3, S3A).
