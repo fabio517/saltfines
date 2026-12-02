@@ -1,18 +1,18 @@
-"""O lote de cenarios: estrutura do catalogo e invariantes da fisica.
+"""The scenario batch: catalogue structure and physics invariants.
 
-Duas camadas, como em `test_physics.py`. A primeira nao simula e roda em
-milissegundos: verifica que a escada e de fato cumulativa, que o ultimo degrau
-reproduz o caso legado (a base do catalogo, ver `cases.py`) e que todo
-cenario produz um `Params` valido. A segunda
-roda o lote inteiro no perfil rapido e transforma cada invariante declarada em
-`cases.py` num teste com nome proprio.
+Two layers, as in `test_physics.py`. The first does not simulate and runs in
+milliseconds: it checks that the ladder is indeed cumulative, that the last
+step reproduces the legacy case (the basis of the catalogue, see `cases.py`)
+and that every scenario produces a valid `Params`. The second runs the whole
+batch in the quick profile and turns each invariant declared in `cases.py`
+into a test with its own name.
 
-A segunda camada e marcada como lenta (cerca de nove minutos). Ela e a
-documentacao executavel do modelo: se um degrau deixar de fazer o que o
-`doc` dele afirma, o teste que falha diz exatamente qual afirmacao caiu.
+The second layer is marked as slow (about nine minutes). It is the executable
+documentation of the model: if a step stops doing what its `doc` states, the
+failing test says exactly which statement fell.
 
-    python -m pytest saltfines/tests/test_cases.py -q            # so a estrutura
-    python -m pytest saltfines/tests/test_cases.py -q --runslow  # o lote inteiro
+    python -m pytest saltfines/tests/test_cases.py -q            # structure only
+    python -m pytest saltfines/tests/test_cases.py -q --runslow  # whole batch
 """
 
 import pytest
@@ -20,16 +20,18 @@ import pytest
 from saltfines import LEGADO, Params, cases, physics
 
 
-# ------------------------------------------------------ estrutura do catalogo
+# --------------------------------------------------- catalogue structure
 def test_a_escada_e_cumulativa():
-    """Cada degrau liga tudo o que o anterior ligava, mais o que declara."""
+    """Each step switches on everything the previous one did, plus what it
+    declares."""
     anterior = set()
     for c in cases.ESCADA:
         ligados = set(c.on) - {"deslocamento"}
         assert anterior <= ligados, (
-            f"{c.name} desligou algo que {len(anterior)} degraus antes ligaram")
+            f"{c.name} switched off something that {len(anterior)} earlier "
+            f"steps had switched on")
         assert ligados - anterior == set(c.adds), (
-            f"{c.name} diz acrescentar {c.adds} mas acrescentou "
+            f"{c.name} claims to add {c.adds} but added "
             f"{ligados - anterior}")
         anterior = ligados
 
@@ -41,10 +43,10 @@ def test_o_primeiro_degrau_e_deslocamento_puro():
 
 
 def test_o_ultimo_degrau_e_exatamente_o_caso_legado():
-    """Se isto falhar, a escada deixou de descrever o modelo que existe.
+    """If this fails, the ladder no longer describes the existing model.
 
-    O catalogo parte do caso legado, e nao do padrao: as invariantes foram
-    estabelecidas com ele (ver o docstring de `cases.py`).
+    The catalogue starts from the legacy case, not from the default one: the
+    invariants were established with it (see the docstring of `cases.py`).
     """
     assert cases.ESCADA[-1].params() == Params.legado()
 
@@ -55,16 +57,16 @@ def test_todo_cenario_produz_params_valido(c):
     p = c.params()
     assert isinstance(p, Params)
     assert set(c.off) <= set(physics.BY_NAME)
-    assert c.checks, f"{c.name} nao declara nenhuma invariante"
+    assert c.checks, f"{c.name} declares no invariant"
     assert c.doc
 
 
 @pytest.mark.parametrize("c", cases.all_cases(False), ids=lambda c: c.name)
 def test_o_perfil_rapido_preserva_dx_e_a_fisica(c):
-    """O perfil rapido so pode mexer em dominio e malha.
+    """The quick profile may only touch the domain and the mesh.
 
-    Mexer numa constante fisica invalidaria as invariantes: elas seriam
-    verificadas sobre um problema diferente do que o caso descreve.
+    Touching a physical constant would invalidate the invariants: they would
+    be checked on a problem different from the one the case describes.
     """
     cheio, rapido = c.params(), c.quick().params()
     assert rapido.dx == pytest.approx(cheio.dx, rel=1e-9)
@@ -76,7 +78,7 @@ def test_o_perfil_rapido_preserva_dx_e_a_fisica(c):
 
 
 def test_nome_errado_da_mensagem_util():
-    with pytest.raises(KeyError, match="disponiveis"):
+    with pytest.raises(KeyError, match="available"):
         cases.get("complete")
 
 
@@ -86,13 +88,13 @@ def test_o_caso_calibrado_carrega_as_correcoes_do_phreeqc():
     p = c.params()
     assert p.omega_0 < LEGADO["omega_0"] and p.c_s < LEGADO["c_s"]
     assert p.c_w == LEGADO["c_w"] and p.c_e == LEGADO["c_e"]
-    assert p != Params()          # o calibrado nao e o caso padrao
+    assert p != Params()          # the calibrated case is not the default case
 
 
-# --------------------------------------------------------------- o lote
+# ------------------------------------------------------------ the batch
 @pytest.fixture(scope="module")
 def lote():
-    """Roda o lote inteiro uma vez, no perfil rapido."""
+    """Run the whole batch once, in the quick profile."""
     return cases.run_batch(quick=True)
 
 
@@ -119,7 +121,7 @@ def test_invariante_do_caso(caso, verificacao, lote):
 def test_invariante_entre_casos(cc, lote):
     faltando = [n for n in cc.cases if n not in lote]
     if faltando:
-        pytest.skip(f"casos ausentes do lote: {faltando}")
+        pytest.skip(f"cases missing from the batch: {faltando}")
     assert cc.test(lote), (
         cc.doc + "\n  " + ", ".join(
             f"{n}: skin={lote[n].skin:.3f} Sa={lote[n].totals['Sa']:.5f} "
@@ -128,10 +130,10 @@ def test_invariante_entre_casos(cc, lote):
 
 @pytest.mark.slow
 def test_a_conservacao_sobrevive_a_desligar_mecanismos(lote):
-    """Sal e finos continuam fechando na precisao da maquina em todo cenario.
+    """Salt and fines still balance to machine precision in every scenario.
 
-    E o que garante que os interruptores nao introduziram nenhum caminho que
-    cria ou destroi massa.
+    This guarantees that the switches did not introduce any path that
+    creates or destroys mass.
     """
     for nome, r in lote.items():
         assert abs(r.observables["salt_err"]) < 1e-9, nome
@@ -140,8 +142,8 @@ def test_a_conservacao_sobrevive_a_desligar_mecanismos(lote):
 
 @pytest.mark.slow
 def test_a_escada_nao_produz_dano_antes_do_degrau_que_o_introduz(lote):
-    """Os cinco primeiros degraus nao tem nenhuma parcela de dano ligada, e
-    portanto k/k0 tem de ser exatamente 1 em todos eles."""
+    """The first five steps have no damage term switched on, and therefore
+    k/k0 has to be exactly 1 in all of them."""
     for c in cases.ESCADA:
         r = lote[c.name]
         if "dano_por_sal" in c.off and "kozeny_carman" in c.off:

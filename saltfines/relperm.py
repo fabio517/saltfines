@@ -1,9 +1,9 @@
-"""Permeabilidades relativas.
+"""Relative permeabilities.
 
-O modelo so precisa de um objeto que devolva (krg, krw) a partir da saturacao
-de gas normalizada. Manter esse contrato explicito deixa o fechamento
-substituivel (van Genuchten, Corey modificado, tabelas medidas) sem tocar no
-residuo.
+The model only needs an object that returns (krg, krw) from the normalized
+gas saturation. Keeping this contract explicit makes the closure replaceable
+(van Genuchten, modified Corey, measured tables) without touching the
+residual.
 """
 
 from typing import Protocol, Tuple
@@ -12,26 +12,26 @@ import ufl
 
 
 class RelativePermeability(Protocol):
-    """Contrato minimo esperado pelo modelo."""
+    """Minimal contract expected by the model."""
 
     def __call__(self, s_g, s_w) -> Tuple:
-        """Devolve (krg, krw) para saturacoes ja normalizadas, s_g + s_w = 1."""
+        """Return (krg, krw) for normalized saturations, s_g + s_w = 1."""
         ...
 
 
 class BrooksCorey:
-    """Brooks e Corey (1964), com saturacoes residuais e pontos finais.
+    """Brooks and Corey (1964), with residual saturations and end points.
 
-    Reproduz `permeability_models.brooks_corey`, usado nas versoes anteriores
-    do modelo, incluindo o recorte em zero das saturacoes efetivas negativas e
-    o teto nos valores de ponto final. E mantida aqui para que o pacote seja
-    autocontido.
+    Reproduces `permeability_models.brooks_corey`, used in previous versions
+    of the model, including the clipping of negative effective saturations at
+    zero and the cap at the end-point values. It is kept here so that the
+    package is self-contained.
     """
 
     def __init__(self, s_gr: float, s_wr: float, n_g: float, n_w: float,
                  krg_max: float, krw_max: float):
         if s_gr + s_wr >= 1.0:
-            raise ValueError("saturacoes residuais somam >= 1")
+            raise ValueError("residual saturations sum to >= 1")
         self.s_gr, self.s_wr = s_gr, s_wr
         self.n_g, self.n_w = n_g, n_w
         self.krg_max, self.krw_max = krg_max, krw_max
@@ -46,5 +46,5 @@ class BrooksCorey:
 
 
 def from_params(p) -> RelativePermeability:
-    """Constroi o fechamento a partir de `Params`."""
+    """Build the closure from `Params`."""
     return BrooksCorey(p.s_gr, p.s_wr, p.n_g, p.n_w, p.krg_max, p.krw_max)

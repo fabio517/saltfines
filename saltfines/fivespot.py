@@ -1,25 +1,27 @@
-"""Quarto de five-spot: o mesmo modelo, agora em duas dimensoes.
+"""Quarter five-spot: the same model, now in two dimensions.
 
-A fisica de `equations.py` nao muda. O que muda e o escoamento: em vez de uma
-velocidade prescrita e uniforme, a velocidade vem de um solver de Darcy misto
-que enxerga o dano. Isso fecha o acoplamento que o modelo 1D nao tinha: o sal e
-os finos retidos reduzem a permeabilidade, a permeabilidade redistribui a
-velocidade, e a velocidade redistribui o dano.
+The physics of `equations.py` does not change. What changes is the flow:
+instead of a prescribed, uniform velocity, the velocity comes from a mixed
+Darcy solver that sees the damage. This closes the coupling that the 1D model
+lacked: retained salt and fines reduce the permeability, the permeability
+redistributes the velocity, and the velocity redistributes the damage.
 
-O ganho pratico e o observavel. Em 1D o skin precisava ser lido sobre um anel
-por um mapeamento de Hawkins; aqui a pressao no injetor E o dado, e o skin sai
-da definicao de van Everdingen sem intermediarios:
+The practical gain is the observable. In 1D the skin had to be read over an
+annulus through a Hawkins mapping; here the injector pressure IS the datum,
+and the skin follows from the van Everdingen definition with no
+intermediaries:
 
     s = 2 pi k0 lambda_ref (dp - dp_0) / Q = (J - 1) G ,   J = dp(t)/dp_0
 
-com o fator de forma G = 2 pi lambda_ref dp_0 / Q MEDIDO no estado inicial, e
-nao tirado de uma formula de padrao de cinco pocos, que vale para outra
-geometria de simetria.
+with the shape factor G = 2 pi lambda_ref dp_0 / Q MEASURED in the initial
+state, and not taken from a five-spot pattern formula, which holds for a
+different symmetry geometry.
 
-Acoplamento no tempo: IMPES. A pressao e resolvida com o estado do inicio do
-passo e o transporte e implicito com essa velocidade congelada. A alternativa
-totalmente implicita acoplaria pressao e nove campos de transporte no mesmo
-Newton, o que nao se justifica enquanto o passo estiver limitado pela cinetica.
+Time coupling: IMPES. The pressure is solved with the state at the start of
+the step and the transport is implicit with that frozen velocity. The fully
+implicit alternative would couple pressure and nine transport fields in the
+same Newton, which is not justified while the step is limited by the
+kinetics.
 """
 
 import dataclasses
@@ -34,8 +36,8 @@ from .flow import MixedDarcy, label_walls
 from .model import Model
 from .parameters import Params
 
-# Marcadores do gerador de malha `exemplos/fivespot_mesh_generator.py` (a malha
-# gerada esta em `exemplos/fivespot.msh`).
+# Markers of the mesh generator `exemplos/fivespot_mesh_generator.py` (the
+# generated mesh is in `exemplos/fivespot.msh`).
 INJECTOR, PRODUCER, WALL = 1, 2, 3
 
 
@@ -56,15 +58,16 @@ VTK_FIELDS = (("S_g", "Saturacao_gas"), ("S_l", "Saturacao_liquido"),
 
 
 class FiveSpotModel(Model):
-    """Modelo de dano acoplado num quarto de five-spot.
+    """Coupled damage model in a quarter five-spot.
 
         m = FiveSpotModel(Params.legado(), "fivespot.msh")
         m.advance_to_pvi(0.2)
         print(m.observables()["skin"])
 
-    O exemplo usa o caso legado. Com o `c_w` fisico do caso padrao, a secagem
-    junto ao injetor e lenta: a 0.2-0.3 PVI o anel seco ainda e mais fino que
-    a celula media da malha de 1796 celulas, e quase nao ha dano por sal.
+    The example uses the legacy case. With the physical `c_w` of the default
+    case, drying next to the injector is slow: at 0.2-0.3 PVI the dry ring is
+    still thinner than the average cell of the 1796-cell mesh, and there is
+    almost no salt damage.
     """
 
     def __init__(self, p: Params, mesh_path, rate: float = 1.0,
@@ -80,19 +83,20 @@ class FiveSpotModel(Model):
                                 inlet_id=INJECTOR, outlet_id=PRODUCER,
                                 wall_id=WALL, inlet_center=inlet_center)
 
-        # A velocidade e uma Function ja existente (ainda nula); o residuo
-        # guarda a referencia e passa a ver os valores assim que a pressao for
-        # resolvida abaixo.
+        # The velocity is an already existing Function (still zero); the
+        # residual keeps the reference and sees the values as soon as the
+        # pressure is solved below.
         super().__init__(p, mesh=malha, flow=self.darcy.as_flow())
 
-        # Mobilidade total do meio: k0 kappa lambda_t, com k0 = 1 na
-        # normalizacao adotada. As duas parcelas sao expressoes do estado do
-        # transporte, e e por elas que o dano realimenta o escoamento.
+        # Total mobility of the medium: k0 kappa lambda_t, with k0 = 1 in the
+        # adopted normalization. Both factors are expressions of the transport
+        # state, and it is through them that damage feeds back into the flow.
         self.darcy.build(self.diag.kappa * self.state.lam_t)
         self.darcy.solve()
 
-        # Solver de referencia sem dano (kappa = 1), usado para separar o que
-        # no skin vem da permeabilidade absoluta e o que vem da mobilidade.
+        # Reference solver without damage (kappa = 1), used to separate the
+        # part of the skin due to absolute permeability from the part due to
+        # mobility.
         self._ref: Optional[MixedDarcy] = None
         if reference_skin:
             self._ref = MixedDarcy(malha, rate, well_radius,
@@ -101,37 +105,37 @@ class FiveSpotModel(Model):
             self._ref.build(self.state.lam_t)
             self._ref.solve()
 
-        # --- referencias do estado inicial ---------------------------------
+        # --- initial-state references --------------------------------------
         p_in0, p_out0 = self.darcy.well_pressures()
         self.dp_0 = p_in0 - p_out0
-        lam_ref = p.krw_max / p.visc_water          # salmoura, estado inicial
-        # fator de forma do dominio, medido e nao tabelado
+        lam_ref = p.krw_max / p.visc_water          # brine, initial state
+        # shape factor of the domain, measured, not tabulated
         self.shape_factor = 2.0 * math.pi * lam_ref * self.dp_0 / rate
         self.pore_volume = p.porosidade * self.diag.domain_measure
 
-        # --- passo maximo pelo Courant local --------------------------------
-        # O dt_max de Params foi calibrado para a malha 1D uniforme (CFL ~0.7
-        # com 1000 celulas). Na malha nao estruturada, refinada junto aos
-        # pocos, o mesmo teto daria Courant da ordem de 50 nas celulas do
-        # injetor. O teto passa a ser COURANT_LOCAL vezes o menor tempo de
-        # residencia de celula, salvo se o usuario ja pediu um teto menor.
+        # --- maximum step from the local Courant number ---------------------
+        # The dt_max of Params was calibrated for the uniform 1D mesh (CFL
+        # ~0.7 with 1000 cells). On the unstructured mesh, refined near the
+        # wells, the same cap would give a Courant number of order 50 in the
+        # injector cells. The cap becomes COURANT_LOCAL times the smallest cell
+        # residence time, unless the user already asked for a smaller cap.
         dt_loc = self.COURANT_LOCAL * self.local_time_scale()
         if dt_loc < self.p.dt_max:
             self.p = dataclasses.replace(
                 self.p, dt_max=dt_loc, dt_init=min(self.p.dt_init, dt_loc),
                 dt_min=min(self.p.dt_min, dt_loc))
 
-    # Courant local admitido no teto do passo. O transporte e implicito, entao
-    # o limite nao e de estabilidade, e sim de precisao da frente.
+    # Local Courant number allowed by the step cap. Transport is implicit, so
+    # the limit is not one of stability but of front accuracy.
     COURANT_LOCAL = 2.0
 
     def local_time_scale(self) -> float:
-        """Menor tempo de residencia de celula, min_K phi0 |K| / Q_K.
+        """Smallest cell residence time, min_K phi0 |K| / Q_K.
 
-        Q_K e a vazao de Darcy total que SAI da celula K (soma de max(u.n, 0)
-        sobre as faces de K, incluindo o produtor), com a velocidade corrente
-        do solver misto. Com dt igual a esse tempo, o Courant da celula mais
-        solicitada vale 1.
+        Q_K is the total Darcy rate LEAVING cell K (sum of max(u.n, 0) over
+        the faces of K, including the producer), with the current velocity of
+        the mixed solver. With dt equal to this time, the Courant number of
+        the most loaded cell is 1.
         """
         malha = self.darcy.velocity.function_space().mesh()
         dg0 = fd.FunctionSpace(malha, "DG", 0)
@@ -144,20 +148,20 @@ class FiveSpotModel(Model):
         vol = fd.assemble(w * fd.dx).dat.data_ro
         ativo = q_sai > 0.0
         if not np.any(ativo):
-            raise RuntimeError("velocidade nula: resolva a pressao antes")
+            raise RuntimeError("zero velocity: solve the pressure first")
         tau = float(np.min(self.p.porosidade * vol[ativo] / q_sai[ativo]))
         return float(malha.comm.allreduce(tau, op=_mpi_min()))
 
-    # ------------------------------------------------------------ escoamento
+    # ------------------------------------------------------------------ flow
     def _update_flow(self) -> None:
-        """Reresolve a pressao com o dano corrente (IMPES)."""
+        """Re-solve the pressure with the current damage (IMPES)."""
         if self.n_steps % self.pressure_every == 0:
             self.darcy.solve()
 
-    # ------------------------------------------------------------------ tempo
+    # ------------------------------------------------------------------ time
     @property
     def pvi_scale(self) -> float:
-        """Volumes porosos injetados por unidade de tempo."""
+        """Pore volumes injected per unit time."""
         return self.rate / self.pore_volume
 
     def advance_to_pvi(self, pvi: float) -> None:
@@ -165,19 +169,19 @@ class FiveSpotModel(Model):
 
     @property
     def pvi(self) -> float:
-        """Volumes porosos injetados, na escala do five-spot."""
+        """Pore volumes injected, on the five-spot scale."""
         return self.t * self.pvi_scale
 
-    # ------------------------------------------------------------ observaveis
+    # ----------------------------------------------------------- observables
     def well(self) -> Dict[str, float]:
-        """Indicadores de poco (Rosa, Carvalho e Xavier, secao 3.5).
+        """Well indicators (Rosa, Carvalho and Xavier, section 3.5).
 
-        `skin` e o skin APARENTE, que um teste de pressao mediria: inclui a
-        mudanca de mobilidade causada pelo proprio deslocamento. `skin_k` isola
-        a parcela devida a queda de permeabilidade absoluta, comparando com um
-        campo de pressao calculado com a mesma mobilidade e sem dano.
-        `skin_mob` e a diferenca, negativa enquanto o CO2, mais movel que a
-        salmoura que substitui, compensa parte do dano.
+        `skin` is the APPARENT skin, which a pressure test would measure: it
+        includes the mobility change caused by the displacement itself.
+        `skin_k` isolates the part due to the drop in absolute permeability,
+        by comparison with a pressure field computed with the same mobility
+        and no damage. `skin_mob` is the difference, negative while the CO2,
+        more mobile than the brine it replaces, offsets part of the damage.
         """
         p_in, p_out = self.darcy.well_pressures()
         dp = p_in - p_out
@@ -198,23 +202,23 @@ class FiveSpotModel(Model):
 
     def observables(self) -> Dict[str, float]:
         obs = super().observables()
-        obs["pvi"] = self.t * self.pvi_scale        # corrige a escala 1D
+        obs["pvi"] = self.t * self.pvi_scale        # corrects the 1D scale
         obs.update(self.well())
         return obs
 
-    # -------------------------------------------------------------- perfis
+    # ------------------------------------------------------------- profiles
     def line_profile(self, n: int = 200, start=(0.0, 0.0), end=(1.0, 1.0),
                      names=("S_g", "Sa", "Sf", "kappa")) -> Dict[str, Any]:
-        """Amostra campos ao longo da diagonal injetor-produtor.
+        """Sample fields along the injector-producer diagonal.
 
-        Reduz o resultado 2D a um perfil comparavel com o do modelo 1D, que e a
-        forma mais direta de conferir se as duas implementacoes contam a mesma
-        historia fisica.
+        Reduces the 2D result to a profile comparable with that of the 1D
+        model, which is the most direct way to check whether the two
+        implementations tell the same physical story.
         """
         t = np.linspace(0.0, 1.0, n)
         pts = np.stack([start[0] + t * (end[0] - start[0]),
                         start[1] + t * (end[1] - start[1])], axis=1)
-        # afasta os extremos das paredes dos pocos, onde nao ha malha
+        # keep the end points off the well walls, where there is no mesh
         raio = 0.12
         dentro = ((np.hypot(pts[:, 0] - start[0], pts[:, 1] - start[1]) > raio)
                   & (np.hypot(pts[:, 0] - end[0], pts[:, 1] - end[1]) > raio))
@@ -229,10 +233,10 @@ class FiveSpotModel(Model):
 
 
 # ---------------------------------------------------------------------------
-# Saidas
+# Outputs
 # ---------------------------------------------------------------------------
 class FiveSpotRecorder:
-    """Historico em CSV e campos em VTK, incluindo pressao e velocidade."""
+    """History in CSV and fields in VTK, including pressure and velocity."""
 
     def __init__(self, model: FiveSpotModel, outdir, prefix: str = "fivespot"):
         self.m = model
@@ -273,7 +277,7 @@ class FiveSpotRecorder:
 
 
 def plot_history(rows, path) -> None:
-    """Skin, impedancia e indice de injetividade contra PVI."""
+    """Skin, impedance and injectivity index versus PVI."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -285,16 +289,16 @@ def plot_history(rows, path) -> None:
     pvi = arr[:, col["pvi"]]
 
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
-    ax[0].plot(pvi, arr[:, col["skin"]], "o-", ms=3, label="$s$ aparente")
+    ax[0].plot(pvi, arr[:, col["skin"]], "o-", ms=3, label="apparent $s$")
     if not np.all(np.isnan(arr[:, col["skin_k"]])):
         ax[0].plot(pvi, arr[:, col["skin_k"]], "s--", ms=3,
-                   label="$s$ da permeabilidade")
+                   label="permeability $s$")
         ax[0].plot(pvi, arr[:, col["skin_mob"]], "^:", ms=3,
-                   label="$s$ da mobilidade")
+                   label="mobility $s$")
     ax[0].axhline(0.0, color="gray", lw=0.8)
-    ax[0].set_xlabel("PVI"); ax[0].set_ylabel("fator de pelicula $s$")
+    ax[0].set_xlabel("PVI"); ax[0].set_ylabel("skin factor $s$")
     ax[0].legend(fontsize=9); ax[0].grid(alpha=0.3)
-    ax[0].set_title("Skin no injetor (quarto de five-spot)")
+    ax[0].set_title("Skin at the injector (quarter five-spot)")
 
     axb = ax[1].twinx()
     l1 = ax[1].plot(pvi, arr[:, col["II_ratio"]], "o-", ms=3, color="tab:red",
@@ -305,7 +309,7 @@ def plot_history(rows, path) -> None:
     axb.set_ylabel("$K_{glob}/k_0$", color="tab:blue")
     ax[1].grid(alpha=0.3)
     ax[1].legend(l1 + l2, [ln.get_label() for ln in l1 + l2], fontsize=9)
-    ax[1].set_title("Injetividade e dano global")
+    ax[1].set_title("Injectivity and global damage")
 
     fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)
 
@@ -316,19 +320,19 @@ def run(p: Params, mesh_path, t_end_pvi: float = 0.2, sample_pvi: float = 0.02,
         rate: float = 1.0, well_radius: float = 0.1,
         inlet_center=(0.0, 0.0), pressure_every: int = 1,
         reference_skin: bool = True, echo: bool = True) -> FiveSpotModel:
-    """Roda um caso completo e grava as saidas."""
+    """Run a complete case and write the outputs."""
     m = FiveSpotModel(p, mesh_path, rate=rate, well_radius=well_radius,
                       inlet_center=inlet_center,
                       pressure_every=pressure_every,
                       reference_skin=reference_skin)
     if echo:
-        print(f"[malha ] {m.mesh.num_cells()} celulas | area "
-              f"{m.diag.domain_measure:.5f} | volume poroso "
+        print(f"[mesh  ] {m.mesh.num_cells()} cells | area "
+              f"{m.diag.domain_measure:.5f} | pore volume "
               f"{m.pore_volume:.5f}")
         q_in, q_out, q_wall = m.darcy.rates()
-        print(f"[darcy ] vazao injetada {q_in:.10f} | produzida {q_out:.10f} "
-              f"| parede {q_wall:+.2e}")
-        print(f"[poco  ] dp_0 {m.dp_0:.5f} | fator de forma "
+        print(f"[darcy ] injected rate {q_in:.10f} | produced {q_out:.10f} "
+              f"| wall {q_wall:+.2e}")
+        print(f"[well  ] dp_0 {m.dp_0:.5f} | shape factor "
               f"{m.shape_factor:.4f} (2 pi lam dp_0 / Q)")
 
     rec = FiveSpotRecorder(m, outdir, prefix=prefix)
@@ -341,15 +345,15 @@ def run(p: Params, mesh_path, t_end_pvi: float = 0.2, sample_pvi: float = 0.02,
             print(f"  PVI {obs['pvi']:7.4f} | dp {obs['dp']:8.4f} | "
                   f"J {obs['J']:7.4f} | s {obs['skin']:8.3f} | "
                   f"II/II0 {obs['II_ratio']:7.4f} | "
-                  f"K_glob {obs['k_glob']:7.4f} | passos {m.n_steps:5d}")
+                  f"K_glob {obs['k_glob']:7.4f} | steps {m.n_steps:5d}")
 
     caminhos = rec.close()
     if echo:
-        print(f"\n[balanco] sal {obs['salt_err']:+.2e} | "
-              f"finos {obs['fines_err']:+.2e} | agua {obs['water_err']:+.2e}")
+        print(f"\n[balance] salt {obs['salt_err']:+.2e} | "
+              f"fines {obs['fines_err']:+.2e} | water {obs['water_err']:+.2e}")
         if "skin_k" in obs:
-            print(f"[skin   ] aparente {obs['skin']:.3f} = permeabilidade "
-                  f"{obs['skin_k']:.3f} + mobilidade {obs['skin_mob']:.3f}")
+            print(f"[skin   ] apparent {obs['skin']:.3f} = permeability "
+                  f"{obs['skin_k']:.3f} + mobility {obs['skin_mob']:.3f}")
         for nome, caminho in caminhos.items():
-            print(f"[saida  ] {nome:7s} {caminho}")
+            print(f"[output ] {nome:7s} {caminho}")
     return m

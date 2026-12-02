@@ -1,14 +1,14 @@
 {
   "_leia_me": [
-    "Caso do modelo saltfines para analise de sensibilidade.",
-    "Edite os valores em 'parametros' (os grupos sao apenas organizacao) e, para uma campanha, os niveis em 'fatores'.",
-    "'resposta' e o observavel devolvido: skin_k (skin pela permeabilidade absoluta, o padrao), skin_ap (skin aparente), RD, RD_ap, RP, FD, k_glob, IP_ratio ou J.",
-    "'pvi' e o horizonte em volumes porosos injetados. No caso padrao (10 PVI, 1000 celulas) sao 15 000 passos de tempo, cerca de 22 min por caso; com 400 celulas, cerca de 18 min. O caso legado (exemplos/caso_legado.json, 0,35 PVI) leva cerca de 2,5 min.",
-    "Em 'fatores', 'baixo' e 'alto' sao os valores fisicos dos niveis -1 e +1; null usa a regra base*(1 -/+ variacao). Um interruptor (use_*) tem niveis false e true.",
-    "Rode: saltfines evaluate caso.json  |  saltfines campaign caso.json matriz.txt --out resultados.csv"
+    "saltfines model case for sensitivity analysis.",
+    "Edit the values in 'parametros' (the groups are only for organization) and, for a campaign, the levels in 'fatores'.",
+    "'resposta' is the returned observable: skin_k (skin from the absolute permeability, the default), skin_ap (apparent skin), RD, RD_ap, RP, FD, k_glob, IP_ratio or J.",
+    "'pvi' is the horizon in injected pore volumes. In the default case (10 PVI, 1000 cells) it takes 15 000 time steps, about 22 min per case; with 400 cells, about 18 min. The legacy case (exemplos/caso_legado.json, 0.35 PVI) takes about 2.5 min.",
+    "In 'fatores', 'baixo' and 'alto' are the physical values of levels -1 and +1; null uses the rule base*(1 -/+ variacao). A switch (use_*) has levels false and true.",
+    "Run: saltfines evaluate caso.json  |  saltfines campaign caso.json matriz.txt --out resultados.csv"
   ],
   "versao": 1,
-  "descricao": "Caso legado do saltfines: o caso padrao ate 16/10/2026 (Tabela 1 do artigo CILAMCE e caso base da dissertacao, resultados_v3). omega_0 e c_s estao em base massica e c_g, c_w e c_e sao valores agregados; reproduz Params.legado() e os resultados publicados. O caso padrao atual e caso_base.json.",
+  "descricao": "Legacy saltfines case: the default case until 16/10/2026 (Table 1 of the CILAMCE paper and base case of the dissertation, resultados_v3). omega_0 and c_s are on a mass basis and c_g, c_w and c_e are lumped values; it reproduces Params.legado() and the published results. The current default case is caso_base.json.",
   "resposta": "skin_k",
   "pvi": 0.35,
   "amostragem_pvi": 0.02,
@@ -94,97 +94,97 @@
       "parametro": "porosidade",
       "baixo": 0.15,
       "alto": 0.44999999999999996,
-      "descricao": "porosidade inicial phi0"
+      "descricao": "initial porosity phi0"
     },
     "B": {
       "parametro": "visc_gas",
       "baixo": 0.007,
       "alto": 0.021,
-      "descricao": "viscosidade do CO2"
+      "descricao": "CO2 viscosity"
     },
     "C": {
       "parametro": "visc_water",
       "baixo": 0.275,
       "alto": 0.8250000000000001,
-      "descricao": "viscosidade da salmoura"
+      "descricao": "brine viscosity"
     },
     "D": {
       "parametro": "omega_0",
       "baixo": 0.065,
       "alto": 0.195,
-      "descricao": "salinidade inicial do aquifero"
+      "descricao": "initial aquifer salinity"
     },
     "E": {
       "parametro": "tau_salt",
       "baixo": 0.1,
       "alto": 0.30000000000000004,
-      "descricao": "tempo de relaxacao da cristalizacao do sal"
+      "descricao": "relaxation time of salt crystallization"
     },
     "F": {
       "parametro": "lambda_salt",
       "baixo": 0.25,
       "alto": 0.75,
-      "descricao": "coeficiente de filtracao dos cristais"
+      "descricao": "filtration coefficient of the crystals"
     },
     "G": {
       "parametro": "sigma_ai",
       "baixo": 0.02,
       "alto": 0.06,
-      "descricao": "inventario inicial de finos aderidos"
+      "descricao": "initial inventory of attached fines"
     },
     "H": {
       "parametro": "lambda_fines",
       "baixo": 0.25,
       "alto": 0.75,
-      "descricao": "coeficiente de filtracao dos finos"
+      "descricao": "filtration coefficient of the fines"
     },
     "I": {
       "parametro": "b_lambda",
       "baixo": 2.5,
       "alto": 7.5,
-      "descricao": "amplificacao da filtracao pelo solido retido"
+      "descricao": "filtration amplification by retained solid"
     },
     "J": {
       "parametro": "chi_gas_fines",
       "baixo": 0.5,
       "alto": 1.0,
-      "descricao": "fracao dos finos que viaja no gas (0 a 1)"
+      "descricao": "fraction of fines that travels in the gas (0 to 1)"
     },
     "K": {
       "parametro": "c_e",
       "baixo": 0.0075,
       "alto": 0.0225,
-      "descricao": "solubilidade do mineral em salmoura acidificada"
+      "descricao": "mineral solubility in acidified brine"
     },
     "L": {
       "parametro": "gamma_diss",
       "baixo": 0.021,
       "alto": 0.063,
-      "descricao": "soluto por volume de rocha dissolvida"
+      "descricao": "solute per volume of dissolved rock"
     },
     "M": {
       "parametro": "alpha_diss",
       "baixo": 0.0375,
       "alto": 0.11249999999999999,
-      "descricao": "finos liberados por volume de rocha dissolvida"
+      "descricao": "fines released per volume of dissolved rock"
     },
     "N": {
       "parametro": "eps_diss",
       "baixo": 7.5,
       "alto": 22.5,
-      "descricao": "tempo caracteristico da dissolucao mineral"
+      "descricao": "characteristic time of mineral dissolution"
     },
     "O": {
       "parametro": "beta_a",
       "baixo": 500.0,
       "alto": 1500.0,
-      "descricao": "coeficiente de dano do sal retido"
+      "descricao": "damage coefficient of retained salt"
     },
     "P": {
       "parametro": "beta_f",
       "baixo": 250.0,
       "alto": 750.0,
-      "descricao": "coeficiente de dano dos finos retidos"
+      "descricao": "damage coefficient of retained fines"
     }
   }
 }

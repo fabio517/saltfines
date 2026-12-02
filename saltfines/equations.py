@@ -1,29 +1,29 @@
-"""As leis de conservacao, declaradas como tabela, e o residuo que as monta.
+"""The conservation laws, declared as a table, and the residual built on them.
 
-O sistema tem nove equacoes com tres estruturas apenas:
+The system has nine equations with only three structures:
 
-    campo | acumulacao | fluxo             | fonte
+    field | accum.     | flux              | source
     ------+------------+-------------------+------------------------------
     C     | phi C      | u F_C             | 0
     Y     | phi Y      | u psi_l   Y       | -cry + dis_susp + dis_ret
     A     | phi A      | u psi_salt  A     | +cry - dis_susp - ret_salt
     M     | phi M      | u psi_l   M       | +solute_source
     P     | phi P      | u psi_fines P     | +fines_release + detach - ret_fines
-    Sa    | Sa         | (imovel)          | +ret_salt - dis_ret
-    Sf    | Sf         | (imovel)          | +ret_fines
-    D     | D          | (imovel)          | +dissolution
-    N     | N          | (imovel)          | -detach
+    Sa    | Sa         | (immobile)        | +ret_salt - dis_ret
+    Sf    | Sf         | (immobile)        | +ret_fines
+    D     | D          | (immobile)        | +dissolution
+    N     | N          | (immobile)        | -detach
 
-Escrever isso como uma TABELA em vez de nove blocos de residuo quase iguais tem
-tres consequencias praticas. Um erro de sinal fica visivel na leitura, porque
-as fontes aparecem lado a lado. Acrescentar uma especie (um segundo mineral,
-um tracador) e acrescentar uma linha. E os balancos de massa de
-`observables.py` sao derivados desta mesma tabela, de modo que nao ha como o
-diagnostico e o residuo discordarem.
+Writing this as a TABLE instead of nine nearly identical residual blocks has
+three practical consequences. A sign error becomes visible on reading, because
+the sources appear side by side. Adding a species (a second mineral, a tracer)
+means adding a row. And the mass balances in `observables.py` are derived from
+this same table, so there is no way for the diagnostics and the residual to
+disagree.
 
-A soma das fontes das linhas Y, A e Sa e identicamente nula, o que faz do sal
-uma quantidade conservada por construcao. O mesmo vale para P, Sf e N a menos
-de `fines_release`, que e a unica entrada externa de finos.
+The sum of the sources of rows Y, A and Sa is identically zero, which makes
+salt a quantity conserved by construction. The same holds for P, Sf and N
+except for `fines_release`, which is the only external input of fines.
 """
 
 from dataclasses import dataclass
@@ -36,26 +36,28 @@ from .parameters import Params
 from .state import Constants, State, phase_state, porosity_of
 from .uflutils import upwind, upwind_selector
 
-# Piso das escalas de referencia do Newton, para que um parametro anulado
-# (por exemplo sigma_ai = 0) nao gere divisao por zero.
+# Floor of the Newton reference scales, so that a parameter set to zero
+# (for example sigma_ai = 0) does not cause a division by zero.
 _ESCALA_MIN = 1.0e-6
 
 
 @dataclass(frozen=True)
 class Equation:
-    """Uma lei de conservacao.
+    """A conservation law.
 
-    field        nome do campo, tambem usado no espaco misto e nas saidas
-    accumulation "pore" para `phi X` (concentracoes por volume poroso) ou
-                 "bulk" para `X` (solidos retidos, ja por volume total)
-    carrier      atributo de `State` que transporta a especie; None se imovel
-    flux         atributo de `State` com o fluxo fracionario ja pronto,
-                 usado apenas pelo CO2, cujo fluxo nao e do tipo portador x
-                 concentracao
-    inlet        valor do fluxo fracionario imposto no contorno de entrada
-    source       soma de taxas nomeadas de `Rates`; None quando nao ha fonte
-    scale        divisor do residuo, da ordem de grandeza esperada do campo
-    initial      valor inicial uniforme
+    field        name of the field, also used in the mixed space and outputs
+    accumulation "pore" for `phi X` (concentrations per pore volume) or
+                 "bulk" for `X` (retained solids, already per bulk volume)
+    carrier      `State` attribute that transports the species; None if
+                 immobile
+    flux         `State` attribute holding the ready-made fractional flux,
+                 used only by CO2, whose flux is not of the carrier x
+                 concentration type
+    inlet        value of the fractional flux imposed on the inlet boundary
+    source       sum of named rates from `Rates`; None when there is no source
+    scale        divisor of the residual, of the expected order of magnitude
+                 of the field
+    initial      uniform initial value
     """
 
     field: str
@@ -73,7 +75,7 @@ class Equation:
         return self.carrier is not None or self.flux is not None
 
     def flux_expr(self, st: State, fields: Mapping[str, Any]):
-        """Fluxo fracionario da especie, avaliado no estado dado."""
+        """Fractional flux of the species, evaluated at the given state."""
         if self.flux is not None:
             return getattr(st, self.flux)
         return getattr(st, self.carrier) * fields[self.field]
@@ -81,56 +83,56 @@ class Equation:
 
 EQUATIONS: Tuple[Equation, ...] = (
     Equation(
-        "C", "CO2 total (dissolvido + gasoso), por volume poroso",
+        "C", "total CO2 (dissolved + gaseous), per pore volume",
         accumulation="pore", flux="F_C",
         inlet=lambda p: p.c_inlet,
         scale=lambda p: 1.0,
     ),
     Equation(
-        "Y", "sal dissolvido, por volume poroso",
+        "Y", "dissolved salt, per pore volume",
         accumulation="pore", carrier="psi_l",
         initial=lambda p: p.omega_0,
         scale=lambda p: max(p.omega_0, 1.0e-3),
         source=lambda r: -r.cry + r.dis_susp + r.dis_ret,
     ),
     Equation(
-        "A", "cristais de sal em suspensao, por volume poroso",
+        "A", "suspended salt crystals, per pore volume",
         accumulation="pore", carrier="psi_salt",
         scale=lambda p: max(p.omega_0, 1.0e-3),
         source=lambda r: r.cry - r.dis_susp - r.ret_salt,
     ),
     Equation(
-        "M", "mineral dissolvido, por volume poroso",
+        "M", "dissolved mineral, per pore volume",
         accumulation="pore", carrier="psi_l",
         scale=lambda p: max(p.c_e, _ESCALA_MIN),
         source=lambda r: r.solute_source,
     ),
     Equation(
-        "P", "finos em suspensao, por volume poroso",
+        "P", "suspended fines, per pore volume",
         accumulation="pore", carrier="psi_fines",
         scale=lambda p: max(p.alpha_diss * p.c_e, _ESCALA_MIN),
         source=lambda r: r.fines_release + r.detach - r.ret_fines,
     ),
     Equation(
-        "Sa", "sal cristalizado retido, por volume total",
+        "Sa", "retained crystallized salt, per bulk volume",
         accumulation="bulk",
         scale=lambda p: max(p.porosidade * p.omega_0, 1.0e-4),
         source=lambda r: r.ret_salt - r.dis_ret,
     ),
     Equation(
-        "Sf", "finos retidos, por volume total",
+        "Sf", "retained fines, per bulk volume",
         accumulation="bulk",
         scale=lambda p: max(p.sigma_ai, 1.0e-4),
         source=lambda r: r.ret_fines,
     ),
     Equation(
-        "D", "volume de poro criado por dissolucao, por volume total",
+        "D", "pore volume created by dissolution, per bulk volume",
         accumulation="bulk",
         scale=lambda p: max(p.phi_max - p.porosidade, 1.0e-4),
         source=lambda r: r.dissolution,
     ),
     Equation(
-        "N", "finos ainda aderidos a rocha, por volume total",
+        "N", "fines still attached to the rock, per bulk volume",
         accumulation="bulk",
         initial=lambda p: p.sigma_ai,
         scale=lambda p: max(p.sigma_ai, 1.0e-4),
@@ -143,30 +145,30 @@ BY_NAME = {eq.field: eq for eq in EQUATIONS}
 
 
 def build_residual(Z, Z_old, W, mesh, dt, p: Params, k: Constants, flow=None):
-    """Residuo totalmente implicito do sistema, em volumes finitos DG0.
+    """Fully implicit residual of the system, in DG0 finite volumes.
 
-    Para cada celula e cada campo X,
+    For each cell and each field X,
 
         [ (a X)^{n+1} - (a X)^n ] |K| / dt
-            + soma_facetas [ u G_X(estado a montante) n ]^{n+1}
+            + sum_facets [ u G_X(upstream state) n ]^{n+1}
             - S_X^{n+1} |K|   =   0,
 
-    com `a` igual a `phi` ou a 1 conforme a acumulacao. A avaliacao dos
-    fechamentos no estado A MONTANTE (e nao apenas da concentracao) e o que
-    torna o esquema um upwind de composicao, estavel nas frentes.
+    with `a` equal to `phi` or to 1 depending on the accumulation. Evaluating
+    the closures at the UPSTREAM state (and not only the concentration) is
+    what makes the scheme a composition upwind, stable at the fronts.
 
-    Cada equacao e dividida pela sua escala de referencia. Sem isso a norma do
-    Newton fica dominada pelo CO2, que e O(1), e o criterio de convergencia
-    fica cego aos finos, que sao O(1e-3).
+    Each equation is divided by its reference scale. Without this the Newton
+    norm is dominated by CO2, which is O(1), and the convergence criterion is
+    blind to the fines, which are O(1e-3).
 
-    `flow` fornece a velocidade total; omitido, usa a velocidade uniforme de
-    `Params`. O tratamento do contorno e o mesmo em qualquer dimensao: onde
-    u.n < 0 impoe-se a composicao injetada, onde u.n > 0 sai o estado interno,
-    e numa parede impermeavel u.n = 0 anula os dois termos sem precisar de
-    marcador.
+    `flow` provides the total velocity; if omitted, the uniform velocity of
+    `Params` is used. The boundary treatment is the same in any dimension:
+    where u.n < 0 the injected composition is imposed, where u.n > 0 the
+    interior state leaves, and on an impermeable wall u.n = 0 cancels both
+    terms without needing a marker.
 
-    Devolve (residuo, estado de celula, taxas) porque os diagnosticos precisam
-    das MESMAS expressoes usadas aqui.
+    Returns (residual, cell state, rates) because the diagnostics need the
+    SAME expressions used here.
     """
     from .flow import uniform_flow
 

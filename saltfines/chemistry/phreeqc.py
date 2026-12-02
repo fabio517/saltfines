@@ -1,36 +1,38 @@
-"""Geracao da tabela de salmoura pelo PHREEQC.
+"""Generation of the brine table by PHREEQC.
 
-Este e o UNICO modulo do pacote que importa o PHREEQC, e ele nunca e chamado
-durante uma simulacao. Roda offline, grava a tabela versionada de `brine.py` e
-sai de cena. O `phreeqpython` fica, portanto, como dependencia opcional: quem
-so quer rodar o modelo nao precisa dele.
+This is the ONLY module of the package that imports PHREEQC, and it is never
+called during a simulation. It runs offline, writes the versioned table of
+`brine.py` and leaves the stage. `phreeqpython` is therefore an optional
+dependency: whoever only wants to run the model does not need it.
 
-Escolhas de modelagem, e por que
---------------------------------
-BASE DE DADOS. `pitzer.dat` por padrao. Nordstrom e Campbell (2014), secao
-7.2.5, reproduzem a comparacao de Grenthe et al. (1997), cuja conclusao (v) e
-que o formalismo de Pitzer e o preferido para salmouras de forca ionica alta. A
-nossa vai a 6 molal, muito alem da validade de Debye-Huckel estendida. A
-`phreeqc.dat` fica disponivel para o caso-teste que MEDE essa diferenca.
+Modelling choices, and why
+--------------------------
+DATABASE. `pitzer.dat` by default. Nordstrom and Campbell (2014), section
+7.2.5, reproduce the comparison by Grenthe et al. (1997), whose conclusion (v)
+is that the Pitzer formalism is preferred for brines of high ionic strength.
+Ours goes up to 6 molal, far beyond the validity of extended Debye-Huckel.
+`phreeqc.dat` remains available for the test case that MEASURES this
+difference.
 
-FUGACIDADE. A 50 C e 150 bar o coeficiente de fugacidade do CO2 e da ordem de
-0.48, ou seja, tratar o CO2 como gas ideal erraria a solubilidade por um fator
-de dois. Rosenqvist et al. (2012), citados na secao 7.2.8.9, atribuem a essa
-correcao a melhora na concordancia entre codigos. O ponto delicado e que o
-PHREEQC 3 JA aplica essa correcao: o alvo de `EQUILIBRIUM_PHASES CO2(g)` e o
-log10 da PRESSAO PARCIAL, nao da fugacidade. Passar a fugacidade corrigida
-subestima a solubilidade em cerca de 40%. Foi exatamente o erro que a primeira
-versao deste modulo cometeu, e o caso-teste `benchmarks.fugacity_convention` e
-o que o prende.
+FUGACITY. At 50 C and 150 bar the CO2 fugacity coefficient is of order 0.48,
+i.e. treating CO2 as an ideal gas would get the solubility wrong by a factor
+of two. Rosenqvist et al. (2012), cited in section 7.2.8.9, attribute the
+improved agreement between codes to this correction. The delicate point is
+that PHREEQC 3 ALREADY applies this correction: the target of
+`EQUILIBRIUM_PHASES CO2(g)` is the log10 of the PARTIAL PRESSURE, not of the
+fugacity. Passing the corrected fugacity underestimates the solubility by
+about 40%. That was exactly the error the first version of this module made,
+and the test case `benchmarks.fugacity_convention` is what catches it.
 
-UMA CHAMADA, NAO SETENTA. O caminho inteiro e montado como um unico arquivo de
-entrada com um `USER_PUNCH`, o que evita o custo de reinicializar o interpretador
-a cada ponto.
+ONE CALL, NOT SEVENTY. The whole path is assembled as a single input file
+with a `USER_PUNCH`, which avoids the cost of reinitializing the interpreter
+at each point.
 
-O QUE O PHREEQC NAO RESOLVE. O teor de agua da fase rica em CO2 (`c_w` no
-modelo) exige um modelo de solubilidade mutua com equacao de estado para a fase
-nao aquosa, que o PHREEQC nao possui. Esse valor entra na auditoria marcado
-como externo, com a referencia explicita, em vez de ser fabricado aqui.
+WHAT PHREEQC DOES NOT SOLVE. The water content of the CO2-rich phase (`c_w`
+in the model) requires a mutual-solubility model with an equation of state
+for the non-aqueous phase, which PHREEQC does not have. That value enters the
+audit marked as external, with the reference stated explicitly, instead of
+being fabricated here.
 """
 
 import datetime
@@ -39,12 +41,12 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from .brine import (BrinePath, BrinePoint, Conditions, default_molality_grid)
 from .units import M_NACL, SoluteVolume
 
-# Colunas do USER_PUNCH, na ordem em que sao impressas.
+# USER_PUNCH columns, in the order they are printed.
 COLUNAS = ("mu", "aw", "rho", "vol", "si_halite", "c_tot", "ph")
 
 
 def available() -> bool:
-    """O PHREEQC esta instalado?"""
+    """Is PHREEQC installed?"""
     try:
         import phreeqpython  # noqa: F401
     except ImportError:
@@ -55,13 +57,13 @@ def available() -> bool:
 def require() -> None:
     if not available():
         raise ImportError(
-            "phreeqpython nao encontrado. Ele e opcional e so e preciso para "
-            "REGENERAR as tabelas de referencia.\n"
+            "phreeqpython not found. It is optional and only needed to "
+            "REGENERATE the reference tables.\n"
             "    pip install phreeqpython")
 
 
 # ---------------------------------------------------------------------------
-# Montagem da entrada
+# Input assembly
 # ---------------------------------------------------------------------------
 _CABECALHO = """SELECTED_OUTPUT
  -reset          false
@@ -90,8 +92,8 @@ EQUILIBRIUM_PHASES 1
 END
 """
 
-# Mesma coisa por GAS_PHASE a pressao fixa. Nao e usado na producao; existe
-# para o caso-teste que confere a convencao de fugacidade.
+# Same thing via GAS_PHASE at fixed pressure. It is not used in production; it
+# exists for the test case that checks the fugacity convention.
 _BLOCO_GAS = """SOLUTION 1
  units     mol/kgw
  temp      {t:g}
@@ -110,16 +112,17 @@ END
 
 def build_input(conditions: Conditions, molalities: Sequence[float],
                 gas_phase: bool = False) -> str:
-    """Arquivo de entrada que percorre o caminho inteiro.
+    """Input file that traverses the whole path.
 
-    Cada molalidade produz DOIS blocos e portanto duas linhas de saida: a
-    salmoura sozinha e a mesma salmoura equilibrada com CO2. A separacao e
-    deliberada. A fracao volumetrica do sal e uma propriedade da salmoura, e
-    misturar o volume do CO2 dissolvido nela tornaria `omega` dependente da
-    saturacao de gas.
+    Each molality produces TWO blocks and therefore two output rows: the brine
+    alone and the same brine equilibrated with CO2. The separation is
+    deliberate. The salt volume fraction is a property of the brine, and
+    mixing the volume of dissolved CO2 into it would make `omega` depend on
+    the gas saturation.
 
-    `gas_phase` troca `EQUILIBRIUM_PHASES` por um `GAS_PHASE` a pressao fixa.
-    As duas formulacoes devem coincidir; ver o caso-teste da convencao.
+    `gas_phase` replaces `EQUILIBRIUM_PHASES` with a `GAS_PHASE` at fixed
+    pressure. The two formulations must coincide; see the convention test
+    case.
     """
     modelo = _BLOCO_GAS if gas_phase else _BLOCO
     partes = [_CABECALHO.format(cabecalho="  ".join(COLUNAS))]
@@ -133,7 +136,7 @@ def build_input(conditions: Conditions, molalities: Sequence[float],
 
 def _run(conditions: Conditions, molalities: Sequence[float],
          gas_phase: bool = False) -> List[Dict[str, float]]:
-    """Roda o caminho e devolve uma lista de dicionarios por molalidade."""
+    """Runs the path and returns a list of dictionaries, one per molality."""
     require()
     import phreeqpython
 
@@ -143,11 +146,11 @@ def _run(conditions: Conditions, molalities: Sequence[float],
     if erro.strip():
         raise RuntimeError(f"PHREEQC: {erro.strip()[:500]}")
     bruto = pp.ip.get_selected_output_array()
-    linhas = bruto[1:]                       # a primeira e o cabecalho
+    linhas = bruto[1:]                       # the first one is the header
     esperado = 2 * len(molalities)
     if len(linhas) != esperado:
-        raise RuntimeError(f"PHREEQC devolveu {len(linhas)} linhas, "
-                           f"esperava {esperado}")
+        raise RuntimeError(f"PHREEQC returned {len(linhas)} rows, "
+                           f"expected {esperado}")
 
     saida = []
     for i, m in enumerate(molalities):
@@ -159,25 +162,25 @@ def _run(conditions: Conditions, molalities: Sequence[float],
 
 def co2_solubility(conditions: Conditions, molalities: Sequence[float],
                    gas_phase: bool = False) -> Tuple[float, ...]:
-    """Solubilidade do CO2 em mol/kgw nas molalidades de NaCl pedidas."""
+    """CO2 solubility in mol/kgw at the requested NaCl molalities."""
     return tuple(reg["co2"]["c_tot"]
                  for reg in _run(conditions, tuple(molalities), gas_phase))
 
 
 # ---------------------------------------------------------------------------
-# Construcao da tabela
+# Table construction
 # ---------------------------------------------------------------------------
 def build_path(conditions: Optional[Conditions] = None,
                molalities: Optional[Sequence[float]] = None) -> BrinePath:
-    """Percorre o caminho de evaporacao e devolve a tabela completa."""
+    """Traverses the evaporation path and returns the complete table."""
     c = conditions or Conditions()
     grade = tuple(molalities) if molalities else default_molality_grid()
     if grade[0] != 0.0:
-        raise ValueError("a grade precisa comecar em agua pura (m = 0)")
+        raise ValueError("the grid must start at pure water (m = 0)")
 
     cru = _run(c, grade)
     solvente = cru[0]["seca"]
-    v_solvente = solvente["vol"] * 1000.0        # L -> cm3, por kg de agua
+    v_solvente = solvente["vol"] * 1000.0        # L -> cm3, per kg of water
 
     pontos = tuple(_ponto(reg, v_solvente) for reg in cru)
     saturacao = _saturation_point(c, pontos)
@@ -189,15 +192,15 @@ def build_path(conditions: Optional[Conditions] = None,
 
 
 def _ponto(registro: Dict[str, Any], v_solvente: float) -> BrinePoint:
-    """Converte um par de linhas do PHREEQC num ponto do caminho."""
+    """Converts a pair of PHREEQC rows into a point of the path."""
     m = registro["molality"]
     seca, com_co2 = registro["seca"], registro["co2"]
 
     vol = SoluteVolume(molality=m, molar_mass=M_NACL,
                        solution_density=seca["rho"],
                        solvent_volume=v_solvente)
-    # o CO2 entra como INCREMENTO de volume sobre a mesma salmoura, o que da
-    # o volume molar aparente do CO2(aq) pelo proprio modelo do PHREEQC
+    # CO2 enters as a volume INCREMENT over the same brine, which gives the
+    # apparent molar volume of CO2(aq) from PHREEQC's own model
     dv = (com_co2["vol"] - seca["vol"]) * 1000.0
     return BrinePoint(
         molality=m,
@@ -215,15 +218,15 @@ def _ponto(registro: Dict[str, Any], v_solvente: float) -> BrinePoint:
 
 def _saturation_point(conditions: Conditions,
                       pontos: Sequence[BrinePoint]) -> BrinePoint:
-    """Molalidade em que SI(halita) = 0, por bissecao no proprio PHREEQC.
+    """Molality at which SI(halite) = 0, by bisection in PHREEQC itself.
 
-    Interpolar o SI da grade daria quase o mesmo numero, mas este ponto e o
-    que fixa `c_s` e vale resolve-lo diretamente.
+    Interpolating the SI of the grid would give almost the same number, but
+    this point is what fixes `c_s` and it is worth solving it directly.
     """
     saturados = [p for p in pontos if p.si_halite > 0.0]
     if not saturados:
-        raise RuntimeError("a grade de molalidades nao alcanca a saturacao; "
-                           "aumente m_max")
+        raise RuntimeError("the molality grid does not reach saturation; "
+                           "increase m_max")
     lo = max(p.molality for p in pontos if p.si_halite <= 0.0)
     hi = min(p.molality for p in saturados)
 
@@ -269,7 +272,7 @@ def _provenance(conditions: Conditions,
 
 def refresh(conditions: Optional[Conditions] = None,
             molalities: Optional[Sequence[float]] = None) -> Tuple[BrinePath, str]:
-    """Regenera a tabela versionada e devolve (tabela, caminho gravado)."""
+    """Regenerates the versioned table and returns (table, written path)."""
     c = conditions or Conditions()
     caminho = BrinePath.reference_path(c)
     tabela = build_path(c, molalities)

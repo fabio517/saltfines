@@ -1,8 +1,8 @@
-"""Configuracao do pytest.
+"""pytest configuration.
 
-Os testes rapidos rodam em segundos e devem ser executados a cada alteracao.
-Os marcados como `slow` envolvem estudos de convergencia de varios minutos e
-so rodam com `--runslow`.
+The fast tests run in seconds and should be run after every change. Those
+marked `slow` involve convergence studies of several minutes and only run
+with `--runslow`.
 
     python -m pytest saltfines/tests -q
     python -m pytest saltfines/tests -q --runslow
@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-# `saltfines` precisa ser importavel a partir do diretorio que o contem,
-# independentemente de onde o pytest foi invocado.
+# `saltfines` must be importable from the directory that contains it,
+# regardless of where pytest was invoked from.
 RAIZ = Path(__file__).resolve().parents[2]
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
@@ -22,18 +22,18 @@ if str(RAIZ) not in sys.path:
 
 def pytest_addoption(parser):
     parser.addoption("--runslow", action="store_true", default=False,
-                     help="roda tambem os testes lentos (convergencia)")
+                     help="also run the slow tests (convergence)")
 
 
 def pytest_configure(config):
     config.addinivalue_line("markers",
-                            "slow: estudo de convergencia, minutos por teste")
+                            "slow: convergence study, minutes per test")
 
 
 def pytest_collection_modifyitems(config, items):
     if config.getoption("--runslow"):
         return
-    pular = pytest.mark.skip(reason="requer --runslow")
+    pular = pytest.mark.skip(reason="requires --runslow")
     for item in items:
         if "slow" in item.keywords:
             item.add_marker(pular)

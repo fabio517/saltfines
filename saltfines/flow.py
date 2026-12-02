@@ -1,16 +1,18 @@
-"""Campo de velocidade total: uniforme (1D) ou Darcy misto (2D).
+"""Total velocity field: uniform (1D) or mixed Darcy (2D).
 
-O transporte so precisa de duas coisas do escoamento: o vetor velocidade, que
-entra nos fluxos, e o modulo da velocidade, que entra na lei de filtracao. Um
-`Flow` empacota as duas e permite que o mesmo residuo sirva ao caso 1D com
-velocidade prescrita e ao five-spot, onde a velocidade vem de um solver de
-pressao e MUDA a cada passo porque o dano realimenta a permeabilidade.
+Transport needs only two things from the flow: the velocity vector, which
+enters the fluxes, and the velocity magnitude, which enters the filtration
+law. A `Flow` bundles both and lets the same residual serve the 1D case with
+prescribed velocity and the five-spot, where the velocity comes from a
+pressure solver and CHANGES at every step because damage feeds back into the
+permeability.
 
-Para o caso 2D a pressao e resolvida na formulacao MISTA (Raviart-Thomas para a
-velocidade, DG0 para a pressao). A escolha nao e estetica: o fluxo normal nas
-facetas fica exatamente conservativo, e sem isso o transporte DG0 perderia a
-conservacao na precisao da maquina que o modelo 1D garante. Uma velocidade
-obtida por diferenciacao de uma pressao continua nao teria essa propriedade.
+For the 2D case the pressure is solved in the MIXED formulation
+(Raviart-Thomas for the velocity, DG0 for the pressure). The choice is not
+aesthetic: the normal flux on the facets is exactly conservative, and without
+it the DG0 transport would lose the machine-precision conservation that the
+1D model guarantees. A velocity obtained by differentiating a continuous
+pressure would not have this property.
 """
 
 from dataclasses import dataclass
@@ -23,24 +25,26 @@ from .parameters import Params
 
 @dataclass(frozen=True)
 class Flow:
-    """Velocidade total vista pelo transporte.
+    """Total velocity as seen by transport.
 
-    `u_constant` e o `Constant` da velocidade uniforme do modelo 1D, exposto
-    para que o controle por pressao reatribua u a cada passo sem remontar o
-    residuo. Em 2D a velocidade vem do solver de Darcy e o campo fica None.
+    `u_constant` is the `Constant` of the uniform velocity of the 1D model,
+    exposed so that pressure control can reassign u at every step without
+    rebuilding the residual. In 2D the velocity comes from the Darcy solver
+    and this field is None.
     """
 
-    velocity: Any        # vetor UFL (constante ou Function em RT)
-    speed: Any           # |u|, escalar UFL
-    u_constant: Any = None   # Constant de u no 1D; None quando u vem de Darcy
+    velocity: Any        # UFL vector (constant or Function in RT)
+    speed: Any           # |u|, UFL scalar
+    u_constant: Any = None   # Constant u in 1D; None if u comes from Darcy
 
 
 def uniform_flow(p: Params) -> Flow:
-    """Velocidade uniforme no sentido +x, usada pelo modelo 1D.
+    """Uniform velocity in the +x direction, used by the 1D model.
 
-    O grafo UFL e o de sempre: um `Constant` dentro do vetor velocidade e
-    outro no modulo. A unica novidade e guardar a referencia ao primeiro, para
-    que o controle por pressao mude o valor sem recompilar nada.
+    The UFL graph is the usual one: one `Constant` inside the velocity vector
+    and another in the magnitude. The only novelty is keeping a reference to
+    the first, so that pressure control can change its value without
+    recompiling anything.
     """
     u = fd.Constant(p.u_darcy)
     return Flow(velocity=fd.as_vector([u]),
@@ -48,22 +52,23 @@ def uniform_flow(p: Params) -> Flow:
 
 
 class MixedDarcy:
-    """Pressao e velocidade total num dominio 2D com poco injetor e produtor.
+    """Pressure and total velocity in a 2D domain with injector and producer.
 
-    Resolve, na forma mista,
+    Solves, in mixed form,
 
         K^{-1} u + grad p = 0 ,      div u = 0 ,      K = k0 kappa lambda_t
 
-    com vazao imposta no injetor (essencial sobre u.n), pressao imposta no
-    produtor (natural) e parede impermeavel. A mobilidade `lambda_t` e o dano
-    `kappa` sao expressoes UFL do estado do transporte, o que fecha o
-    acoplamento de duas vias: o dano altera o campo de velocidade, que por sua
-    vez transporta o dano.
+    with imposed rate at the injector (essential on u.n), imposed pressure at
+    the producer (natural) and an impermeable wall. The mobility `lambda_t`
+    and the damage `kappa` are UFL expressions of the transport state, which
+    closes the two-way coupling: damage alters the velocity field, which in
+    turn transports the damage.
 
-    A amplitude do campo imposto no injetor e CALIBRADA numericamente para que
-    a vazao discreta seja exatamente `rate`. Interpolar o campo radial
-    analitico nas facetas retas da malha daria uma vazao alguns decimos de por
-    cento menor, e esse erro apareceria depois como desbalanco de massa.
+    The amplitude of the field imposed at the injector is CALIBRATED
+    numerically so that the discrete rate is exactly `rate`. Interpolating
+    the analytical radial field onto the straight facets of the mesh would
+    give a rate a few tenths of a percent lower, and that error would later
+    show up as a mass imbalance.
     """
 
     def __init__(self, mesh, rate: float, well_radius: float,
@@ -77,8 +82,8 @@ class MixedDarcy:
         x = fd.SpatialCoordinate(mesh)
         self.n = fd.FacetNormal(mesh)
         centro = fd.as_vector([fd.Constant(c) for c in inlet_center])
-        # campo radial saindo do centro do poco: na parede do poco o seu
-        # oposto e a normal externa do dominio, logo u.n < 0 (entrada)
+        # radial field pointing out of the well centre: on the well wall its
+        # opposite is the outward normal of the domain, so u.n < 0 (inflow)
         radial = (fd.as_vector([x[0], x[1]]) - centro) / fd.Constant(well_radius)
 
         V = fd.FunctionSpace(mesh, "BDM", 1)
@@ -88,19 +93,20 @@ class MixedDarcy:
         self.velocity, self.pressure = self.state.subfunctions
         self.velocity.rename("velocidade")
         self.pressure.rename("pressao")
-        # O modulo da velocidade entra na lei de filtracao. Guarda-lo como
-        # Function DG0, e nao como expressao sqrt(u.u), mantem o residuo
-        # polinomial: a raiz elevaria o grau de quadratura estimado a 12 e
-        # encareceria cada montagem sem ganho algum num modelo DG0.
+        # The velocity magnitude enters the filtration law. Storing it as a
+        # DG0 Function, and not as the expression sqrt(u.u), keeps the
+        # residual polynomial: the square root would raise the estimated
+        # quadrature degree to 12 and make every assembly more expensive with
+        # no gain at all in a DG0 model.
         self.speed = fd.Function(P, name="modulo_velocidade")
 
-        # calibracao da amplitude
+        # amplitude calibration
         prova = fd.Function(V)
         fd.DirichletBC(V, radial, inlet_id).apply(prova)
         vazao_unitaria = -fd.assemble(fd.dot(prova, self.n) * fd.ds(inlet_id))
         if abs(vazao_unitaria) < 1.0e-14:
-            raise RuntimeError("campo do injetor com vazao nula: verifique "
-                               "inlet_center, well_radius e o marcador")
+            raise RuntimeError("injector field with zero rate: check "
+                               "inlet_center, well_radius and the marker")
         self.amplitude = rate / vazao_unitaria
 
         self._bcs = [
@@ -115,18 +121,18 @@ class MixedDarcy:
         }
         self._solver = None
 
-        # medidas de contorno, para as pressoes medias de poco
+        # boundary measures, for the mean well pressures
         um = fd.Function(P).assign(1.0)
         self.len_inlet = fd.assemble(um * fd.ds(inlet_id))
         self.len_outlet = fd.assemble(um * fd.ds(outlet_id))
 
-    # ------------------------------------------------------------------ uso
+    # ------------------------------------------------------------------ use
     def build(self, mobility) -> None:
-        """Monta o solver para uma mobilidade `K = kappa lambda_t` dada.
+        """Build the solver for a given mobility `K = kappa lambda_t`.
 
-        A forma e linear em (u, p) e a mobilidade e uma expressao do estado do
-        transporte, entao o mesmo solver e reaproveitado a cada passo: so a
-        matriz e remontada.
+        The form is linear in (u, p) and the mobility is an expression of the
+        transport state, so the same solver is reused at every step: only the
+        matrix is reassembled.
         """
         u, p = fd.TrialFunctions(self.W)
         v, q = fd.TestFunctions(self.W)
@@ -140,25 +146,25 @@ class MixedDarcy:
 
     def solve(self) -> None:
         if self._solver is None:
-            raise RuntimeError("chame build(mobility) antes de solve()")
+            raise RuntimeError("call build(mobility) before solve()")
         self._solver.solve()
         self.speed.interpolate(fd.sqrt(fd.dot(self.velocity, self.velocity)))
 
     def as_flow(self) -> Flow:
         return Flow(velocity=self.velocity, speed=self.speed)
 
-    # --------------------------------------------------------- diagnosticos
+    # ---------------------------------------------------------- diagnostics
     def well_pressures(self):
-        """Pressoes medias no injetor e no produtor."""
+        """Mean pressures at the injector and at the producer."""
         p_in = fd.assemble(self.pressure * fd.ds(self.ids[0])) / self.len_inlet
         p_out = fd.assemble(self.pressure * fd.ds(self.ids[1])) / self.len_outlet
         return float(p_in), float(p_out)
 
     def rates(self):
-        """Vazoes discretas: injetada, produzida e pela parede.
+        """Discrete rates: injected, produced and through the wall.
 
-        A terceira deve ser nula na precisao da maquina; se nao for, a condicao
-        de contorno de parede nao esta sendo imposta.
+        The third must be zero to machine precision; if it is not, the wall
+        boundary condition is not being imposed.
         """
         un = fd.dot(self.velocity, self.n)
         return (-float(fd.assemble(un * fd.ds(self.ids[0]))),
@@ -167,19 +173,20 @@ class MixedDarcy:
 
 
 def label_walls(mesh, well_ids=(1, 2), wall_id: int = 3):
-    """Devolve a malha com as facetas de parede marcadas como `wall_id`.
+    """Return the mesh with the wall facets labelled as `wall_id`.
 
-    Malhas de five-spot geradas com grupos fisicos apenas nos pocos deixam a
-    fronteira externa sem marcador, e sem ele nao ha como impor a condicao de
-    parede impermeavel na formulacao mista, onde o fluxo e essencial.
+    Five-spot meshes generated with physical groups only on the wells leave
+    the outer boundary without a marker, and without it there is no way to
+    impose the impermeable-wall condition in the mixed formulation, where the
+    flux is essential.
 
-    A parede e construida como COMPLEMENTO exato dos marcadores existentes,
-    e nao por proximidade geometrica: o criterio nao depende de raio de poco
-    nem de tolerancia, e as facetas de parede vizinhas aos pocos, que um corte
-    por distancia perderia, entram corretamente.
+    The wall is built as the exact COMPLEMENT of the existing markers, and
+    not by geometric proximity: the criterion depends on neither the well
+    radius nor a tolerance, and the wall facets next to the wells, which a
+    distance cut would miss, are included correctly.
     """
     if wall_id in set(int(m) for m in mesh.exterior_facets.unique_markers):
-        return mesh                            # ja marcada
+        return mesh                            # already labelled
     T = fd.FunctionSpace(mesh, "HDiv Trace", 0)
     um = fd.Constant(1.0)
     toda, pocos = fd.Function(T), fd.Function(T)

@@ -1,77 +1,81 @@
-"""Auditoria de unidades das constantes de equilibrio.
+"""Unit audit of the equilibrium constants.
 
-Qual caso e auditado
---------------------
-As constantes auditadas sao as do caso LEGADO (`Params.legado()`), o caso
-padrao do pacote ate 16/10/2026 e a base dos resultados publicados. Desde
-entao o caso padrao e termodinamicamente consistente: as cinco constantes saem
-do PHREEQC nas bases de volume que as equacoes usam (docstring de `Params`).
-Esta auditoria continua sendo o registro de por que o legado nao era, e e o
-que o caso `calibrado` de `cases.py` corrige. Note que ela converte `c_s` na
-salmoura SEM CO2 (0.1487), enquanto o caso padrao usa a salmoura saturada em
-CO2 (0.1441), porque o modelo dilui `omega` pelo CO2 dissolvido.
-
-O que esta em questao
+Which case is audited
 ---------------------
-O docstring de `Params` afirmava que "todas as fracoes sao VOLUMETRICAS
-(inclusive `omega` e `c_s`)". A fonte do modelo diz o contrario, com todas as
-letras:
+The audited constants are those of the LEGACY case (`Params.legado()`), the
+package's default case until 16/10/2026 and the basis of the published
+results. Since then the default case is thermodynamically consistent: the five
+constants come from PHREEQC in the volume bases the equations use (docstring
+of `Params`). This audit remains the record of why the legacy case was not,
+and it is what the `calibrado` case in `cases.py` corrects. Note that it
+converts `c_s` in the brine WITHOUT CO2 (0.1487), whereas the default case
+uses the CO2-saturated brine (0.1441), because the model dilutes `omega` by
+the dissolved CO2.
+
+What is at stake
+----------------
+The `Params` docstring stated that "all fractions are VOLUMETRIC (including
+`omega` and `c_s`)". The model source says the opposite, in so many words:
 
     main.tex:229  "salt is soluble in brine up to the mass fraction $c_s$"
     main.tex:239  "$\\omega$ is the salt mass fraction in brine"
     main.tex:457  "$c_s = 0.26$ ($\\sim$ NaCl, 26 wt%)"
     3_phase_salt_and_fines_v2.py:50  "(~NaCl 26 wt%)"
 
-Ou seja, os VALORES do legado estao certos como fracoes massicas e quem
-estava errado era o docstring do pacote refatorado. Isso nao encerra o assunto, porque as equacoes
-precisam de VOLUMES em tres lugares:
+That is, the legacy VALUES are right as mass fractions, and what was wrong was
+the docstring of the refactored package. That does not settle the matter,
+because the equations need VOLUMES in three places:
 
-    phi = phi0 + D - Sa - Sf        porosidade: Sa e Sf tem de ser volume/volume
-    q   = 1 - A - P                 fracao de poro ocupada por fluido
-    agua = phi (S_g w_g + S_l (1-chi) - Y)   balanco de volume da salmoura
+    phi = phi0 + D - Sa - Sf        porosity: Sa and Sf must be volume/volume
+    q   = 1 - A - P                 pore fraction occupied by fluid
+    water = phi (S_g w_g + S_l (1-chi) - Y)  brine volume balance
 
-Um modelo que declara fracoes massicas e as usa onde volumes sao exigidos e
-dimensionalmente inconsistente, e e isso que esta auditoria mede.
+A model that declares mass fractions and uses them where volumes are required
+is dimensionally inconsistent, and that is what this audit measures.
 
-A inconsistencia interna do proprio Y
--------------------------------------
-Ha uma segunda camada, e ela explica por que nenhuma constante isolada resolve
-o problema. O campo `Y` e usado em DOIS sentidos incompativeis:
+The internal inconsistency of Y itself
+--------------------------------------
+There is a second layer, and it explains why no single constant solves the
+problem. The field `Y` is used in TWO incompatible senses:
 
-* no balanco de agua, `Y` e subtraido do volume de salmoura, ou seja, e o
-  volume que o sal ocupa DISSOLVIDO (volume molar aparente, 21.1 cm3/mol na
-  salinidade do aquifero);
-* em `Psi = phi (Y - c_s S_l)`, `Y` vira `A` na razao 1:1, e `A` desloca fluido
-  em `q = 1 - A - P`, ou seja, e volume de CRISTAL (26.99 cm3/mol).
+* in the water balance, `Y` is subtracted from the brine volume, i.e. it is
+  the volume the salt occupies DISSOLVED (apparent molar volume, 21.1 cm3/mol
+  at the aquifer salinity);
+* in `Psi = phi (Y - c_s S_l)`, `Y` becomes `A` at a 1:1 ratio, and `A`
+  displaces fluid in `q = 1 - A - P`, i.e. it is CRYSTAL volume
+  (26.99 cm3/mol).
 
-Os dois diferem por 1.28 na salinidade do aquifero. Como o modelo conserva
-VOLUME de sal (a soma das fontes de Y, A e Sa em `equations.py` e identicamente
-nula), nao ha como honrar as duas leituras ao mesmo tempo: seria preciso
-conservar MOL, com duas conversoes de volume distintas.
+The two differ by 1.28 at the aquifer salinity. Since the model conserves salt
+VOLUME (the sum of the sources of Y, A and Sa in `equations.py` is identically
+zero), there is no way to honour both readings at the same time: one would
+have to conserve MOLES, with two distinct volume conversions.
 
-A auditoria reporta as duas convencoes e adota a de CRISTAL nas correcoes,
-porque o deposito solido e o que fecha o poro e alimenta o dano, enquanto o
-erro que isso introduz no balanco de agua e da ordem de 1% do volume poroso.
+The audit reports both conventions and adopts the CRYSTAL one in the
+corrections, because the solid deposit is what closes the pore and feeds the
+damage, while the error this introduces in the water balance is of order 1% of
+the pore volume.
 
-O limite do que isto significa
-------------------------------
-`beta_a` e `beta_f` sao declarados provisorios em `parameters.py` ("valores
-provisorios, pendentes de core-flood") e na Tabela 1 do artigo ("mock"). Como o
-dano entra por `R = 1 + beta_a Sa + beta_f Sf`, um fator dois em `Sa` e
-absorvido por `beta_a / 2`: so o PRODUTO tem significado enquanto nenhum dos
-dois estiver calibrado. O canal sem parametro livre e a porosidade,
-`phi = phi0 + D - Sa - Sf`, e esse sim muda. A correcao, portanto, arruma a
-contabilidade de volume e a base para uma calibracao futura de `beta_a`, e nao
-deve ser lida como "o dano previsto estava inflado por dois".
+The limits of what this means
+-----------------------------
+`beta_a` and `beta_f` are declared provisional in `parameters.py` ("provisional
+values, pending core-flood") and in Table 1 of the paper ("mock").
+Since damage enters through `R = 1 + beta_a Sa + beta_f Sf`, a factor of two
+in `Sa` is absorbed by `beta_a / 2`: only the PRODUCT is meaningful while
+neither of the two is calibrated. The channel without a free parameter is the
+porosity, `phi = phi0 + D - Sa - Sf`, and that one does change. The
+correction therefore fixes the volume bookkeeping and the basis for a future
+calibration of `beta_a`, and should not be read as "the predicted damage was
+inflated by two".
 
-O que NAO e evidencia
----------------------
-`omega_0` descreve o aquifero: e uma ENTRADA, nao uma constante mensuravel. O
-PHREEQC nao tem o que dizer sobre qual salinidade o aquifero tem. Qualquer
-comparacao do tipo "o valor declarado bate com o valor fisico" para `omega_0`
-seria circular, porque o valor fisico so pode ser obtido assumindo uma base
-para o declarado. Por isso o campo entra marcado como `derivada`: dele sai uma
-CONVERSAO sob a base que `c_s` estabelece, e nao um veredito.
+What is NOT evidence
+--------------------
+`omega_0` describes the aquifer: it is an INPUT, not a measurable constant.
+PHREEQC has nothing to say about which salinity the aquifer has. Any
+comparison of the type "the declared value matches the physical value" for
+`omega_0` would be circular, because the physical value can only be obtained
+by assuming a basis for the declared one. That is why the field is marked as
+`derivada`: what comes out of it is a CONVERSION under the basis that `c_s`
+establishes, not a verdict.
 """
 
 from dataclasses import dataclass
@@ -81,38 +85,40 @@ from ..parameters import Params
 from .brine import BrinePath, BrinePoint, Conditions
 from .units import M_CO2, M_H2O, mole_to_mass_fraction
 
-# Tolerancia relativa para declarar que um valor reproduz uma base.
+# Relative tolerance to declare that a value reproduces a basis.
 TOL_BASE = 0.10
 
-# Teor de agua da fase rica em CO2. O PHREEQC nao modela a fase nao aquosa;
-# vem de Spycher e Pruess (2005) a 50 C e 150 bar sobre salmoura concentrada.
-Y_H2O_NA_FASE_CO2 = 0.0048          # fracao MOLAR
+# Water content of the CO2-rich phase. PHREEQC does not model the non-aqueous
+# phase; it comes from Spycher and Pruess (2005) at 50 C and 150 bar over
+# concentrated brine.
+Y_H2O_NA_FASE_CO2 = 0.0048          # MOLE fraction
 
 NAN = float("nan")
 
 
 @dataclass(frozen=True)
 class Finding:
-    """Uma constante auditada.
+    """One audited constant.
 
-    evidence   "independente"  o valor fisico nao depende do declarado, entao a
-                               comparacao e um veredito
-               "derivada"      o valor fisico so foi obtido assumindo uma base
-                               para o declarado: a comparacao seria circular e
-                               o que sai e uma conversao
-               "externa"       valor fisico de fora do PHREEQC
-    target     qual base o modelo de fato exige neste campo
+    evidence   "independente"  the physical value does not depend on the
+                               declared one, so the comparison is a verdict
+               "derivada"      the physical value was only obtained by assuming
+                               a basis for the declared one: the comparison
+                               would be circular and what comes out is a
+                               conversion
+               "externa"       physical value from outside PHREEQC
+    target     which basis the model actually requires in this field
     """
 
     name: str
     doc: str
     declared: float
     mass_basis: float
-    volume_basis: float             # convencao de volume aparente
-    crystal_basis: float            # convencao de volume de cristal
+    volume_basis: float             # apparent-volume convention
+    crystal_basis: float            # crystal-volume convention
     evidence: str
     source: str
-    target: str = "volume"          # "volume", "crystal" ou "nenhum"
+    target: str = "volume"          # "volume", "crystal" or "nenhum"
     note: str = ""
 
     def _razao(self, referencia: float) -> float:
@@ -130,15 +136,15 @@ class Finding:
 
     @property
     def ratio_target(self) -> float:
-        """Razao contra a base que o modelo exige neste campo."""
+        """Ratio against the basis the model requires in this field."""
         return self._razao(self.corrected)
 
     @property
     def inferred_basis(self) -> str:
-        """Qual base o valor declarado reproduz.
+        """Which basis the declared value reproduces.
 
-        Devolve "indeterminada" quando a evidencia e derivada, porque ali a
-        comparacao nao carrega informacao.
+        Returns "indeterminada" when the evidence is derived, because there
+        the comparison carries no information.
         """
         if self.evidence == "derivada":
             return "indeterminada"
@@ -157,7 +163,7 @@ class Finding:
 
     @property
     def corrected(self) -> float:
-        """Valor sob a base que o modelo exige neste campo."""
+        """Value under the basis the model requires in this field."""
         if self.target == "crystal":
             return self.crystal_basis
         if self.target == "volume":
@@ -166,20 +172,20 @@ class Finding:
 
     @property
     def consistent(self) -> bool:
-        """O valor declarado ja esta na base que o modelo exige?"""
+        """Is the declared value already in the basis the model requires?"""
         r = self.ratio_target
         return r == r and abs(r - 1.0) <= TOL_BASE
 
 
 @dataclass(frozen=True)
 class UnitAudit:
-    """Resultado da auditoria. Dados, nunca texto."""
+    """Result of the audit. Data, never text."""
 
     conditions: Conditions
     findings: Tuple[Finding, ...]
     initial_point: BrinePoint
     saturation_point: BrinePoint
-    crystal_volume_ratio: float          # no ponto INICIAL, que e onde se usa
+    crystal_volume_ratio: float          # at the INITIAL point, which is where it is used
     salt_inventory_factor: float
     co2_salting_out: float
 
@@ -196,26 +202,27 @@ class UnitAudit:
 
     @property
     def documented_basis(self) -> str:
-        """A base que a FONTE do modelo declara, independente de medicao.
+        """The basis the model SOURCE declares, independent of measurement.
 
-        Vem do artigo CILAMCE (main.tex:229, 239, 457) e do codigo v2, nao de
-        inferencia numerica. E a evidencia mais forte que existe sobre a
-        intencao original, e ela nao depende de nenhuma tabela.
+        It comes from the CILAMCE paper (main.tex:229, 239, 457) and from the
+        v2 code, not from numerical inference. It is the strongest evidence
+        there is about the original intent, and it does not depend on any
+        table.
         """
         return "massica"
 
     def corrections(self) -> Dict[str, float]:
-        """Constantes sob a base que o modelo exige, apenas as medidas."""
+        """Constants under the basis the model requires, only the measured ones."""
         return {f.name: f.corrected for f in self.findings
                 if f.source == "phreeqc" and f.corrected == f.corrected}
 
     def corrected_params(self, p: Optional[Params] = None) -> Params:
-        """`Params` com as constantes convertidas, por padrao sobre o legado.
+        """`Params` with the converted constants, by default on the legacy case.
 
-        Corrige so o que a auditoria mede (`omega_0`, `c_s`, `c_g`); `c_w` e
-        `c_e` ficam os de `p`. O caso padrao do pacote nao vem daqui: ele usa
-        as constantes do teste V01 da validacao, com `c_s` na salmoura
-        saturada em CO2 (ver o docstring de `Params`).
+        Corrects only what the audit measures (`omega_0`, `c_s`, `c_g`); `c_w`
+        and `c_e` stay those of `p`. The package's default case does not come
+        from here: it uses the constants of validation test V01, with `c_s` in
+        the CO2-saturated brine (see the `Params` docstring).
         """
         return (p or Params.legado()).replace(**self.corrections())
 
@@ -253,18 +260,19 @@ class UnitAudit:
 def unit_audit(p: Optional[Params] = None,
                brine: Optional[BrinePath] = None,
                assumed_mass_fraction: Optional[float] = None) -> UnitAudit:
-    """Audita as constantes de equilibrio de `p` contra a tabela `brine`.
+    """Audits the equilibrium constants of `p` against the table `brine`.
 
-    `p` e, por padrao, o caso legado (`Params.legado()`), cujas constantes
-    vieram da fonte em base massica. Auditar o caso padrao exige passar
-    `assumed_mass_fraction=0.13`, porque o `omega_0` dele ja e volume de
-    cristal e nao pode ser lido como fracao massica.
+    `p` is, by default, the legacy case (`Params.legado()`), whose constants
+    came from the source on a mass basis. Auditing the default case requires
+    passing `assumed_mass_fraction=0.13`, because its `omega_0` is already
+    crystal volume and cannot be read as a mass fraction.
 
-    `assumed_mass_fraction` e a salinidade massica suposta para o aquifero. O
-    padrao e ler o proprio `omega_0` como fracao massica, que e a base que a
-    fonte do modelo declara. Note que isso torna a comparacao de `omega_0`
-    CIRCULAR por construcao, e o campo e marcado como `derivada` justamente por
-    isso: dele sai uma conversao, nao um veredito.
+    `assumed_mass_fraction` is the mass salinity assumed for the aquifer. The
+    default is to read `omega_0` itself as a mass fraction, which is the basis
+    the model source declares. Note that this makes the comparison of
+    `omega_0` CIRCULAR by construction, and the field is marked as `derivada`
+    precisely for that reason: what comes out of it is a conversion, not a
+    verdict.
     """
     p = p or Params.legado()
     tab = brine or BrinePath.load()
@@ -275,10 +283,10 @@ def unit_audit(p: Optional[Params] = None,
 
     if inicial.molality > sat.molality:
         raise ValueError(
-            f"salmoura inicial acima da saturacao: fracao massica {w0:g} da "
-            f"m = {inicial.molality:.3f} mol/kgw, contra {sat.molality:.3f} na "
-            f"saturacao em halita a {tab.conditions.temperature_c:g} C. "
-            "Passe `assumed_mass_fraction` com a salinidade pretendida.")
+            f"initial brine above saturation: mass fraction {w0:g} gives "
+            f"m = {inicial.molality:.3f} mol/kgw, against {sat.molality:.3f} at "
+            f"halite saturation at {tab.conditions.temperature_c:g} C. "
+            "Pass `assumed_mass_fraction` with the intended salinity.")
 
     w_h2o_gas = mole_to_mass_fraction(Y_H2O_NA_FASE_CO2, M_H2O, M_CO2)
     co2_massica = (inicial.co2_molality * M_CO2
@@ -287,7 +295,7 @@ def unit_audit(p: Optional[Params] = None,
     achados = (
         Finding(
             name="c_s",
-            doc="solubilidade do sal (omega de equilibrio)",
+            doc="salt solubility (equilibrium omega)",
             declared=p.c_s,
             mass_basis=sat.mass_fraction,
             volume_basis=sat.volume_fraction,
@@ -295,46 +303,46 @@ def unit_audit(p: Optional[Params] = None,
             evidence="independente",
             source="phreeqc",
             target="crystal",
-            note=f"SI(halita) = 0 em m = {sat.molality:.3f} mol/kgw, "
+            note=f"SI(halite) = 0 at m = {sat.molality:.3f} mol/kgw, "
                  f"rho = {sat.density:.4f} g/cm3, "
-                 f"V_ap = {sat.apparent_molar_volume:.2f} cm3/mol. O artigo "
-                 f"anota este valor como 26 wt% (main.tex:457), e o calculado "
-                 f"e {100 * sat.mass_fraction:.2f} wt%.",
+                 f"V_ap = {sat.apparent_molar_volume:.2f} cm3/mol. The paper "
+                 f"states this value as 26 wt% (main.tex:457), and the computed "
+                 f"one is {100 * sat.mass_fraction:.2f} wt%.",
         ),
         Finding(
             name="omega_0",
-            doc="salinidade inicial do aquifero",
+            doc="initial aquifer salinity",
             declared=p.omega_0,
-            mass_basis=NAN,           # nao ha referencia independente
+            mass_basis=NAN,           # there is no independent reference
             volume_basis=inicial.volume_fraction,
             crystal_basis=inicial.crystal_fraction,
             evidence="derivada",
             source="phreeqc",
             target="crystal",
-            note=f"entrada do problema, nao constante mensuravel: o PHREEQC "
-                 f"nao diz qual salinidade o aquifero tem. Lido como "
-                 f"{100 * w0:.2f} wt%, da m = {inicial.molality:.3f} mol/kgw e "
-                 f"a_w = {inicial.water_activity:.4f}.",
+            note=f"problem input, not a measurable constant: PHREEQC "
+                 f"does not say which salinity the aquifer has. Read as "
+                 f"{100 * w0:.2f} wt%, it gives m = {inicial.molality:.3f} "
+                 f"mol/kgw and a_w = {inicial.water_activity:.4f}.",
         ),
         Finding(
             name="c_g",
-            doc="CO2 dissolvido na salmoura saturada de gas",
+            doc="CO2 dissolved in gas-saturated brine",
             declared=p.c_g,
             mass_basis=co2_massica,
             volume_basis=inicial.co2_volume_fraction,
-            crystal_basis=NAN,        # o CO2 dissolvido nao cristaliza
+            crystal_basis=NAN,        # dissolved CO2 does not crystallize
             evidence="independente",
             source="phreeqc",
             target="volume",
-            note=f"na salinidade inicial; cai para "
-                 f"{sat.co2_volume_fraction:.5f} na saturacao em halita "
-                 f"(salting-out de {tab.co2_salting_out():.2f}). Nao reproduz "
-                 f"base alguma: e um valor agregado, escolhido para dar uma "
-                 f"janela bifasica larga.",
+            note=f"at the initial salinity; drops to "
+                 f"{sat.co2_volume_fraction:.5f} at halite saturation "
+                 f"(salting-out of {tab.co2_salting_out():.2f}). It reproduces "
+                 f"no basis at all: it is a lumped value, chosen to give a "
+                 f"wide two-phase window.",
         ),
         Finding(
             name="c_w",
-            doc="agua na fase rica em CO2",
+            doc="water in the CO2-rich phase",
             declared=p.c_w,
             mass_basis=w_h2o_gas,
             volume_basis=NAN,
@@ -342,17 +350,17 @@ def unit_audit(p: Optional[Params] = None,
             evidence="externa",
             source="literatura",
             target="nenhum",
-            note="o PHREEQC nao modela a fase nao aquosa; fracao molar "
-                 f"{Y_H2O_NA_FASE_CO2:g} de Spycher e Pruess (2005). Para um "
-                 "componente diluido as duas bases diferem menos de 30%, "
-                 "entao a discrepancia independe da base. Como c_g, e um valor "
-                 "agregado e nao uma medida.",
+            note="PHREEQC does not model the non-aqueous phase; mole fraction "
+                 f"{Y_H2O_NA_FASE_CO2:g} from Spycher and Pruess (2005). For a "
+                 "dilute component the two bases differ by less than 30%, "
+                 "so the discrepancy does not depend on the basis. Like c_g, "
+                 "it is a lumped value and not a measurement.",
         ),
     )
 
-    # Fator sobre o VOLUME DE HALITA depositado. Usa o volume molar aparente do
-    # PROPRIO ponto inicial (21.1 cm3/mol); usar o da saturacao (22.4) daria
-    # 2.12 em vez de 2.00, uma diferenca de 6%.
+    # Factor on the deposited HALITE VOLUME. Uses the apparent molar volume of
+    # the initial point ITSELF (21.1 cm3/mol); using the saturation one (22.4)
+    # would give 2.12 instead of 2.00, a 6% difference.
     fator = (p.omega_0 / inicial.crystal_fraction
              if inicial.crystal_fraction > 0.0 else NAN)
 
@@ -368,7 +376,7 @@ def unit_audit(p: Optional[Params] = None,
 
 
 def write_calibration(audit: UnitAudit, path) -> str:
-    """Grava o JSON de calibracao que `Params.from_json` ja sabe ler."""
+    """Writes the calibration JSON that `Params.from_json` already knows how to read."""
     import json
     from pathlib import Path as _Path
 

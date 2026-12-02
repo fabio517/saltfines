@@ -1,8 +1,8 @@
-"""Saidas: CSV, VTK, figuras e o registro do caso.
+"""Outputs: CSV, VTK, figures and the record of the case.
 
-Nenhum outro modulo escreve arquivos. Concentrar a escrita aqui mantem a fisica
-livre de efeitos colaterais e torna trivial rodar o modelo dentro de uma
-campanha, onde nada deve ir para o disco.
+No other module writes files. Concentrating the writing here keeps the physics
+free of side effects and makes it trivial to run the model inside a campaign,
+where nothing should go to disk.
 """
 
 import csv
@@ -12,20 +12,20 @@ from typing import Dict, Iterable, List, Sequence
 
 import firedrake as fd
 import matplotlib
-matplotlib.use("Agg")                      # sem display: obrigatorio em lote
+matplotlib.use("Agg")                      # no display: mandatory in batch runs
 import matplotlib.pyplot as plt
 import numpy as np
 
 from .model import Model
 
-# Colunas do historico. A ordem e a do arquivo; `u_ratio` e `p_ratio` (vazao e
-# sobrepressao no poco relativas) foram acrescentadas no fim, para nao deslocar
-# as colunas de quem le o historico por posicao.
+# History columns. The order is that of the file; `u_ratio` and `p_ratio`
+# (relative rate and well overpressure) were appended at the end, so as not to
+# shift the columns for those who read the history by position.
 CSV_COLUMNS = ("t", "pvi", "k_glob", "J", "skin_k", "skin_ap", "RD", "RP",
                "FD", "IP_ratio", "salt_err", "fines_err", "water_err",
                "u_ratio", "p_ratio")
 
-# Campos gravados no VTK, com os rotulos que aparecem no ParaView.
+# Fields written to VTK, with the labels that appear in ParaView.
 VTK_FIELDS = (("S_g", "Saturacao_gas"), ("S_l", "Saturacao_liquido"),
               ("omega", "Salinidade_omega"), ("A", "Sal_suspenso"),
               ("Sa", "Sal_retido"), ("P", "Finos_suspensos"),
@@ -35,10 +35,10 @@ VTK_FIELDS = (("S_g", "Saturacao_gas"), ("S_l", "Saturacao_liquido"),
 
 
 class Recorder:
-    """Acumula o historico e grava tudo ao final.
+    """Accumulate the history and write everything at the end.
 
-    Grava tambem `params.json`: sem o caso ao lado dos resultados nao ha
-    reproducao possivel semanas depois.
+    Also writes `params.json`: without the case next to the results, no
+    reproduction is possible weeks later.
     """
 
     def __init__(self, model: Model, outdir, prefix: str = "v3"):
@@ -54,7 +54,7 @@ class Recorder:
         model.p.to_json(self.dir / f"{prefix}_params.json")
 
     def sample(self) -> Dict[str, float]:
-        """Registra o instante corrente e devolve os observaveis."""
+        """Record the current instant and return the observables."""
         obs = self.m.observables()
         self.rows.append([obs[c] for c in CSV_COLUMNS])
         for chave, fn in self._funcs.items():
@@ -63,7 +63,7 @@ class Recorder:
         return obs
 
     def close(self) -> Dict[str, Path]:
-        """Escreve CSV e figuras. Devolve os caminhos produzidos."""
+        """Write CSV and figures. Return the paths produced."""
         caminhos = {
             "csv": self.dir / f"{self.prefix}_historico.csv",
             "perfis": self.dir / f"{self.prefix}_perfis.png",
@@ -81,14 +81,14 @@ class Recorder:
 
 
 # ---------------------------------------------------------------------------
-# Figuras
+# Figures
 # ---------------------------------------------------------------------------
 def _auto_scale(v: np.ndarray, alvo: float = 0.04):
-    """Fator de dez que traz o pico da curva para perto de `alvo`.
+    """Power of ten that brings the peak of the curve close to `alvo`.
 
-    Os quatro campos de solido diferem em ordens de grandeza (retido ~1e-2,
-    suspenso ~1e-4). Sem um fator por curva, as tres menores desaparecem contra
-    a maior e o painel nao informa nada.
+    The four solid fields differ by orders of magnitude (retained ~1e-2,
+    suspended ~1e-4). Without a factor per curve, the three smaller ones
+    vanish against the largest and the panel conveys nothing.
     """
     pico = float(np.max(np.abs(v))) if v.size else 0.0
     if pico <= 0.0:
@@ -98,7 +98,7 @@ def _auto_scale(v: np.ndarray, alvo: float = 0.04):
 
 
 def plot_profiles(m: Model, path) -> None:
-    """Tres paineis: fases, solidos e propriedades do meio."""
+    """Three panels: phases, solids and properties of the medium."""
     g = m.profile("S_g", "S_l", "omega", "A", "Sa", "P", "Sf", "phi", "kappa")
     x = g["x"]
     fig, ax = plt.subplots(3, 1, figsize=(8, 11), sharex=True)
@@ -144,7 +144,7 @@ def plot_profiles(m: Model, path) -> None:
 
 
 def plot_history(rows: Sequence[Sequence[float]], path) -> None:
-    """Skin e dano global contra PVI."""
+    """Skin and global damage against PVI."""
     if len(rows) < 2:
         return
     arr = np.asarray(rows, dtype=float)

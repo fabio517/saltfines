@@ -49,7 +49,7 @@ reproducibility of earlier results and for fast tests (see
 | path | contents |
 |---|---|
 | [`saltfines/`](saltfines/) | the Python package (model, CLI, black-box interface, tests, examples) |
-| [`saltfines/README.md`](saltfines/README.md), [`GUIA.md`](saltfines/GUIA.md), [`SENSIBILIDADE.md`](saltfines/SENSIBILIDADE.md) | in-depth package documentation (in Portuguese) |
+| [`saltfines/README.md`](saltfines/README.md), [`GUIA.md`](saltfines/GUIA.md), [`SENSIBILIDADE.md`](saltfines/SENSIBILIDADE.md) | in-depth package documentation |
 | [`saltfines/exemplos/`](saltfines/exemplos/) | example case files, an example design matrix, the five-spot mesh and its generator |
 | [`saltfines/chemistry/`](saltfines/chemistry/) | offline audit/calibration of the equilibrium constants with PHREEQC (optional) |
 | [`saltfines/tests/`](saltfines/tests/) | pytest suite |
@@ -79,8 +79,7 @@ Details and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Five-minute quickstart
 
-The command-line messages are in Portuguese; the meaning of each output is
-given in [docs/USAGE.md](docs/USAGE.md). `saltfines` and `python -m saltfines`
+The meaning of each output is given in [docs/USAGE.md](docs/USAGE.md). `saltfines` and `python -m saltfines`
 are equivalent. The output snippets below were produced with the tested
 environment.
 
@@ -89,8 +88,8 @@ the parameter value that switches it off, and the inventories that then vanish:
 
 ```console
 $ saltfines physics
-mecanismo                    desliga com                        zera
-deslocamento                 (nao desligavel)                   -
+mechanism                    switched off with                  zeroes
+deslocamento                 (not switchable)                   -
 dissolucao_co2               c_g=0.0                            M, D
 evaporacao                   c_w=0.0                            A, Sa
 precipitacao_de_sal          omega_0=0.0                        Y, A, Sa
@@ -105,11 +104,11 @@ built on the legacy case.
 ```console
 $ saltfines cases
 [escada]
-  imiscivel          Deslocamento bifasico puro. Nenhuma especie [...]
+  imiscivel          Pure two-phase displacement. No species crosses [...]
   ...
-  completo           O menisco passa a arrancar finos durante a [...]
+  completo           The meniscus now tears fines off during [...]
 [isolamento]
-  so_sal             Somente o canal do sal. [...]
+  so_sal             Salt channel only. The fines leave the problem [...]
 ```
 
 **3. Describe a case and evaluate it.** `template` writes the default case as
@@ -119,20 +118,20 @@ case runs to 10 pore volumes injected (PVI) on 1000 cells, which takes about
 
 ```console
 $ saltfines template caso.json
-[caso   ] gravado em caso.json
+[case   ] written to caso.json
 $ saltfines evaluate caso.json --pvi 0.2 --cells 100
-[caso   ] caso.json | resposta skin_k | ate 0.2 PVI | 100 celulas
-  PVI  0.2000 | skin_k      22.8346 | passos    303
-[skin   ] s = 22.835 | s aparente = 5.800 | RD = 3.940 | IP/IP_0 = 0.2538 | FD = 0.7462
-[balanco] sal -9.73e-14 | finos +6.48e-13 | agua -2.34e-02
-[tempo  ] 23.4 s | 303 passos | 0 corte(s)
+[case   ] caso.json | response skin_k | up to 0.2 PVI | 100 cells
+  PVI  0.2000 | skin_k      22.8346 | steps    303
+[skin   ] s = 22.835 | apparent s = 5.800 | RD = 3.940 | IP/IP_0 = 0.2538 | FD = 0.7462
+[balance] salt -9.73e-14 | fines +6.48e-13 | water -2.34e-02
+[time   ] 16.3 s | 303 steps | 0 cut(s)
 
 skin_k = 22.8346
 ```
 
-`s` is the skin from the absolute permeability, `s aparente` the apparent skin
+`s` is the skin from the absolute permeability, `apparent s` the apparent skin
 including mobility, `RD` the damage ratio, `IP/IP_0` the injectivity ratio,
-and `[balanco]` the salt, fines and water balance defects (salt and fines close
+and `[balance]` the salt, fines and water balance defects (salt and fines close
 to round-off; the water defect measures the uniform-velocity approximation).
 
 **4. Numerical verification** (about a minute): flash identity, the
@@ -141,12 +140,12 @@ mass balances.
 
 ```console
 $ saltfines verify --quick
-[1] identidade do flash: erro maximo = 2.220e-16 (OK)
+[1] flash identity: maximum error = 2.220e-16 (OK)
 ...
-[5] balancos de massa (PVI 0.1):
-      agua   = -3.834e-03 (defeito esperado: mede a hipotese H3)
-      sal    = +1.689e-12 (OK)
-      finos  = +1.043e-12 (OK)
+[5] mass balances (PVI 0.1):
+      water  = -3.834e-03 (expected defect: measures hypothesis H3)
+      salt   = +1.689e-12 (OK)
+      fines  = +1.043e-12 (OK)
 ```
 
 **5. A full run with output files** (legacy case, short horizon, about 30 s):
@@ -154,12 +153,12 @@ $ saltfines verify --quick
 ```console
 $ saltfines run --params saltfines/exemplos/caso_legado.json --pvi 0.1 --sample 0.05 --cells 200 --outdir resultados
 ...
-[skin   ] s = 53.929 | s aparente = 6.834 | RD = 7.943 | IP/IP_0 = 0.1259 | FD = 0.8741
-[saida  ] csv     resultados/padrao_historico.csv
-[saida  ] perfis  resultados/padrao_perfis.png
-[saida  ] skin    resultados/padrao_skin.png
-[saida  ] vtk     resultados/padrao_campos.pvd
-[saida  ] params  resultados/padrao_params.json
+[skin   ] s = 53.929 | apparent s = 6.834 | RD = 7.943 | IP/IP_0 = 0.1259 | FD = 0.8741
+[output ] csv     resultados/padrao_historico.csv
+[output ] perfis  resultados/padrao_perfis.png
+[output ] skin    resultados/padrao_skin.png
+[output ] vtk     resultados/padrao_campos.pvd
+[output ] params  resultados/padrao_params.json
 ```
 
 Open `padrao_campos.pvd` in ParaView for the fields over time. Other examples:
@@ -192,8 +191,8 @@ The model can be used as a black box: a case in JSON goes in, a response
 The guides [`saltfines/GUIA.md`](saltfines/GUIA.md) (what the model does, the
 mechanism catalogue, how to add a new species or mechanism) and
 [`saltfines/SENSIBILIDADE.md`](saltfines/SENSIBILIDADE.md) (sensitivity
-campaigns, factor levels, CSV format, run times) are written in Portuguese.
-The CLI reference in English is [docs/USAGE.md](docs/USAGE.md).
+campaigns, factor levels, CSV format, run times) go deeper than this page.
+The CLI reference is [docs/USAGE.md](docs/USAGE.md).
 
 ## Reproducing the article
 
@@ -239,8 +238,10 @@ scripts in `reproducibility/` come from the first author's research repository
 (`CCS_Injetividade/07_validacao_saltfines`, `08_ajuste_experimental`,
 `09_revisao_artigo` and `10_verificacao_mrst`), and the article analysis from
 the manuscript's analysis folder. They are published here as a clean first
-commit, without the history of those repositories. Internal comments,
-docstrings and the in-depth guides are in Portuguese.
+commit, without the history of those repositories. The package (code
+comments, messages and guides) is in English; identifiers, parameter names
+and data keys keep their original Portuguese names (e.g. `porosidade`,
+`resposta`, `fatores`), and the notes in `reproducibility/` are in Portuguese.
 
 ## License
 

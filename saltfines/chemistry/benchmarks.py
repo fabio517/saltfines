@@ -1,14 +1,14 @@
-"""Casos-teste da calibracao quimica.
+"""Test cases of the chemical calibration.
 
-Nordstrom e Campbell (2014), secao 7.2.8.9, sustentam que casos-teste deveriam
-ser pratica padrao ao usar codigos geoquimicos, e listam as tres coisas que
-costumam explicar as divergencias entre eles: a base de dados, a forma dos
-coeficientes de atividade e as hipoteses sobre as fases. Os casos abaixo medem
-exatamente essas tres.
+Nordstrom and Campbell (2014), section 7.2.8.9, argue that test cases should
+be standard practice when using geochemical codes, and list the three things
+that usually explain the discrepancies between them: the database, the form
+of the activity coefficients and the assumptions about the phases. The cases
+below measure exactly those three.
 
-Como em `verification.py`, cada funcao devolve DADOS. O criterio de aprovacao
-mora na propria estrutura devolvida, para que o relatorio de linha de comando,
-a assercao de `pytest` e a tabela da dissertacao usem o mesmo numero.
+As in `verification.py`, each function returns DATA. The pass criterion lives
+in the returned structure itself, so that the command-line report, the
+`pytest` assertion and the thesis table use the same number.
 """
 
 import math
@@ -18,27 +18,27 @@ from typing import Optional, Sequence, Tuple
 from .brine import Conditions
 from .units import peng_robinson_fugacity_coefficient
 
-# Molalidades de NaCl que percorrem o caminho: doce, aquifero, saturada.
+# NaCl molalities spanning the path: fresh, aquifer, saturated.
 CAMINHO = (0.0, 2.5568, 6.3179)
 
-# Solubilidade do CO2 em agua pura a 50 C e 150 bar. Faixa de sanidade, larga
-# de proposito, a partir da compilacao de Duan e Sun (2003). Serve para
-# prender um erro de convencao (gas ideal, ou fugacidade contada duas vezes),
-# nao para aferir a base de dados.
+# CO2 solubility in pure water at 50 C and 150 bar. A sanity band, wide on
+# purpose, from the compilation by Duan and Sun (2003). It serves to catch a
+# convention error (ideal gas, or fugacity counted twice), not to assess the
+# database.
 CO2_AGUA_PURA_50C_150BAR = (1.15, 1.35)
 
-# Solubilidade da halita em agua pura a 25 C e 1 bar, experimental.
+# Halite solubility in pure water at 25 C and 1 bar, experimental.
 HALITA_25C = 6.15
 
 
 @dataclass(frozen=True)
 class FugacityConvention:
-    """EQUILIBRIUM_PHASES com log10(P) reproduz um GAS_PHASE a pressao fixa?
+    """Does EQUILIBRIUM_PHASES with log10(P) reproduce a GAS_PHASE at fixed pressure?
 
-    O PHREEQC 3 aplica Peng-Robinson internamente. Informar a fugacidade ja
-    corrigida conta a correcao duas vezes e subestima a solubilidade em cerca
-    de 40% a 150 bar. Este caso existe porque foi o erro cometido na primeira
-    versao de `phreeqc.py`.
+    PHREEQC 3 applies Peng-Robinson internally. Supplying the already
+    corrected fugacity counts the correction twice and underestimates the
+    solubility by about 40% at 150 bar. This case exists because that was the
+    error made in the first version of `phreeqc.py`.
     """
 
     conditions: Conditions
@@ -54,7 +54,7 @@ class FugacityConvention:
 
     @property
     def ideal_gas_error(self) -> float:
-        """Erro que se cometeria tratando o CO2 como gas ideal."""
+        """Error that would be made by treating CO2 as an ideal gas."""
         return 1.0 / self.fugacity_coefficient - 1.0
 
     @property
@@ -79,15 +79,15 @@ def fugacity_convention(conditions: Optional[Conditions] = None,
 
 @dataclass(frozen=True)
 class DatabaseComparison:
-    """A divergencia entre Debye-Huckel estendida e Pitzer, medida.
+    """The divergence between extended Debye-Huckel and Pitzer, measured.
 
-    Reproduz, nas nossas proprias condicoes, o resultado que Allen et al.
-    (2005) obtiveram a 308 K e 30 MPa e que a secao 7.2.8.9 cita: codigos ou
-    bases diferentes dao solubilidades de CO2 consideravelmente diferentes.
+    Reproduces, at our own conditions, the result that Allen et al. (2005)
+    obtained at 308 K and 30 MPa and that section 7.2.8.9 cites: different
+    codes or databases give considerably different CO2 solubilities.
 
-    A leitura importante e que a divergencia CRESCE com a forca ionica. As
-    duas bases concordam em agua doce, onde a escolha nao importa, e divergem
-    na salmoura saturada, que e onde o nosso problema acontece.
+    The important reading is that the divergence GROWS with ionic strength.
+    The two databases agree in fresh water, where the choice does not matter,
+    and diverge in saturated brine, which is where our problem takes place.
     """
 
     conditions: Conditions
@@ -135,7 +135,7 @@ def database_comparison(conditions: Optional[Conditions] = None,
 
 @dataclass(frozen=True)
 class SolubilityCheck:
-    """Um valor calculado contra uma faixa de referencia."""
+    """A computed value against a reference band."""
 
     name: str
     computed: float
@@ -154,25 +154,25 @@ class SolubilityCheck:
 
 def co2_solubility_check(conditions: Optional[Conditions] = None
                          ) -> SolubilityCheck:
-    """Solubilidade do CO2 em agua pura contra a faixa experimental."""
+    """CO2 solubility in pure water against the experimental band."""
     from . import phreeqc
 
     c = conditions or Conditions()
     (valor,) = phreeqc.co2_solubility(c, (0.0,))
     referencia = 0.5 * sum(CO2_AGUA_PURA_50C_150BAR)
     return SolubilityCheck(
-        name="CO2 em agua pura, 50 C e 150 bar",
+        name="CO2 in pure water, 50 C and 150 bar",
         computed=valor, reference=referencia,
         band=CO2_AGUA_PURA_50C_150BAR,
-        source="faixa compilada por Duan e Sun (2003)")
+        source="band compiled by Duan and Sun (2003)")
 
 
 def halite_solubility_check(database: str = "pitzer.dat") -> SolubilityCheck:
-    """Solubilidade da halita a 25 C e 1 bar contra o valor experimental.
+    """Halite solubility at 25 C and 1 bar against the experimental value.
 
-    E o numero que sustenta `c_s`, e o mineral que a Figura 4 de Nordstrom e
-    Campbell classifica como reativo e de estequiometria simples, isto e,
-    aquele para o qual o equilibrio e esperado.
+    It is the number that supports `c_s`, and the mineral that Figure 4 of
+    Nordstrom and Campbell classifies as reactive and of simple
+    stoichiometry, i.e. one for which equilibrium is expected.
     """
     from . import phreeqc
 
@@ -181,21 +181,21 @@ def halite_solubility_check(database: str = "pitzer.dat") -> SolubilityCheck:
         c, phreeqc.build_path(c, molalities=tuple(
             round(0.5 * i, 3) for i in range(15))).points)
     return SolubilityCheck(
-        name=f"halita a 25 C ({database})",
+        name=f"halite at 25 C ({database})",
         computed=ponto.molality, reference=HALITA_25C,
         band=(HALITA_25C * 0.98, HALITA_25C * 1.02),
-        source="solubilidade experimental do NaCl, 26.45% em massa")
+        source="experimental NaCl solubility, 26.45% by mass")
 
 
 @dataclass(frozen=True)
 class PengRobinsonCheck:
-    """A nossa implementacao de Peng-Robinson contra a interna do PHREEQC.
+    """Our Peng-Robinson implementation against PHREEQC's internal one.
 
-    A comparacao e indireta: se as duas coincidissem exatamente, a razao entre
-    a solubilidade obtida com alvo em log10(P) e a obtida com alvo em log10(f)
-    seria a razao das proprias fugacidades. O que se verifica aqui e a ordem de
-    grandeza do coeficiente, o suficiente para pegar uma constante critica
-    trocada ou uma raiz errada da cubica.
+    The comparison is indirect: if the two coincided exactly, the ratio
+    between the solubility obtained with a log10(P) target and that obtained
+    with a log10(f) target would be the ratio of the fugacities themselves.
+    What is checked here is the order of magnitude of the coefficient, enough
+    to catch a swapped critical constant or a wrong root of the cubic.
     """
 
     temperature_c: float
@@ -209,11 +209,11 @@ class PengRobinsonCheck:
 
 
 def peng_robinson_check() -> Tuple[PengRobinsonCheck, ...]:
-    """Coeficiente de fugacidade do CO2 puro em pontos conhecidos.
+    """Fugacity coefficient of pure CO2 at known points.
 
-    As faixas vem da equacao de estado de Span e Wagner (1996), que e a
-    referencia para o CO2. Peng-Robinson erra a densidade em alguns por cento
-    mas acerta o coeficiente de fugacidade dentro destas faixas.
+    The bands come from the equation of state of Span and Wagner (1996), which
+    is the reference for CO2. Peng-Robinson misses the density by a few
+    percent but gets the fugacity coefficient within these bands.
     """
     pontos = ((25.0, 60.0, (0.60, 0.80)),
               (35.0, 100.0, (0.45, 0.65)),
@@ -227,10 +227,10 @@ def peng_robinson_check() -> Tuple[PengRobinsonCheck, ...]:
 
 
 def salting_out_setschenow(comparison: DatabaseComparison) -> Tuple[float, ...]:
-    """Constante de Setschenow implicita, log10(m_0/m) / I.
+    """Implied Setschenow constant, log10(m_0/m) / I.
 
-    Deve ficar em torno de 0.1 por molal para o par CO2-NaCl. Um valor fora
-    dessa ordem indicaria que o salting-out nao esta sendo capturado.
+    It should be around 0.1 per molal for the CO2-NaCl pair. A value outside
+    that order would indicate that salting-out is not being captured.
     """
     doce = comparison.pitzer_co2[0]
     return tuple(math.log10(doce / m) / i if i > 0.0 and m > 0.0 else float("nan")

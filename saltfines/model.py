@@ -1,4 +1,4 @@
-"""O modelo: malha, espacos, solver nao linear e marcha adaptativa."""
+"""The model: mesh, spaces, nonlinear solver and adaptive time marching."""
 
 from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
@@ -19,11 +19,11 @@ except ImportError:                   # pragma: no cover
     ConvergenceError = Exception
 
 
-# Newton semisuave amortecido + LU direto. Em 1D o sistema e estreitamente
-# bandado e a fatoracao e barata, entao nao ha razao para um solver iterativo.
-# `snes_stol = 0` desativa a convergencia por tamanho de passo: sem isso uma
-# busca linear estagnada e reportada como sucesso e o passo e aceito com
-# residuo grande.
+# Damped semismooth Newton + direct LU. In 1D the system is narrowly banded
+# and the factorization is cheap, so there is no reason for an iterative
+# solver. `snes_stol = 0` disables convergence by step size: without it a
+# stalled line search is reported as success and the step is accepted with a
+# large residual.
 SOLVER_PARAMETERS = {
     "snes_type": "newtonls",
     "snes_linesearch_type": "bt",
@@ -36,31 +36,31 @@ SOLVER_PARAMETERS = {
     "mat_type": "aij",
 }
 
-# Controlador de passo: fator de crescimento apos sucesso e de corte apos
-# falha. A subida e deliberadamente lenta porque o custo de um corte e uma
-# fatoracao LU inteira perdida.
+# Step controller: growth factor after a success and cut factor after a
+# failure. The growth is deliberately slow because the cost of a cut is a
+# whole LU factorization lost.
 _CRESCIMENTO = 1.4
 _CORTE = 0.5
 
 
 @dataclass(frozen=True)
 class LengthScale:
-    """Uma escala de comprimento imposta pela cinetica."""
+    """A length scale imposed by the kinetics."""
 
     name: str
     length: float
     cells: float
-    limiting: bool      # se controla um transporte e portanto exige malha
+    limiting: bool      # whether it controls a transport and thus demands mesh
     note: str = ""
 
 
 class Model:
-    """Estado, solver e diagnosticos de um caso.
+    """State, solver and diagnostics of one case.
 
-    Uso tipico:
+    Typical use:
 
-        m = Model(Params())                    # caso padrao
-        m.advance_to(10.0 / m.p.pvi_scale)     # 10 PVI, o horizonte dele
+        m = Model(Params())                    # default case
+        m.advance_to(10.0 / m.p.pvi_scale)     # 10 PVI, its horizon
         print(m.observables()["skin_k"])
     """
 
@@ -77,11 +77,11 @@ class Model:
             xs = fd.Function(self.V).interpolate(
                 fd.SpatialCoordinate(self.mesh)[0])
             self.x = xs.dat.data_ro.copy()
-            self.order = np.argsort(self.x)   # celulas em ordem de x, p/ plotar
+            self.order = np.argsort(self.x)   # cells in x order, for plotting
         else:
             self.x = self.order = None
 
-        # --- estado e condicao inicial, lidos da tabela de equacoes ---------
+        # --- state and initial condition, read from the equation table -----
         self.Z = fd.Function(self.W, name="estado")
         self.Z_old = fd.Function(self.W)
         for i, eq in enumerate(EQUATIONS):
@@ -90,7 +90,7 @@ class Model:
                 self.Z.sub(i).assign(fd.Constant(valor))
         self.Z_old.assign(self.Z)
 
-        # --- residuo e solver ------------------------------------------------
+        # --- residual and solver --------------------------------------------
         self.dt = fd.Constant(p.dt_init)
         residuo, self.state, self.rates = build_residual(
             self.Z, self.Z_old, self.W, self.mesh, self.dt, p, self.k,
@@ -99,7 +99,7 @@ class Model:
         self.solver = fd.NonlinearVariationalSolver(
             problema, solver_parameters=dict(SOLVER_PARAMETERS))
 
-        # --- diagnosticos e acumuladores -------------------------------------
+        # --- diagnostics and accumulators -----------------------------------
         self.diag = Diagnostics(self.Z, self.mesh, p, self.k,
                                 self.state, self.rates, flow=self.flow)
         self._accum: Dict[str, float] = {n: 0.0
@@ -109,31 +109,32 @@ class Model:
         self._dp0 = (self.diag.assemble("dp")
                      if "dp" in self.diag.forms else 1.0)
 
-        # --- controle de injecao ---------------------------------------------
-        # `u_nominal` e a vazao imposta, ou o teto dela com controle por
-        # pressao; `u` e a do passo corrente. O PVI e acumulado passo a passo
-        # porque, com u variavel, deixa de ser proporcional a t.
+        # --- injection control ----------------------------------------------
+        # `u_nominal` is the imposed rate, or its ceiling under pressure
+        # control; `u` is the rate of the current step. The PVI is accumulated
+        # step by step because, with variable u, it is no longer proportional
+        # to t.
         self.u_nominal = p.u_darcy
         self.u = p.u_darcy
         self._pvi = 0.0
         if p.use_pressure_control and (self.flow.u_constant is None
                                        or "skin_ap" not in self.diag.forms):
             raise NotImplementedError(
-                "use_pressure_control so esta implementado no modelo 1D com "
-                "velocidade uniforme: no five-spot a vazao do poco vem do "
-                "solver de Darcy")
+                "use_pressure_control is only implemented in the 1D model "
+                "with uniform velocity: in the five-spot the well rate comes "
+                "from the Darcy solver")
 
         self.t = 0.0
         self.dt_next = p.dt_init
         self.n_steps = 0
         self.n_cuts = 0
 
-    # ------------------------------------------------------------- marcha
+    # ------------------------------------------------------- time marching
     def step(self, dt_target: Optional[float] = None) -> float:
-        """Um passo implicito. Devolve o dt efetivamente aceito.
+        """One implicit step. Returns the dt actually accepted.
 
-        Falha do Newton nao aborta: o estado e restaurado, o passo e cortado
-        pela metade e a tentativa se repete ate `dt_min`.
+        A Newton failure does not abort: the state is restored, the step is
+        halved and the attempt is repeated down to `dt_min`.
         """
         p = self.p
         dt = float(dt_target if dt_target is not None else self.dt_next)
@@ -149,15 +150,15 @@ class Model:
             except ConvergenceError:
                 self.n_cuts += 1
                 cortou = True
-                self.Z.assign(self.Z_old)          # descarta a tentativa
+                self.Z.assign(self.Z_old)          # discard the attempt
                 dt *= _CORTE
                 if dt < p.dt_min:
                     raise RuntimeError(
-                        f"Newton falhou com dt < dt_min em t = {self.t:g}")
+                        f"Newton failed with dt < dt_min at t = {self.t:g}")
 
-        # O controlador cresce a partir do SEU proprio estado: um passo curto
-        # pedido apenas para fechar um alvo de amostragem nao deve rebaixar a
-        # cadencia. Uma falha, sim, adota o passo reduzido.
+        # The controller grows from ITS OWN state: a short step requested only
+        # to land on a sampling target must not lower the cadence. A failure,
+        # on the other hand, does adopt the reduced step.
         self.dt_next = dt if cortou else min(_CRESCIMENTO * self.dt_next,
                                              p.dt_max)
 
@@ -170,31 +171,32 @@ class Model:
         return dt
 
     def _update_flow(self) -> None:
-        """Gancho chamado antes de cada passo.
+        """Hook called before each step.
 
-        Com vazao imposta (o padrao) a velocidade do modelo 1D e prescrita e
-        nao ha o que fazer. Com `use_pressure_control`, a condicao de entrada
-        passa de vazao imposta a pressao limitada: u e a maior velocidade que
-        mantem a sobrepressao relativa no poco, (u/u_nom) RD_ap, abaixo do
-        teto Pi,
+        With imposed rate (the default) the velocity of the 1D model is
+        prescribed and there is nothing to do. With `use_pressure_control`,
+        the inlet condition changes from imposed rate to limited pressure: u
+        is the largest velocity that keeps the relative overpressure at the
+        well, (u/u_nom) RD_ap, below the ceiling Pi,
 
             u = min(u_nom, u_nom Pi / RD_ap),
 
-        com RD_ap do estado no inicio do passo. O acoplamento e defasado: u
-        fica constante durante o passo, e a sobrepressao ao fim dele pode
-        passar do teto pelo que RD_ap cresceu no passo, um erro O(dt). As
-        equacoes do transporte nao mudam; so o valor de u que elas leem.
+        with RD_ap from the state at the start of the step. The coupling is
+        lagged: u stays constant during the step, and the overpressure at its
+        end may exceed the ceiling by as much as RD_ap grew within the step,
+        an O(dt) error. The transport equations do not change; only the value
+        of u that they read does.
 
-        O modelo five-spot sobrescreve este metodo para reresolver a pressao
-        com o dano corrente, que e o acoplamento de duas vias entre dano e
-        escoamento.
+        The five-spot model overrides this method to re-solve the pressure
+        with the current damage, which is the two-way coupling between damage
+        and flow.
         """
         if not self.p.use_pressure_control:
             return
         rd = self.diag.apparent_damage_ratio()
         if not rd > 0.0:
-            raise RuntimeError(f"RD_ap = {rd:g} <= 0 em t = {self.t:g}: o teto "
-                               "de pressao nao tem sentido nesse estado")
+            raise RuntimeError(f"RD_ap = {rd:g} <= 0 at t = {self.t:g}: the "
+                               "pressure ceiling is meaningless in this state")
         u = min(self.u_nominal, self.u_nominal * self.p.pressure_ceiling / rd)
         if u != self.u:
             self.u = u
@@ -202,22 +204,22 @@ class Model:
             self.flow.speed.assign(abs(u))
 
     def advance_to(self, t_end: float) -> None:
-        """Marcha ate t_end sem gerar um ultimo passo degenerado."""
+        """March up to t_end without producing a degenerate last step."""
         eps = max(self.p.dt_min, 1.0e-12 * max(1.0, abs(t_end)))
         while t_end - self.t > eps:
             restante, dt = t_end - self.t, self.dt_next
             if restante <= 1.05 * dt:
-                dt = restante           # cabe em um passo: fecha o alvo
+                dt = restante           # fits in one step: hit the target
             elif restante < 2.0 * dt:
-                dt = 0.5 * restante     # dois passos iguais, sem sobra
+                dt = 0.5 * restante     # two equal steps, no remainder
             self.step(dt)
 
     def advance_to_pvi(self, pvi: float) -> None:
-        """Idem, com o alvo em volumes porosos injetados.
+        """Same, with the target in pore volumes injected.
 
-        Com controle por pressao a relacao entre tempo e PVI so e conhecida
-        passo a passo: cada passo e dimensionado com a velocidade que vai
-        usar, e o ultimo fecha o alvo em PVI, nao em tempo.
+        Under pressure control the relation between time and PVI is only
+        known step by step: each step is sized with the velocity it will use,
+        and the last one lands on the target in PVI, not in time.
         """
         if not self.p.use_pressure_control:
             self.advance_to(pvi / self.p.pvi_scale)
@@ -226,33 +228,33 @@ class Model:
         eps = max(self.p.dt_min * self.u_nominal * por_tempo,
                   1.0e-12 * max(1.0, abs(pvi)))
         while pvi - self._pvi > eps:
-            self._update_flow()            # u do proximo passo
+            self._update_flow()            # u of the next step
             restante = (pvi - self._pvi) / (self.u * por_tempo)
             dt = self.dt_next
             if restante <= 1.05 * dt:
-                dt = restante              # cabe em um passo: fecha o alvo
+                dt = restante              # fits in one step: hit the target
             elif restante < 2.0 * dt:
-                dt = 0.5 * restante        # dois passos iguais, sem sobra
+                dt = 0.5 * restante        # two equal steps, no remainder
             self.step(dt)
 
     @property
     def pvi(self) -> float:
-        """Volumes porosos injetados ate o instante corrente.
+        """Pore volumes injected up to the current instant.
 
-        Com vazao imposta e t u/(phi0 L), exatamente como sempre foi; com
-        controle por pressao, a integral de u dt acumulada a cada passo.
+        With imposed rate it is t u/(phi0 L), exactly as it always was; under
+        pressure control, the integral of u dt accumulated at every step.
         """
         if self.p.use_pressure_control:
             return self._pvi
         return self.t * self.p.pvi_scale
 
-    # -------------------------------------------------------- diagnosticos
+    # --------------------------------------------------------- diagnostics
     def balance_errors(self) -> Dict[str, float]:
-        """Erro relativo de cada inventario conservado.
+        """Relative error of each conserved inventory.
 
-        Sal e finos devem fechar na precisao da maquina, porque a conservacao e
-        uma propriedade do sistema discreto. A agua nao fecha: o seu defeito
-        mede a hipotese de velocidade total uniforme (H3).
+        Salt and fines must close to machine precision, because conservation
+        is a property of the discrete system. Water does not close: its
+        defect measures the uniform total velocity hypothesis (H3).
         """
         erros = {}
         for nome in ("water",) + tuple(b.name for b in BALANCES):
@@ -265,13 +267,13 @@ class Model:
         return erros
 
     def observables(self) -> Dict[str, float]:
-        """Indicadores de injetividade e erros de balanco.
+        """Injectivity indicators and balance errors.
 
-        No modelo 1D vem tambem `u_ratio`, a vazao do ultimo passo sobre a
-        nominal, e `p_ratio`, a sobrepressao relativa no poco, u_ratio RD_ap,
-        que o controle por pressao mantem no teto. Com vazao imposta,
-        u_ratio = 1 e p_ratio = RD_ap. `J` e `RD_ap` continuam medidas por
-        unidade de vazao.
+        In the 1D model it also returns `u_ratio`, the rate of the last step
+        over the nominal one, and `p_ratio`, the relative overpressure at the
+        well, u_ratio RD_ap, which pressure control holds at the ceiling. With
+        imposed rate, u_ratio = 1 and p_ratio = RD_ap. `J` and `RD_ap` remain
+        measured per unit rate.
         """
         obs = {**self.diag.injectivity(self.t, self._dp0),
                **self.balance_errors()}
@@ -285,44 +287,45 @@ class Model:
         return obs
 
     def field(self, name: str) -> np.ndarray:
-        """Campo interpolado em DG0, na ordem natural das celulas."""
+        """Field interpolated onto DG0, in the natural cell order."""
         f = fd.Function(self.V).interpolate(self.diag.expr[name])
         return f.dat.data_ro.copy()
 
     def profile(self, *names: str) -> Dict[str, np.ndarray]:
-        """Campos ordenados por x, prontos para plotar."""
+        """Fields sorted by x, ready for plotting."""
         saida = {"x": self.x[self.order]}
         saida.update({n: self.field(n)[self.order] for n in names})
         return saida
 
-    # ---------------------------------------------------- resolucao exigida
+    # -------------------------------------------------- required resolution
     def length_scales(self) -> Tuple[LengthScale, ...]:
-        """Escalas de comprimento que a cinetica impoe a malha.
+        """Length scales that the kinetics imposes on the mesh.
 
-        E a diferenca numerica mais importante em relacao a uma formulacao com
-        precipitacao instantanea: la nao havia escala propria e bastava
-        resolver as frentes. Aqui cada cinetica define uma distancia percorrida
-        antes de reagir ou de ser capturada, e a malha precisa resolve-la
-        (regra pratica dx <= l/5) ou os observaveis convergem de forma nao
-        monotona, porque a media harmonica e dominada pela zona seca, que e
-        justamente onde essas escalas vivem.
+        This is the most important numerical difference with respect to a
+        formulation with instantaneous precipitation: there was no intrinsic
+        scale there and resolving the fronts was enough. Here each kinetics
+        defines a distance travelled before reacting or being captured, and
+        the mesh must resolve it (rule of thumb dx <= l/5) or the observables
+        converge non-monotonically, because the harmonic mean is dominated by
+        the dry zone, which is precisely where these scales live.
         """
         p = self.p
         dx = p.dx
-        v = abs(p.u_darcy) / p.porosidade          # velocidade intersticial
+        v = abs(p.u_darcy) / p.porosidade          # interstitial velocity
         bruto = (
-            ("cristalizacao   u tau_s/phi0", v * p.tau_salt, True, ""),
-            ("filtracao sal          1/lam", 1.0 / max(p.lambda_salt, 1e-30),
+            ("crystallization u tau_s/phi0", v * p.tau_salt, True, ""),
+            ("salt filtration        1/lam", 1.0 / max(p.lambda_salt, 1e-30),
              True, ""),
-            ("filtracao finos        1/lam", 1.0 / max(p.lambda_fines, 1e-30),
+            ("fines filtration       1/lam", 1.0 / max(p.lambda_fines, 1e-30),
              True, ""),
-            ("dissolucao  u eps gamma/phi0", v * p.eps_diss * p.gamma_diss,
+            ("dissolution u eps gamma/phi0", v * p.eps_diss * p.gamma_diss,
              True, ""),
-            # tau_men nao limita a malha: e a regularizacao de um fechamento de
-            # equilibrio (a MRF vale instantaneamente) e no limite tau_men -> 0
-            # a fonte vira um delta na frente, que o upwind absorve.
-            ("destacamento  u tau_men/phi0", v * p.tau_men, False,
-             "regularizacao, nao limita"),
+            # tau_men does not limit the mesh: it is the regularization of an
+            # equilibrium closure (the MRF holds instantaneously) and in the
+            # limit tau_men -> 0 the source becomes a delta at the front, which
+            # the upwind absorbs.
+            ("detachment    u tau_men/phi0", v * p.tau_men, False,
+             "regularization, not limiting"),
         )
         return tuple(LengthScale(n, l, l / dx, lim, nota)
                      for n, l, lim, nota in bruto)
@@ -332,6 +335,6 @@ class Model:
                    key=lambda s: s.cells)
 
     def cells_recommended(self, min_cells: float = 5.0) -> int:
-        """Malha minima para que a escala limitante tenha `min_cells` celulas."""
+        """Minimum mesh for the limiting scale to span `min_cells` cells."""
         s = self.limiting_scale()
         return int(np.ceil(self.p.domain_length * min_cells / s.length))

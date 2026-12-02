@@ -1,8 +1,8 @@
-"""A tabela de equacoes e as propriedades estruturais que ela garante.
+"""The equation table and the structural properties it guarantees.
 
-Conservacao do sal e dos finos nao e uma consequencia numerica: e uma
-identidade algebrica entre as fontes da tabela. Testa-la aqui, sobre um estado
-arbitrario, detecta um erro de sinal sem precisar rodar uma simulacao.
+Conservation of salt and fines is not a numerical consequence: it is an
+algebraic identity among the sources of the table. Testing it here, on an
+arbitrary state, catches a sign error without having to run a simulation.
 """
 
 import firedrake as fd
@@ -17,26 +17,26 @@ from saltfines.equations import BY_NAME
 
 def test_tabela_e_coerente():
     nomes = [eq.field for eq in EQUATIONS]
-    assert len(nomes) == len(set(nomes)), "campo repetido na tabela"
+    assert len(nomes) == len(set(nomes)), "repeated field in the table"
     assert FIELD_NAMES == tuple(nomes)
     for eq in EQUATIONS:
         assert eq.accumulation in ("pore", "bulk")
-        # o CO2 e o unico com fluxo proprio; os demais usam portador
-        assert not (eq.flux and eq.carrier), f"{eq.field}: fluxo duplicado"
+        # CO2 is the only one with its own flux; the others use a carrier
+        assert not (eq.flux and eq.carrier), f"{eq.field}: duplicated flux"
         if eq.accumulation == "bulk":
-            assert not eq.transported, f"{eq.field}: solido retido nao advecta"
-        assert eq.doc, f"{eq.field}: sem descricao"
+            assert not eq.transported, f"{eq.field}: retained solid advected"
+        assert eq.doc, f"{eq.field}: no description"
 
 
 def test_membros_dos_balancos_existem():
     for b in BALANCES:
         for nome in b.members:
-            assert nome in BY_NAME, f"{b.name}: campo {nome} nao esta na tabela"
+            assert nome in BY_NAME, f"{b.name}: field {nome} not in table"
 
 
 @pytest.fixture(scope="module")
 def taxas_em_estado_arbitrario():
-    """Taxas avaliadas sobre um estado que ativa todos os termos."""
+    """Rates evaluated on a state that activates every term."""
     n = 200
     mesh = fd.IntervalMesh(n, 1.0)
     V = fd.FunctionSpace(mesh, "DG", 0)
@@ -44,8 +44,8 @@ def taxas_em_estado_arbitrario():
     p = Params()
 
     campos = {nome: fd.Function(V) for nome in FIELD_NAMES}
-    # valores que cobrem supersaturacao e subsaturacao, com estoque suspenso e
-    # retido nao nulos, para que todos os ramos de min/max sejam exercitados
+    # values covering supersaturation and undersaturation, with nonzero
+    # suspended and retained stocks, so that every min/max branch is exercised
     campos["C"].dat.data[:] = rng.uniform(0.0, 0.9, n)
     campos["Y"].dat.data[:] = rng.uniform(0.0, 0.4, n)
     campos["A"].dat.data[:] = rng.uniform(0.0, 0.05, n)
@@ -67,13 +67,13 @@ def _soma_das_fontes(V, membros, rates):
 
 
 def test_fontes_do_sal_somam_zero(taxas_em_estado_arbitrario):
-    """Y + A + Sa: cristalizacao, redissolucao e captura apenas realocam sal."""
+    """Y + A + Sa: crystallization, redissolution, capture only move salt."""
     V, rates = taxas_em_estado_arbitrario
     assert np.max(np.abs(_soma_das_fontes(V, ("Y", "A", "Sa"), rates))) < 1e-12
 
 
 def test_fontes_dos_finos_somam_apenas_a_liberacao(taxas_em_estado_arbitrario):
-    """P + Sf + N: a dissolucao mineral e a unica entrada externa."""
+    """P + Sf + N: mineral dissolution is the only external input."""
     V, rates = taxas_em_estado_arbitrario
     soma = _soma_das_fontes(V, ("P", "Sf", "N"), rates)
     liberacao = fd.Function(V).interpolate(rates.fines_release).dat.data_ro
@@ -81,18 +81,18 @@ def test_fontes_dos_finos_somam_apenas_a_liberacao(taxas_em_estado_arbitrario):
 
 
 def test_taxas_tem_o_sinal_certo(taxas_em_estado_arbitrario):
-    """Cristalizacao, redissolucao, captura e destacamento nao sao negativos."""
+    """Crystallization, redissolution, capture and detachment are >= 0."""
     V, rates = taxas_em_estado_arbitrario
     for nome in ("cry", "dis_susp", "dis_ret", "ret_salt", "ret_fines",
                  "detach", "fines_release"):
         valores = fd.Function(V).interpolate(getattr(rates, nome)).dat.data_ro
-        assert valores.min() >= -1e-14, f"{nome} ficou negativa"
+        assert valores.min() >= -1e-14, f"{nome} became negative"
 
 
 def test_redissolucao_limitada_pelo_estoque(taxas_em_estado_arbitrario):
-    """Nao se pode dissolver mais cristal do que existe no passo."""
+    """No more crystal can be dissolved than exists in the step."""
     V, rates = taxas_em_estado_arbitrario
     p = Params()
     dis = fd.Function(V).interpolate(rates.dis_ret).dat.data_ro
-    # r_dis_ret <= sigma_s/tau por construcao (min com o estoque retido)
+    # r_dis_ret <= sigma_s/tau by construction (min with the retained stock)
     assert np.all(dis <= 0.03 / p.tau_salt + 1e-12)

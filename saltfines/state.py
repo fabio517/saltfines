@@ -1,17 +1,19 @@
-"""Estado local: flash gas-salmoura, mobilidades e portadores.
+"""Local state: gas-brine flash, mobilities and carriers.
 
-Este modulo converte as variaveis CONSERVADAS em tudo o que os fechamentos e o
-residuo precisam saber sobre um ponto do dominio. Nao ha nenhum `conditional`
-aqui: os tres regimes (salmoura, bifasico, dry-out) saem de min/max.
+This module converts the CONSERVED variables into everything the closures and
+the residual need to know about a point of the domain. There is no
+`conditional` here: the three regimes (brine, two-phase, dry-out) come out of
+min/max.
 
-    z     = C/q                                fracao de CO2 no fluido
-    s_hat = clip((z - c_g)/a, 0, 1)            saturacao de gas normalizada
-    chi   = min(z, c_g)                        CO2 dissolvido na salmoura
-    w_g   = min(c_w, 1 - z)                    agua no gas
+    z     = C/q                                CO2 fraction in the fluid
+    s_hat = clip((z - c_g)/a, 0, 1)            normalized gas saturation
+    chi   = min(z, c_g)                        CO2 dissolved in the brine
+    w_g   = min(c_w, 1 - z)                    water in the gas
 
-A identidade  S_g (1 - w_g) + S_l chi == C  vale nos tres regimes (verificada
-em `verification.flash_identity_error`), o que e o que permite eliminar os
-quatro ramos aninhados que o flash com sal instantaneo exigia.
+The identity  S_g (1 - w_g) + S_l chi == C  holds in all three regimes
+(checked in `verification.flash_identity_error`), which is what makes it
+possible to eliminate the four nested branches that the flash with
+instantaneous salt required.
 """
 
 from dataclasses import dataclass
@@ -26,12 +28,12 @@ from .uflutils import clip, power
 
 @dataclass(frozen=True)
 class Constants:
-    """Constantes UFL do caso, montadas uma unica vez por modelo.
+    """UFL constants of the case, built only once per model.
 
-    Sao objetos `fd.Constant` e nao numeros para que possam ser reatribuidos
-    sem recompilar o formulario, e ficam num dataclass em vez de num dicionario
-    para que um nome errado falhe na hora, e nao com um `KeyError` no meio da
-    montagem.
+    They are `fd.Constant` objects rather than numbers so that they can be
+    reassigned without recompiling the form, and they live in a dataclass
+    rather than a dictionary so that a wrong name fails immediately, and not
+    with a `KeyError` in the middle of assembly.
     """
 
     one: Any
@@ -45,15 +47,15 @@ class Constants:
     c_w: Any
     c_s: Any
     c_e: Any
-    a_flash: Any          # 1 - c_w - c_g: largura da janela bifasica
+    a_flash: Any          # 1 - c_w - c_g: width of the two-phase window
     mu_g: Any
     mu_l: Any
     beta_a: Any
     beta_f: Any
-    chi_salt: Any         # arraste dos cristais pelo gas
-    chi_fines: Any        # arraste dos finos pelo gas
+    chi_salt: Any         # crystal drag by the gas
+    chi_fines: Any        # fines drag by the gas
     sigma_ai: Any
-    split: float          # chi_d, expoente puro (nao entra como Constant)
+    split: float          # chi_d, plain exponent (not a Constant)
     relperm: Any
 
     @classmethod
@@ -76,62 +78,64 @@ class Constants:
 
 @dataclass(frozen=True)
 class State:
-    """Estado algebrico num ponto (todos os campos sao expressoes UFL)."""
+    """Algebraic state at a point (all fields are UFL expressions)."""
 
-    phi: Any        # porosidade aberta ao fluido, por volume total
-    q: Any          # fracao do poro ocupada por gas + salmoura
-    z: Any          # fracao de CO2 no fluido
-    s_hat: Any      # saturacao de gas normalizada por q
+    phi: Any        # porosity open to the fluid, per bulk volume
+    q: Any          # pore fraction occupied by gas + brine
+    z: Any          # CO2 fraction in the fluid
+    s_hat: Any      # gas saturation normalized by q
     S_g: Any
     S_l: Any
-    chi: Any        # CO2 dissolvido na salmoura
-    w_g: Any        # agua no gas
+    chi: Any        # CO2 dissolved in the brine
+    w_g: Any        # water in the gas
     krg: Any
     krw: Any
-    f: Any          # fluxo fracionario do gas
-    lam_t: Any      # mobilidade total
+    f: Any          # gas fractional flow
+    lam_t: Any      # total mobility
     R_dmg: Any      # 1 + beta_a sigma_s + beta_f sigma_f
-    psi_l: Any      # portador dos solutos: (1 - f)/S_l
-    psi_g: Any      # portador do gas: f/S_g
-    psi_salt: Any   # portador dos cristais
-    psi_fines: Any  # portador dos finos
-    F_C: Any        # fluxo fracionario do componente CO2
-    omega: Any      # salinidade da salmoura (diagnostico)
+    psi_l: Any      # solute carrier: (1 - f)/S_l
+    psi_g: Any      # gas carrier: f/S_g
+    psi_salt: Any   # crystal carrier
+    psi_fines: Any  # fines carrier
+    F_C: Any        # fractional flux of the CO2 component
+    omega: Any      # brine salinity (diagnostic)
 
 
 def phase_state(fields: Mapping[str, Any], k: Constants) -> State:
-    """Estado local a partir das variaveis conservadas.
+    """Local state from the conserved variables.
 
-    `fields` mapeia nome -> expressao UFL, seja o valor de celula, seja o valor
-    ja restrito a montante de uma faceta. Aceitar um mapa em vez de uma tupla
-    posicional evita o acoplamento com a ordem dos campos no espaco misto.
+    `fields` maps name -> UFL expression, either the cell value or the value
+    already restricted to the upstream side of a facet. Accepting a mapping
+    instead of a positional tuple avoids coupling to the order of the fields
+    in the mixed space.
     """
     C, Y, A, P = fields["C"], fields["Y"], fields["A"], fields["P"]
     sigma_s, sigma_f, delta = fields["Sa"], fields["Sf"], fields["D"]
     one = k.one
 
-    # --- particao do volume -------------------------------------------------
+    # --- volume partition ---------------------------------------------------
     phi = fd.max_value(k.phi0 + delta - sigma_s - sigma_f, k.phi_min)
     q = fd.max_value(one - A - P, k.q_floor)
     z = clip(C / q)
 
-    # --- flash gas-salmoura, sem ramos --------------------------------------
+    # --- gas-brine flash, branch-free ---------------------------------------
     s_hat = clip((z - k.c_g) / k.a_flash)
     S_g, S_l = s_hat * q, (one - s_hat) * q
     chi = fd.min_value(z, k.c_g)
     w_g = fd.min_value(k.c_w, one - z)
 
-    # --- mobilidades --------------------------------------------------------
+    # --- mobilities ---------------------------------------------------------
     krg, krw = k.relperm(s_hat, one - s_hat)
     R_dmg = one + k.beta_a * sigma_s + k.beta_f * sigma_f
-    krg_eff = krg / power(R_dmg, k.split)      # parcela seletiva ao gas
+    krg_eff = krg / power(R_dmg, k.split)      # gas-selective part
     lam_g, lam_l = krg_eff / k.mu_g, krw / k.mu_l
     lam_t = fd.max_value(lam_g + lam_l, k.tiny)
     f = lam_g / lam_t
 
-    # --- portadores (velocidade intersticial dividida por u) ----------------
-    # Na zona seca krw = 0, entao psi_l -> 0 e tudo o que viaja so na agua
-    # para junto com ela. Os finos continuam porque o gas os arrasta.
+    # --- carriers (interstitial velocity divided by u) ----------------------
+    # In the dry zone krw = 0, so psi_l -> 0 and everything that travels only
+    # in the water stops together with it. The fines keep moving because the
+    # gas drags them.
     psi_l = (one - f) / fd.max_value(S_l, k.s_min)
     psi_g = f / fd.max_value(S_g, k.s_min)
 
@@ -139,27 +143,28 @@ def phase_state(fields: Mapping[str, Any], k: Constants) -> State:
         phi=phi, q=q, z=z, s_hat=s_hat, S_g=S_g, S_l=S_l, chi=chi, w_g=w_g,
         krg=krg, krw=krw, f=f, lam_t=lam_t, R_dmg=R_dmg,
         psi_l=psi_l, psi_g=psi_g,
-        # Particao CONVEXA, nao soma. chi e a fracao do inventario suspenso
-        # que viaja no gas, e (1 - chi) a que viaja na salmoura: o portador e
-        # a media ponderada das duas velocidades intersticiais e fica sempre
-        # ENTRE elas. Somar as duas daria a cada particula a velocidade da
-        # agua MAIS a do gas, e no caso base isso punha os finos acima da
-        # fase mais rapida em 699 de 700 celulas do banco bifasico.
+        # CONVEX partition, not a sum. chi is the fraction of the suspended
+        # inventory that travels in the gas, and (1 - chi) the fraction that
+        # travels in the brine: the carrier is the weighted mean of the two
+        # interstitial velocities and always lies BETWEEN them. Adding the two
+        # would give each particle the water velocity PLUS the gas velocity,
+        # and in the base case that put the fines faster than the fastest
+        # phase in 699 of 700 cells of the two-phase bank.
         psi_salt=(one - k.chi_salt) * psi_l + k.chi_salt * psi_g,
         psi_fines=(one - k.chi_fines) * psi_l + k.chi_fines * psi_g,
         F_C=f * (one - w_g) + (one - f) * chi,
-        # Diagnostico apenas. Numa celula praticamente seca o quociente perde
-        # sentido e e saturado em 1, valor maximo de uma fracao volumetrica.
+        # Diagnostic only. In a practically dry cell the quotient loses its
+        # meaning and is capped at 1, the maximum of a volume fraction.
         omega=fd.min_value(Y / fd.max_value(S_l, k.s_min), one),
     )
 
 
 def porosity_of(fields: Mapping[str, Any], k: Constants):
-    """Porosidade sem montar o estado inteiro.
+    """Porosity without building the whole state.
 
-    O nivel de tempo anterior entra na acumulacao apenas por `phi`; avaliar o
-    flash completo so para obter esse numero acrescentaria cerca de um terco ao
-    grafo de expressoes construido a cada passo.
+    The previous time level enters the accumulation only through `phi`;
+    evaluating the full flash just to obtain that number would add about one
+    third to the expression graph built at every step.
     """
     return fd.max_value(k.phi0 + fields["D"] - fields["Sa"] - fields["Sf"],
                         k.phi_min)

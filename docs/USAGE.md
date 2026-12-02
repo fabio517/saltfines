@@ -3,8 +3,9 @@
 This page is the English reference for the command line, the Python API and
 the output files. The in-depth guides in the package
 ([`README.md`](../saltfines/README.md), [`GUIA.md`](../saltfines/GUIA.md),
-[`SENSIBILIDADE.md`](../saltfines/SENSIBILIDADE.md)) and the messages printed
-by the program are in Portuguese; a short glossary is at the end.
+[`SENSIBILIDADE.md`](../saltfines/SENSIBILIDADE.md)) go deeper. Messages are
+in English, but identifiers, parameter names, data keys and scenario names
+keep their original Portuguese names; a short glossary is at the end.
 
 All commands are run as `saltfines <command>` (after `pip install`) or
 `python -m saltfines <command>` (from the repository root). Set
@@ -171,10 +172,10 @@ failures unless `--no-fail-fast`. Example:
 
 ```console
 $ saltfines campaign saltfines/exemplos/caso_3_fatores.json saltfines/exemplos/matriz_2_3.txt --out r.csv --workers 8
-[campanha] 8 ensaios | 8 pendentes | 0 recuperados | 8 processo(s)
+[campaign] 8 runs | 8 pending | 0 recovered | 8 process(es)
 [   1/8] StdOrder    2 | skin_k =      113.387 |   1.4 min | ETA 0.02 h
 ...
-[campanha] concluida: 8/8 ensaios, 0 falha(s), 0.03 h nesta sessao
+[campaign] finished: 8/8 runs, 0 failure(s), 0.03 h in this session
 ```
 
 ### `physics`: the mechanism catalogue
@@ -317,10 +318,12 @@ With `--set use_pressure_control=true --set pressure_ceiling=1.5` the rate is
 reduced whenever the well overpressure would exceed `pressure_ceiling` times
 its initial value, and damage appears as lost rate (`u_ratio < 1`). Horizons
 remain in injected volume (`m.pvi` integrates `u dt`). 1D only. Details and
-the control law are in the package README (section *Injeção limitada por
-pressão*).
+the control law are in the package README (section *Pressure-limited
+injection*).
 
-## Glossary of printed terms
+## Glossary of Portuguese names
+
+Identifiers, keys and scenario names keep their original Portuguese names.
 
 | Portuguese | English |
 |---|---|
@@ -328,14 +331,8 @@ pressão*).
 | parametros, fatores, baixo/alto | parameters, factors, low/high level |
 | resposta | response |
 | ensaio, campanha, matriz | run, campaign, design matrix |
-| passos, corte(s) | time steps, step cuts |
-| balanço (sal, finos, água) | balance (salt, fines, water) |
-| skin aparente | apparent skin |
-| celulas, malha | cells, mesh |
-| escala limitante | limiting length scale |
 | zona seca, secagem | dried zone, dry-out |
 | encalhe | stranding |
 | finos aderidos / retidos / suspensos | attached / retained / suspended fines |
 | sal retido / suspenso | retained / suspended salt |
 | lote, cenário, escada | batch, scenario, development ladder |
-| gravado em, saída | written to, output |

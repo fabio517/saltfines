@@ -1,8 +1,8 @@
-"""Modelo 2D no quarto de five-spot.
+"""2D model in the quarter five-spot.
 
-Os testes se concentram nas propriedades que a passagem para duas dimensoes
-poderia quebrar: a marcacao da parede, a conservacao do fluxo de Darcy e, por
-consequencia, a conservacao dos inventarios no transporte.
+The tests focus on the properties that the move to two dimensions could
+break: the labelling of the wall, the conservation of the Darcy flux and,
+consequently, the conservation of the inventories in transport.
 """
 
 import os
@@ -14,13 +14,13 @@ import pytest
 
 from saltfines import Params
 
-# Malha distribuida com o pacote (exemplos/fivespot.msh); a variavel de
-# ambiente SALTFINES_FIVESPOT_MSH aponta para outra, se preciso.
+# Mesh shipped with the package (exemplos/fivespot.msh); the environment
+# variable SALTFINES_FIVESPOT_MSH points to another one, if needed.
 MSH = Path(os.environ.get(
     "SALTFINES_FIVESPOT_MSH",
     Path(__file__).resolve().parents[1] / "exemplos" / "fivespot.msh"))
 pytestmark = pytest.mark.skipif(not MSH.exists(),
-                                reason=f"malha nao encontrada: {MSH}")
+                                reason=f"mesh not found: {MSH}")
 
 RATE = 1.0
 
@@ -31,9 +31,9 @@ def modelo():
     return FiveSpotModel(Params(porosidade=0.2), MSH, rate=RATE)
 
 
-# ---------------------------------------------------------------- malha
+# ----------------------------------------------------------------- mesh
 def test_parede_marcada_como_complemento():
-    """A malha traz so os pocos; a parede e deduzida e deve fechar o perimetro."""
+    """The mesh has only the wells; the inferred wall closes the boundary."""
     from saltfines.flow import label_walls
 
     bruta = fd.Mesh(str(MSH))
@@ -46,7 +46,7 @@ def test_parede_marcada_como_complemento():
     assert sorted(partes) == [1, 2, 3]
     total = fd.assemble(um * fd.ds)
     assert sum(partes.values()) == pytest.approx(total, rel=1e-12)
-    # dominio unitario com dois quartos de disco de raio 0.1 removidos
+    # unit domain with two quarter discs of radius 0.1 removed
     assert partes[3] == pytest.approx(3.6, rel=1e-9)
     assert partes[1] == pytest.approx(partes[2], rel=1e-9)
 
@@ -60,8 +60,8 @@ def test_relabel_e_idempotente():
 
 # ---------------------------------------------------------------- Darcy
 def test_darcy_conserva_a_vazao(modelo):
-    """Injetado = produzido, e parede impermeavel: e o que torna o
-    transporte DG0 conservativo na precisao da maquina."""
+    """Injected = produced, and impermeable wall: this is what makes the
+    DG0 transport conservative to machine precision."""
     q_in, q_out, q_wall = modelo.darcy.rates()
     assert q_in == pytest.approx(RATE, rel=1e-10)
     assert q_out == pytest.approx(RATE, rel=1e-10)
@@ -74,7 +74,7 @@ def test_divergente_nulo_por_celula(modelo):
 
 
 def test_fator_de_forma_e_medido(modelo):
-    """G = 2 pi lambda_ref dp_0 / Q, com dp_0 vindo do proprio solver."""
+    """G = 2 pi lambda_ref dp_0 / Q, with dp_0 taken from the solver itself."""
     lam_ref = modelo.p.krw_max / modelo.p.visc_water
     esperado = 2 * np.pi * lam_ref * modelo.dp_0 / RATE
     assert modelo.shape_factor == pytest.approx(esperado, rel=1e-12)
@@ -97,16 +97,16 @@ def test_pvi_usa_o_volume_poroso_do_dominio(modelo):
 
 
 def test_passo_de_tempo_vem_do_courant_local(modelo):
-    """O dt_max de 1D daria Courant da ordem de 50 na malha refinada."""
+    """The 1D dt_max would give Courant ~50 on the refined mesh."""
     assert modelo.p.dt_max == pytest.approx(2.0 * modelo.local_time_scale(),
                                             rel=1e-9)
     assert modelo.p.dt_max < Params().dt_max
 
 
-# ---------------------------------------------------------------- transporte
+# ------------------------------------------------------------- transport
 def test_conservacao_apos_alguns_passos():
-    """A propriedade central: sal e finos fecham na precisao da maquina
-    tambem em 2D, porque a velocidade RT e exatamente conservativa."""
+    """The central property: salt and fines close to machine precision in
+    2D as well, because the RT velocity is exactly conservative."""
     from saltfines.fivespot import FiveSpotModel
 
     m = FiveSpotModel(Params(porosidade=0.2), MSH, rate=RATE,
@@ -116,7 +116,7 @@ def test_conservacao_apos_alguns_passos():
     erros = m.balance_errors()
     assert abs(erros["salt_err"]) < 1e-10
     assert abs(erros["fines_err"]) < 1e-10
-    assert abs(erros["water_err"]) < 1e-2      # defeito da hipotese H3
+    assert abs(erros["water_err"]) < 1e-2      # defect of hypothesis H3
 
     campos = {n: m.field(n) for n in ("S_g", "S_l", "phi", "kappa")}
     assert campos["S_g"].min() > -1e-12
@@ -127,12 +127,12 @@ def test_conservacao_apos_alguns_passos():
 
 @pytest.mark.slow
 def test_dano_reduz_a_permeabilidade_e_aparece_no_skin():
-    """Depois de injetar, o skin da permeabilidade absoluta deve ser positivo
-    e o da mobilidade negativo: o CO2 e mais movel que a salmoura."""
+    """After injection, the absolute-permeability skin must be positive and
+    the mobility skin negative: CO2 is more mobile than the brine."""
     from saltfines.fivespot import FiveSpotModel
 
-    # caso legado: com o c_w fisico do caso padrao o anel seco ainda nao se
-    # formou em PVI 0.1, e o teste foi estabelecido com o legado
+    # legacy case: with the physical c_w of the default case the dry ring
+    # has not yet formed at PVI 0.1, and the test was set up with the legacy
     m = FiveSpotModel(Params.legado(porosidade=0.2), MSH, rate=RATE)
     m.advance_to_pvi(0.1)
     obs = m.observables()
@@ -140,5 +140,5 @@ def test_dano_reduz_a_permeabilidade_e_aparece_no_skin():
     assert obs["skin_mob"] < 0.0
     assert obs["skin"] == pytest.approx(obs["skin_k"] + obs["skin_mob"],
                                         rel=1e-9)
-    assert m.field("Sa").max() > 0.0           # ha sal retido
-    assert m.field("kappa").min() < 1.0        # ha dano
+    assert m.field("Sa").max() > 0.0           # there is retained salt
+    assert m.field("kappa").min() < 1.0        # there is damage

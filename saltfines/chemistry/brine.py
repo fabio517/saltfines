@@ -1,26 +1,26 @@
-"""O caminho de evaporacao da salmoura, tabelado.
+"""The brine evaporation path, tabulated.
 
-Por que uma TABELA e nao chamadas ao PHREEQC durante a simulacao
----------------------------------------------------------------
-Ha uma propriedade do nosso problema que torna a tabela suficiente. Existe uma
-unica salmoura inicial, e a evaporacao e um caminho de UM parametro. Toda a
-quimica do sal, inclusive uma assembleia multimineral, colapsa em curvas de uma
-variavel sem perda de informacao. Nao ha, portanto, motivo para pagar uma
-chamada ao PHREEQC por celula e por passo de tempo, nem para quebrar o Newton
-semisuave monolitico e a conservacao na precisao da maquina que ele garante.
+Why a TABLE and not calls to PHREEQC during the simulation
+----------------------------------------------------------
+There is a property of our problem that makes the table sufficient. There is a
+single initial brine, and evaporation is a ONE-parameter path. All of the salt
+chemistry, including a multimineral assemblage, collapses into curves of one
+variable without loss of information. There is therefore no reason to pay for
+a PHREEQC call per cell and per time step, nor to break the monolithic
+semismooth Newton and the machine-precision conservation it guarantees.
 
-A ressalva e a da secao 7.2.8.8 de Nordstrom e Campbell (2014): cristalizacao
-fracionada e cristalizacao em equilibrio produzem sequencias diferentes, e a
-redissolucao nao percorre o caminho inverso quando os cristais se separam do
-fluido. No nosso modelo os cristais viajam e sao retidos, ou seja, ha
-separacao. A tabela e exata no ramo de precipitacao e aproximada no de
-redissolucao.
+The caveat is that of section 7.2.8.8 of Nordstrom and Campbell (2014):
+fractional crystallization and equilibrium crystallization produce different
+sequences, and redissolution does not follow the reverse path when the
+crystals separate from the fluid. In our model the crystals travel and are
+retained, i.e. there is separation. The table is exact on the precipitation
+branch and approximate on the redissolution branch.
 
-A tabela e gravada em JSON com a sua PROVENIENCIA (base de dados, T, P,
-fugacidade, versao do PHREEQC). Isso permite tres coisas: que a auditoria e os
-testes rodem sem o PHREEQC instalado, que os numeros da dissertacao sejam
-reproduziveis, e que uma troca de base de dados apareca como uma alteracao
-versionada em vez de um resultado que mudou sozinho.
+The table is written to JSON with its PROVENANCE (database, T, P, fugacity,
+PHREEQC version). This allows three things: that the audit and the tests run
+without PHREEQC installed, that the thesis numbers are reproducible, and that
+a change of database shows up as a versioned change instead of a result that
+changed by itself.
 """
 
 import json
@@ -34,28 +34,30 @@ from .units import (M_NACL, V_HALITA, log10_fugacity_co2,
 
 REFERENCE_DIR = Path(__file__).resolve().parent / "reference"
 
-# O PHREEQC devolve -999 (ou -99.99, conforme a versao) quando o indice de
-# saturacao e indefinido. Isso acontece no primeiro ponto do caminho, em agua
-# pura, onde nao ha Na nem Cl. E um sentinela, nao um numero: interpola-lo
-# linearmente espalharia valores sem sentido por todo o primeiro intervalo.
+# PHREEQC returns -999 (or -99.99, depending on the version) when the
+# saturation index is undefined. This happens at the first point of the path,
+# in pure water, where there is neither Na nor Cl. It is a sentinel, not a
+# number: interpolating it linearly would spread meaningless values over the
+# whole first interval.
 SENTINELA_SI = -99.0
 
 
 @dataclass(frozen=True)
 class Conditions:
-    """Ponto termodinamico de referencia da calibracao.
+    """Reference thermodynamic state of the calibration.
 
-    O caso base corresponde a um aquifero salino de armazenamento tipico. A
-    fase rica em CO2 e tomada como CO2 puro na pressao de poro, de modo que a
-    pressao parcial coincide com a pressao total.
+    The base case corresponds to a typical saline storage aquifer. The
+    CO2-rich phase is taken as pure CO2 at the pore pressure, so that the
+    partial pressure coincides with the total pressure.
 
-    ATENCAO a convencao do PHREEQC. O alvo de `EQUILIBRIUM_PHASES CO2(g)` e o
-    log10 da PRESSAO PARCIAL, e o proprio PHREEQC aplica Peng-Robinson para
-    obter a fugacidade quando a base traz as constantes criticas e a solucao
-    declara `pressure`. Passar a fugacidade ja corrigida conta a correcao duas
-    vezes e subestima a solubilidade em cerca de 40% a 150 bar. O caso-teste
-    `benchmarks.fugacity_convention` existe para prender esse erro: ele
-    verifica que o alvo em log10(P) reproduz um `GAS_PHASE` a pressao fixa.
+    BEWARE of the PHREEQC convention. The target of `EQUILIBRIUM_PHASES
+    CO2(g)` is the log10 of the PARTIAL PRESSURE, and PHREEQC itself applies
+    Peng-Robinson to obtain the fugacity when the database provides the
+    critical constants and the solution declares `pressure`. Passing the
+    already corrected fugacity counts the correction twice and underestimates
+    the solubility by about 40% at 150 bar. The test case
+    `benchmarks.fugacity_convention` exists to catch that error: it checks
+    that the target in log10(P) reproduces a `GAS_PHASE` at fixed pressure.
     """
 
     temperature_c: float = 50.0
@@ -64,15 +66,15 @@ class Conditions:
 
     @property
     def log_p_co2(self) -> float:
-        """Alvo do PHREEQC: log10 da pressao parcial de CO2, em bar."""
+        """PHREEQC target: log10 of the CO2 partial pressure, in bar."""
         return math.log10(self.pressure_bar)
 
     @property
     def fugacity_co2(self) -> float:
-        """Fugacidade do CO2 puro por Peng-Robinson, em bar.
+        """Fugacity of pure CO2 from Peng-Robinson, in bar.
 
-        NAO entra na montagem da entrada. Serve para reportar em que regime se
-        esta trabalhando e para conferir a correcao interna do PHREEQC.
+        It does NOT enter the assembly of the input. It serves to report the
+        regime being worked in and to check PHREEQC's internal correction.
         """
         return 10.0 ** log10_fugacity_co2(self.temperature_c, self.pressure_bar)
 
@@ -83,49 +85,51 @@ class Conditions:
 
 @dataclass(frozen=True)
 class BrinePoint:
-    """Um ponto do caminho de evaporacao, na base de 1 kg de agua.
+    """One point of the evaporation path, on a basis of 1 kg of water.
 
-    `volume_fraction` e a fracao do volume de SALMOURA ocupada pelo sal na
-    convencao de volume aparente (ver `units`), que e a grandeza que o modelo
-    chama de `omega`. `mass_fraction` e a grandeza que a literatura reporta.
+    `volume_fraction` is the fraction of the BRINE volume occupied by the salt
+    in the apparent-volume convention (see `units`), which is the quantity the
+    model calls `omega`. `mass_fraction` is the quantity the literature
+    reports.
     """
 
-    molality: float                 # mol NaCl / kg de agua
+    molality: float                 # mol NaCl / kg of water
     mass_fraction: float
     volume_fraction: float
     density: float                  # g/cm3
     apparent_molar_volume: float    # cm3/mol
     water_activity: float
     si_halite: float
-    co2_molality: float             # mol CO2 / kg de agua, em equilibrio
-    co2_volume_fraction: float      # do volume de salmoura
+    co2_molality: float             # mol CO2 / kg of water, at equilibrium
+    co2_volume_fraction: float      # of the brine volume
     ph: float
 
     @property
     def crystal_volume_ratio(self) -> float:
-        """V_halita / V_aparente: o ganho de volume solido ao cristalizar.
+        """V_halite / V_apparent: the solid volume gain on crystallization.
 
-        Varia ao longo do caminho, porque o volume molar aparente varia (21.1
-        cm3/mol na salinidade do aquifero, 22.4 na saturacao). Usar o valor de
-        um ponto para converter o de outro introduz alguns por cento de erro.
+        It varies along the path, because the apparent molar volume varies
+        (21.1 cm3/mol at the aquifer salinity, 22.4 at saturation). Using the
+        value of one point to convert that of another introduces a few percent
+        of error.
         """
         return V_HALITA / self.apparent_molar_volume
 
     @property
     def crystal_fraction(self) -> float:
-        """Volume que o sal ocuparia COMO CRISTAL, por volume de salmoura.
+        """Volume the salt would occupy AS CRYSTAL, per brine volume.
 
-        E a grandeza certa para dimensionar o deposito: o que fecha o poro e
-        halita solida, nao o volume que o sal ocupava dissolvido. Vale
-        `volume_fraction` vezes `crystal_volume_ratio` DO MESMO PONTO, e e
-        exposta separadamente justamente para que essa combinacao nao precise
-        ser refeita (e errada) por quem chama.
+        It is the right quantity to size the deposit: what closes the pore is
+        solid halite, not the volume the salt occupied when dissolved. It
+        equals `volume_fraction` times `crystal_volume_ratio` OF THE SAME
+        POINT, and is exposed separately precisely so that this combination
+        need not be redone (and gotten wrong) by the caller.
         """
         return self.volume_fraction * self.crystal_volume_ratio
 
     @property
     def si_defined(self) -> bool:
-        """O indice de saturacao deste ponto e um numero, nao um sentinela?"""
+        """Is the saturation index of this point a number, not a sentinel?"""
         return self.si_halite > SENTINELA_SI
 
 
@@ -137,22 +141,22 @@ def _interp(x: float, x0: float, x1: float, y0: float, y1: float) -> float:
 
 
 def _si_halite(m: float, a: BrinePoint, b: BrinePoint) -> float:
-    """Indice de saturacao interpolado em log10(m), e nao em m.
+    """Saturation index interpolated in log10(m), not in m.
 
-    Duas razoes. A primeira e fisica: para um sal 1:1,
-    SI = log10(a_Na a_Cl / K) ~ 2 log10(m) + 2 log10(gamma) - log10(K), ou seja,
-    e log(m) que entra de forma quase linear, nao m. A segunda e que o primeiro
-    ponto do caminho e agua pura, onde o PHREEQC devolve o sentinela de "SI
-    indefinido"; interpola-lo linearmente produzia numeros como -51.9 em
-    m = 0.05, onde o valor fisico esta perto de -4.5.
+    Two reasons. The first is physical: for a 1:1 salt,
+    SI = log10(a_Na a_Cl / K) ~ 2 log10(m) + 2 log10(gamma) - log10(K), i.e.
+    it is log(m) that enters almost linearly, not m. The second is that the
+    first point of the path is pure water, where PHREEQC returns the
+    "undefined SI" sentinel; interpolating it linearly produced numbers such
+    as -51.9 at m = 0.05, where the physical value is close to -4.5.
 
-    Em agua pura o valor honesto e menos infinito, que e o limite de
-    2 log10(m) quando m -> 0.
+    In pure water the honest value is minus infinity, which is the limit of
+    2 log10(m) as m -> 0.
     """
     if m <= 0.0:
         return float("-inf")
     if not a.si_defined:
-        # abaixo do primeiro ponto com SI definido: inclinacao do limite diluido
+        # below the first point with a defined SI: slope of the dilute limit
         if not b.si_defined:
             return float("-inf")
         return b.si_halite + 2.0 * (math.log10(m) - math.log10(b.molality))
@@ -164,21 +168,21 @@ def _si_halite(m: float, a: BrinePoint, b: BrinePoint) -> float:
 
 @dataclass(frozen=True)
 class BrinePath:
-    """Caminho de evaporacao amostrado em molalidade crescente."""
+    """Evaporation path sampled at increasing molality."""
 
     conditions: Conditions
-    solvent_density: float          # g/cm3 da agua pura em T e P
-    solvent_volume: float           # cm3 por kg de agua
+    solvent_density: float          # g/cm3 of pure water at T and P
+    solvent_volume: float           # cm3 per kg of water
     points: Tuple[BrinePoint, ...]
-    saturation: BrinePoint          # ponto com SI(halita) = 0
+    saturation: BrinePoint          # point with SI(halite) = 0
     provenance: Mapping[str, Any] = field(default_factory=dict)
 
-    # ------------------------------------------------------------- consulta
+    # ---------------------------------------------------------------- lookup
     def at_molality(self, m: float) -> BrinePoint:
-        """Interpolacao linear entre os pontos vizinhos.
+        """Linear interpolation between neighbouring points.
 
-        O caminho e monotono e finamente amostrado, de modo que a interpolacao
-        linear fica muito abaixo da incerteza do proprio modelo de atividade.
+        The path is monotonic and finely sampled, so the linear interpolation
+        stays far below the uncertainty of the activity model itself.
         """
         pts = self.points
         if m <= pts[0].molality:
@@ -198,11 +202,11 @@ class BrinePath:
         return self.at_molality(molality_from_mass_fraction(w, M_NACL))
 
     def at_volume_fraction(self, v: float) -> BrinePoint:
-        """Inverte a fracao volumetrica por bissecao.
+        """Inverts the volume fraction by bisection.
 
-        Devolve o ponto de saturacao quando `v` excede o que a salmoura
-        consegue conter; quem chama deve checar `si_halite` para saber se
-        houve saturacao do pedido.
+        Returns the saturation point when `v` exceeds what the brine can hold;
+        the caller should check `si_halite` to know whether the request was
+        saturated.
         """
         if v <= 0.0:
             return self.points[0]
@@ -218,11 +222,11 @@ class BrinePath:
         return self.at_molality(0.5 * (lo + hi))
 
     def co2_salting_out(self) -> float:
-        """Razao entre a solubilidade do CO2 na saturacao e em agua pura."""
+        """Ratio between the CO2 solubility at saturation and in pure water."""
         doce = self.points[0].co2_molality
         return self.saturation.co2_molality / doce if doce > 0.0 else float("nan")
 
-    # ------------------------------------------------------- serializacao
+    # -------------------------------------------------------- serialization
     def to_dict(self) -> Dict[str, Any]:
         return {
             "provenance": dict(self.provenance),
@@ -254,7 +258,7 @@ class BrinePath:
         with open(path, encoding="utf-8") as fh:
             return cls.from_dict(json.load(fh))
 
-    # --------------------------------------------------------- tabela padrao
+    # --------------------------------------------------------- default table
     @classmethod
     def reference_path(cls, conditions: Optional[Conditions] = None) -> Path:
         c = conditions or Conditions()
@@ -262,30 +266,30 @@ class BrinePath:
 
     @classmethod
     def load(cls, conditions: Optional[Conditions] = None) -> "BrinePath":
-        """Le a tabela versionada do disco.
+        """Reads the versioned table from disk.
 
-        Levanta `FileNotFoundError` com a instrucao de regeneracao, porque a
-        alternativa (chamar o PHREEQC silenciosamente) esconderia o fato de que
-        um numero da dissertacao passou a vir de um lugar diferente.
+        Raises `FileNotFoundError` with the regeneration instruction, because
+        the alternative (calling PHREEQC silently) would hide the fact that a
+        thesis number started coming from a different place.
         """
         c = conditions or Conditions()
         arq = cls.reference_path(c)
         if not arq.exists():
             raise FileNotFoundError(
-                f"tabela de referencia ausente: {arq.name}\n"
-                f"gere com: python -m saltfines chemistry --refresh "
+                f"reference table missing: {arq.name}\n"
+                f"generate it with: python -m saltfines chemistry --refresh "
                 f"--temperature {c.temperature_c:g} "
                 f"--pressure {c.pressure_bar:g} --database {c.database}\n"
-                "(requer phreeqpython; veja chemistry/README.md)")
+                "(requires phreeqpython; see chemistry/README.md)")
         return cls.from_json(arq)
 
 
 def default_molality_grid(m_max: float = 7.0, step: float = 0.1) -> Tuple[float, ...]:
-    """Malha de amostragem do caminho, de agua doce ate acima da saturacao."""
+    """Sampling grid of the path, from fresh water to above saturation."""
     n = int(round(m_max / step))
     return tuple(round(i * step, 6) for i in range(n + 1))
 
 
 def summarise(path: BrinePath, mass_fractions: Sequence[float]) -> Tuple[BrinePoint, ...]:
-    """Pontos do caminho nas fracoes MASSICAS pedidas, para tabelas."""
+    """Points of the path at the requested MASS fractions, for tables."""
     return tuple(path.at_mass_fraction(w) for w in mass_fractions)

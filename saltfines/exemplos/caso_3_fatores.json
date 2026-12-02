@@ -1,14 +1,14 @@
 {
   "_leia_me": [
-    "Caso do modelo saltfines para analise de sensibilidade.",
-    "Edite os valores em 'parametros' (os grupos sao apenas organizacao) e, para uma campanha, os niveis em 'fatores'.",
-    "'resposta' e o observavel devolvido: skin_k (skin pela permeabilidade absoluta, o padrao), skin_ap (skin aparente), RD, RD_ap, RP, FD, k_glob, IP_ratio ou J.",
-    "'pvi' e o horizonte em volumes porosos injetados. Com 1000 celulas um caso leva cerca de 2,5 min; com 500, cerca de 1 min (skin 2% acima).",
-    "Em 'fatores', 'baixo' e 'alto' sao os valores fisicos dos niveis -1 e +1; null usa a regra base*(1 -/+ variacao).",
-    "Rode: python -m saltfines evaluate caso.json  |  python -m saltfines campaign caso.json matriz.txt --out resultados.csv"
+    "saltfines model case for sensitivity analysis.",
+    "Edit the values in 'parametros' (the groups are only for organization) and, for a campaign, the levels in 'fatores'.",
+    "'resposta' is the returned observable: skin_k (skin from the absolute permeability, the default), skin_ap (apparent skin), RD, RD_ap, RP, FD, k_glob, IP_ratio or J.",
+    "'pvi' is the horizon in injected pore volumes. With 1000 cells a case takes about 2.5 min; with 500, about 1 min (skin 2% higher).",
+    "In 'fatores', 'baixo' and 'alto' are the physical values of levels -1 and +1; null uses the rule base*(1 -/+ variacao).",
+    "Run: python -m saltfines evaluate caso.json  |  python -m saltfines campaign caso.json matriz.txt --out resultados.csv"
   ],
   "versao": 1,
-  "descricao": "Exemplo de campanha com tres fatores num perfil barato (250 celulas, cerca de 35 s por ensaio; o skin sai ~5% acima do da malha de 1000 celulas). Usa as constantes do caso LEGADO (secagem rapida, 0,35 PVI), e nao as do caso padrao, para que o fluxo seja experimentado em minutos; para resultados use 500 ou 1000 celulas e parta de caso_base.json.",
+  "descricao": "Example campaign with three factors on a cheap profile (250 cells, about 35 s per run; the skin comes out ~5% above that of the 1000-cell mesh). It uses the constants of the LEGACY case (fast drying, 0.35 PVI), not those of the default case, so that the workflow can be tried in minutes; for results use 500 or 1000 cells and start from caso_base.json.",
   "resposta": "skin_k",
   "pvi": 0.35,
   "amostragem_pvi": 0.02,
@@ -92,19 +92,19 @@
       "parametro": "porosidade",
       "baixo": 0.15,
       "alto": 0.44999999999999996,
-      "descricao": "porosidade inicial phi0"
+      "descricao": "initial porosity phi0"
     },
     "B": {
       "parametro": "omega_0",
       "baixo": 0.065,
       "alto": 0.195,
-      "descricao": "salinidade inicial do aquifero"
+      "descricao": "initial aquifer salinity"
     },
     "C": {
       "parametro": "beta_a",
       "baixo": 500.0,
       "alto": 1500.0,
-      "descricao": "coeficiente de dano do sal retido"
+      "descricao": "damage coefficient of retained salt"
     }
   }
 }

@@ -1,14 +1,15 @@
-"""O catalogo de mecanismos: consistencia e contrato de desligamento.
+"""The mechanism catalogue: consistency and switch-off contract.
 
-Duas camadas. A primeira e pura e roda em milissegundos: verifica que o
-catalogo esta bem formado, que todo desligamento produz um `Params` valido e
-que as relacoes de dependencia fecham. A segunda simula, e verifica o CONTRATO:
-quando um mecanismo declara que zera um inventario, ele precisa de fato zerar.
+Two layers. The first is pure and runs in milliseconds: it checks that the
+catalogue is well formed, that every switch-off produces a valid `Params` and
+that the dependency relations close. The second simulates, and checks the
+CONTRACT: when a mechanism declares that it zeroes an inventory, it must
+actually zero it.
 
-A segunda camada e o que impede o catalogo de virar documentacao desatualizada.
-Um mecanismo que passa a ser controlado por outro parametro, ou uma taxa que
-ganha um segundo caminho de alimentacao, quebra o teste em vez de passar
-despercebido.
+The second layer is what keeps the catalogue from becoming outdated
+documentation. A mechanism that comes to be controlled by another parameter,
+or a rate that gains a second feeding path, breaks the test instead of going
+unnoticed.
 """
 
 from dataclasses import fields
@@ -17,11 +18,11 @@ import pytest
 
 from saltfines import Params, physics
 
-# Perfil curto para os testes que simulam, sobre o caso LEGADO: mesmo dx do
-# caso base, dominio de 10 e t = 2, o suficiente para a zona seca se formar e
-# os inventarios aparecerem. Com o c_w fisico do caso padrao nada secaria em
-# t = 2, e a segunda metade do contrato (o campo e nao nulo com o mecanismo
-# ligado) falharia por vacuidade.
+# Short profile for the tests that simulate, on the LEGACY case: same dx as
+# the base case, domain of 10 and t = 2, enough for the dry zone to form and
+# the inventories to appear. With the physical c_w of the default case nothing
+# would dry out by t = 2, and the second half of the contract (the field is
+# non-zero with the mechanism on) would fail vacuously.
 CURTO = {"domain_length": 10.0, "mesh_cells": 100}
 CURTO_PVI = 0.6
 ZERO = 1.0e-12
@@ -29,7 +30,7 @@ ZERO = 1.0e-12
 CAMPOS_PARAMS = {f.name for f in fields(Params)}
 
 
-# ------------------------------------------------------- catalogo bem formado
+# --------------------------------------------------- well-formed catalogue
 def test_nomes_sao_unicos():
     nomes = [m.name for m in physics.MECHANISMS]
     assert len(nomes) == len(set(nomes))
@@ -38,22 +39,22 @@ def test_nomes_sao_unicos():
 
 @pytest.mark.parametrize("m", physics.MECHANISMS, ids=lambda m: m.name)
 def test_mecanismo_referencia_parametros_reais(m):
-    """Um `knob` ou um `off` com nome errado tornaria o catalogo mentiroso."""
-    assert m.knobs, f"{m.name} nao declara nenhum parametro"
+    """A `knob` or an `off` with a wrong name would make the catalogue lie."""
+    assert m.knobs, f"{m.name} declares no parameter"
     for k in m.knobs:
-        assert k in CAMPOS_PARAMS, f"{m.name}: knob inexistente {k!r}"
+        assert k in CAMPOS_PARAMS, f"{m.name}: nonexistent knob {k!r}"
     for k in (m.off or {}):
-        assert k in CAMPOS_PARAMS, f"{m.name}: off com campo inexistente {k!r}"
+        assert k in CAMPOS_PARAMS, f"{m.name}: off with nonexistent field {k!r}"
     for d in m.needs:
-        assert d in physics.BY_NAME, f"{m.name}: depende de {d!r}, que nao existe"
+        assert d in physics.BY_NAME, f"{m.name}: depends on {d!r}, which does not exist"
     assert m.doc and m.law and m.where
 
 
 @pytest.mark.parametrize("m", physics.MECHANISMS, ids=lambda m: m.name)
 def test_desligar_produz_params_valido(m):
-    """Todo desligamento tem de passar pela validacao de `Params`."""
+    """Every switch-off must pass the `Params` validation."""
     if not m.switchable:
-        with pytest.raises(ValueError, match="nao e desligavel"):
+        with pytest.raises(ValueError, match="is not switchable"):
             physics.disable(m.name)
         return
     p = Params(**physics.disable(m.name))
@@ -62,7 +63,7 @@ def test_desligar_produz_params_valido(m):
 
 
 def test_desligar_tudo_de_uma_vez_tambem_e_valido():
-    """O caso extremo: nenhuma fisica alem do escoamento."""
+    """The extreme case: no physics beyond the flow."""
     p = Params(**physics.disable(*physics.SWITCHABLE))
     assert set(physics.inactive(p)) == set(physics.SWITCHABLE)
     assert physics.active(p) == ("deslocamento",)
@@ -76,24 +77,24 @@ def test_caso_base_tem_tudo_ligado_menos_o_dano_seletivo():
 def test_closure_fecha_as_dependencias():
     assert physics.closure(["dissolucao_mineral"]) == (
         "dissolucao_mineral", "liberacao_de_finos")
-    # transitiva: sem CO2 dissolvido nao ha acidificacao, logo nem finos
+    # transitive: without dissolved CO2 there is no acidification, hence no fines
     assert physics.closure(["dissolucao_co2"]) == (
         "dissolucao_co2", "dissolucao_mineral", "liberacao_de_finos")
-    # idempotente
+    # idempotent
     uma = physics.closure(["dissolucao_co2"])
     assert physics.closure(uma) == uma
 
 
 def test_closure_nao_tem_ciclo():
-    """Um ciclo em `needs` faria `closure` girar para sempre."""
+    """A cycle in `needs` would make `closure` spin forever."""
     for m in physics.MECHANISMS:
         assert m.name not in m.needs
         if m.switchable:
-            assert physics.closure([m.name])          # termina
+            assert physics.closure([m.name])          # terminates
 
 
 def test_disable_detecta_conflito():
-    """Nao ocorre no catalogo atual, mas uma adicao futura poderia criar."""
+    """Does not occur in the current catalogue, but a future addition could create it."""
     a = physics.Mechanism(name="_a", title="", doc="d", law="l", where="w",
                           knobs=("c_g",), off={"c_g": 0.0})
     b = physics.Mechanism(name="_b", title="", doc="d", law="l", where="w",
@@ -101,7 +102,7 @@ def test_disable_detecta_conflito():
     guardado = dict(physics.BY_NAME)
     physics.BY_NAME.update({"_a": a, "_b": b})
     try:
-        with pytest.raises(ValueError, match="conflito"):
+        with pytest.raises(ValueError, match="conflict"):
             physics.disable("_a", "_b")
     finally:
         physics.BY_NAME.clear()
@@ -122,11 +123,11 @@ def test_active_e_inactive_particionam_o_catalogo():
 
 
 def test_nome_errado_da_mensagem_util():
-    with pytest.raises(KeyError, match="disponiveis"):
-        physics.get("fitracao_de_finos")           # erro de digitacao
+    with pytest.raises(KeyError, match="available"):
+        physics.get("fitracao_de_finos")           # typo
 
 
-# --------------------------------------------------- contrato de desligamento
+# ------------------------------------------------------ switch-off contract
 def _rodar(**over):
     from saltfines import Model
 
@@ -137,8 +138,8 @@ def _rodar(**over):
 
 @pytest.fixture(scope="module")
 def base_curto():
-    """O caso legado no perfil curto, para confirmar que os campos que os
-    mecanismos prometem zerar sao NAO nulos quando eles estao ligados."""
+    """The legacy case on the short profile, to confirm that the fields the
+    mechanisms promise to zero are NON-zero when they are switched on."""
     return _rodar()
 
 
@@ -147,29 +148,31 @@ COM_SILENCES = [m for m in physics.MECHANISMS if m.silences]
 
 @pytest.mark.parametrize("m", COM_SILENCES, ids=lambda m: m.name)
 def test_o_que_o_mecanismo_promete_zerar_de_fato_zera(m, base_curto):
-    """O contrato: desligar o mecanismo tem de anular os campos declarados.
+    """The contract: switching the mechanism off must nullify the declared
+    fields.
 
-    A segunda metade do teste importa tanto quanto a primeira: os mesmos campos
-    precisam ser NAO nulos com o mecanismo ligado. Sem isso, um campo que nunca
-    se ativa passaria no teste por vacuidade.
+    The second half of the test matters as much as the first: the same fields
+    must be NON-zero with the mechanism on. Without that, a field that never
+    activates would pass the test vacuously.
     """
     p = Params.legado(**{**CURTO, **physics.disable(m.name)})
     modelo = _rodar(**physics.disable(m.name))
     for campo in m.silences:
         total = float(modelo.field(campo).sum()) * p.dx
-        assert abs(total) < ZERO, f"{m.name} desligado, mas {campo} = {total:g}"
+        assert abs(total) < ZERO, f"{m.name} off, but {campo} = {total:g}"
         ativo = float(base_curto.field(campo).sum()) * base_curto.p.dx
         assert abs(ativo) > ZERO, (
-            f"{campo} tambem e nulo no caso legado: o teste passaria por "
-            "vacuidade")
+            f"{campo} is also zero in the legacy case: the test would pass "
+            "vacuously")
 
 
 @pytest.mark.slow
 def test_sem_nenhuma_fisica_a_permeabilidade_fica_intacta():
-    """Desligado tudo, o problema vira Buckley-Leverett e nao ha dano algum.
+    """With everything off, the problem becomes Buckley-Leverett and there is
+    no damage at all.
 
-    E o teste mais forte do catalogo: se algum caminho de dano sobrevivesse a
-    desligar os dezesseis mecanismos, apareceria aqui.
+    It is the strongest test of the catalogue: if any damage path survived
+    switching off the sixteen mechanisms, it would show up here.
     """
     modelo = _rodar(**physics.disable(*physics.SWITCHABLE))
     assert float(modelo.field("kappa").min()) > 1.0 - 1e-12

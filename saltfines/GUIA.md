@@ -1,93 +1,96 @@
-# Guia do usuário
+# User guide
 
-Como descrever um problema novo com as físicas que este modelo já tem, e como
-acrescentar uma que ele ainda não tem.
+How to describe a new problem with the physics this model already has, and how
+to add physics it does not have yet.
 
-Se você chegou agora, leia as três primeiras seções e rode os três comandos da
-segunda. Dá para entender o que o modelo faz em uns dez minutos.
+If you have just arrived, read the first three sections and run the three
+commands of the second. You can understand what the model does in about ten
+minutes.
 
-Se o que você quer é **rodar uma análise de sensibilidade** sem entrar no
-código, o documento certo é o [SENSIBILIDADE.md](SENSIBILIDADE.md): o modelo
-como caixa preta, um caso em JSON entra e o skin sai.
-
----
-
-## 1. O que o modelo faz
-
-CO₂ é injetado num aquífero salino. Oito processos acontecem ao mesmo tempo, e
-o modelo resolve os oito acoplados:
-
-1. **Deslocamento.** O CO₂ empurra a salmoura. A frente é um choque de
-   Buckley–Leverett.
-2. **Dissolução de CO₂.** Parte do CO₂ entra na fase líquida e acidifica a
-   salmoura.
-3. **Evaporação.** O gás carrega água. A água que o escoamento não consegue
-   deslocar vai sendo removida, e forma-se a **zona seca** junto ao poço.
-4. **Precipitação.** Na zona de secagem a salinidade sobe até a solubilidade e
-   o sal cristaliza. Os cristais viajam com o escoamento.
-5. **Captura do sal.** Os cristais são retidos, por filtração profunda ao longo
-   do caminho e por encalhe onde a água acaba.
-6. **Dissolução mineral.** A salmoura acidificada dissolve parte da rocha. Isso
-   *abre* poro.
-7. **Migração de finos.** Dissolver a matriz solta as partículas que ela
-   cimentava; o menisco da drenagem arranca mais. Elas viajam na água e no gás,
-   e são capturadas.
-8. **Dano.** Sal e finos retidos fecham gargantas e reduzem a porosidade. A
-   permeabilidade cai e aparece o *skin*.
-
-O acoplamento que interessa é que os dois canais de dano **se compõem** em vez
-de apenas somarem. Medido no lote de cenários (que roda sobre o caso legado,
-ver abaixo): isolados dão skin 76,7 (sal) e 27,9 (finos); juntos dão 115,6, e
-não 104,6.
-
-**Dois casos de referência.** O caso padrão (`Params()`, `caso_base.json`) é
-termodinamicamente consistente desde 16/10/2026: as constantes de equilíbrio
-saem do PHREEQC (50 °C, 150 atm, NaCl 2,5568 mol/kgw) nas bases de volume que
-as equações usam, e o horizonte é de 10 PVI, porque com a água no gás no valor
-físico a zona seca demora a se formar. O caso anterior é o **caso legado**
-(`Params.legado()`, `exemplos/caso_legado.json`), o dos resultados publicados.
-O catálogo de cenários, a verificação numérica e os testes que simulam rodam
-sobre o legado: com `c_w = 0,08` a zona seca se forma em frações de PVI, e
-cada mecanismo aparece em segundos.
+If what you want is to **run a sensitivity analysis** without touching the
+code, the right document is [SENSIBILIDADE.md](SENSIBILIDADE.md): the model as
+a black box, a JSON case goes in and the skin comes out.
 
 ---
 
-## 2. Primeiros comandos
+## 1. What the model does
 
-O Firedrake precisa estar disponível (num venv próprio); veja
-`docs/INSTALL.md` na raiz do repositório.
+CO₂ is injected into a saline aquifer. Eight processes happen at the same
+time, and the model solves all eight coupled:
+
+1. **Displacement.** CO₂ pushes the brine. The front is a Buckley–Leverett
+   shock.
+2. **CO₂ dissolution.** Part of the CO₂ enters the liquid phase and acidifies
+   the brine.
+3. **Evaporation.** The gas carries water. The water that the flow cannot
+   displace is progressively removed, and a **dry zone** forms next to the
+   well.
+4. **Precipitation.** In the drying zone the salinity rises up to the
+   solubility and the salt crystallizes. The crystals travel with the flow.
+5. **Salt capture.** The crystals are retained, by deep-bed filtration along
+   the way and by stranding where the water runs out.
+6. **Mineral dissolution.** The acidified brine dissolves part of the rock.
+   This *opens* pore space.
+7. **Fines migration.** Dissolving the matrix releases the particles it
+   cemented; the drainage meniscus tears off more. They travel in the water and
+   in the gas, and are captured.
+8. **Damage.** Retained salt and fines close pore throats and reduce the
+   porosity. The permeability drops and a *skin* appears.
+
+The coupling that matters is that the two damage channels **compound** instead
+of merely adding up. Measured in the scenario batch (which runs on the legacy
+case, see below): in isolation they give skin 76.7 (salt) and 27.9 (fines);
+together they give 115.6, and not 104.6.
+
+**Two reference cases.** The default case (`Params()`, `caso_base.json`) has
+been thermodynamically consistent since 16/10/2026: the equilibrium constants
+come from PHREEQC (50 °C, 150 atm, NaCl 2.5568 mol/kgw) on the volume bases
+that the equations use, and the horizon is 10 PVI, because with the water in
+the gas at its physical value the dry zone takes long to form. The previous
+case is the **legacy case** (`Params.legado()`, `exemplos/caso_legado.json`),
+the one of the published results. The scenario catalogue, the numerical
+verification and the tests that run simulations use the legacy case: with
+`c_w = 0.08` the dry zone forms within fractions of a PVI, and each mechanism
+shows up in seconds.
+
+---
+
+## 2. First commands
+
+Firedrake must be available (in its own venv); see `docs/INSTALL.md` at the
+root of the repository.
 
 ```bash
-python -m saltfines physics      # o catálogo de físicas, e como desligar cada uma
-python -m saltfines cases        # os cenários prontos
+python -m saltfines physics      # the physics catalogue, and how to switch each one off
+python -m saltfines cases        # the ready-made scenarios
 python -m saltfines batch --quick --group escada
 ```
 
-O terceiro roda a **escada de desenvolvimento**: dez cenários, cada um
-acrescentando um mecanismo ao anterior, com as invariantes conferidas ao final.
-É a forma mais rápida de ver o que cada física acrescenta.
+The third one runs the **development ladder**: ten scenarios, each adding one
+mechanism to the previous one, with the invariants checked at the end. It is
+the fastest way to see what each piece of physics adds.
 
-Para um caso só:
+For a single case:
 
 ```bash
-python -m saltfines run                          # caso padrão, 10 PVI
+python -m saltfines run                          # default case, 10 PVI
 python -m saltfines run --params saltfines/exemplos/caso_legado.json --pvi 0.35 --sample 0.02
-python -m saltfines cases --case sal_retido      # o que este cenário mostra
-python -m saltfines physics --mechanism encalhe  # o detalhe de um mecanismo
+python -m saltfines cases --case sal_retido      # what this scenario shows
+python -m saltfines physics --mechanism encalhe  # the details of one mechanism
 ```
 
 ---
 
-## 3. O catálogo de físicas
+## 3. The physics catalogue
 
-Cada processo é um **mecanismo** nomeado, declarado em
-[`physics.py`](physics.py). O catálogo diz, para cada um: o que é fisicamente,
-a lei implementada, onde ela mora no código, quais parâmetros a controlam, e
-**quais valores a desligam**.
+Each process is a named **mechanism**, declared in
+[`physics.py`](physics.py). For each one the catalogue states: what it is
+physically, the law implemented, where it lives in the code, which parameters
+control it, and **which values switch it off**.
 
-| mecanismo | desliga com | zera |
+| mechanism | switched off by | zeroes |
 |---|---|---|
-| `deslocamento` | (não desligável) | — |
+| `deslocamento` | (cannot be switched off) | — |
 | `dissolucao_co2` | `c_g=0` | `M`, `D` |
 | `evaporacao` | `c_w=0` | `A`, `Sa` |
 | `precipitacao_de_sal` | `omega_0=0` | `Y`, `A`, `Sa` |
@@ -103,32 +106,33 @@ a lei implementada, onde ela mora no código, quais parâmetros a controlam, e
 | `dano_por_sal` | `beta_a=0` | — |
 | `dano_por_finos` | `beta_f=0` | — |
 | `kozeny_carman` | `use_kozeny_carman=False` | — |
-| `dano_seletivo_ao_gas` | `gas_damage_split=0` (já é o padrão) | — |
+| `dano_seletivo_ao_gas` | `gas_damage_split=0` (already the default) | — |
 
-A coluna "zera" é um **contrato testado**, não um comentário: se o mecanismo
-declara que anula um inventário,
-[`test_physics.py`](tests/test_physics.py) simula e confere, e confere também
-que o mesmo inventário é não nulo com o mecanismo ligado (senão o teste
-passaria por vacuidade).
+The "zeroes" column is a **tested contract**, not a comment: if the mechanism
+declares that it zeroes an inventory,
+[`test_physics.py`](tests/test_physics.py) runs a simulation and checks it,
+and also checks that the same inventory is nonzero with the mechanism on
+(otherwise the test would pass vacuously).
 
-### Dois processos não têm interruptor
+### Two processes have no switch
 
-E a razão é a mesma nos dois casos: são consequência de conservação, não
-mecanismos independentes.
+And the reason is the same in both cases: they are a consequence of
+conservation, not independent mechanisms.
 
-- **O transporte dos cristais suspensos.** Eles viajam no portador `psi_salt`,
-  que é a velocidade intersticial da fase que os carrega. Não há como zerar
-  isso sem parar o escoamento.
-- **A precipitação quando a salmoura seca.** Com sal presente e água saindo, o
-  sal *precisa* precipitar. Por isso `precipitacao_de_sal` é desligado tirando
-  o sal (`omega_0 = 0`), e a outra via é desligar a `evaporacao`. É por isso
-  também que um depende do outro no catálogo.
+- **Transport of the suspended crystals.** They travel in the carrier
+  `psi_salt`, which is the interstitial velocity of the phase carrying them.
+  There is no way to zero it without stopping the flow.
+- **Precipitation when the brine dries out.** With salt present and water
+  leaving, the salt *must* precipitate. That is why `precipitacao_de_sal` is
+  switched off by removing the salt (`omega_0 = 0`), and the other route is to
+  switch off `evaporacao`. It is also why one depends on the other in the
+  catalogue.
 
 ---
 
-## 4. Descrever um problema novo
+## 4. Describing a new problem
 
-### 4.1 O jeito rápido: sobrepor parâmetros
+### 4.1 The quick way: override parameters
 
 ```bash
 python -m saltfines run --set omega_0=0.10 --set beta_a=2000 --pvi 2
@@ -142,98 +146,98 @@ m.advance_to_pvi(2.0)
 print(m.observables()["skin_k"])
 ```
 
-No caso padrão `c_s = 0,1441`, então `omega_0` precisa ficar abaixo disso; no
-caso legado (`Params.legado(...)`) o teto é 0,26.
+In the default case `c_s = 0.1441`, so `omega_0` must stay below that; in the
+legacy case (`Params.legado(...)`) the ceiling is 0.26.
 
-`Params` valida na construção. Uma combinação mal posta (porosidade fora de
-(0,1), salinidade acima da solubilidade, faixa de `dt` vazia) falha ali, e não
-depois de horas de campanha.
+`Params` validates on construction. An ill-posed combination (porosity outside
+(0,1), salinity above solubility, empty `dt` range) fails right there, and not
+after hours of a campaign.
 
-### 4.2 O jeito recomendado: descrever por mecanismos
+### 4.2 The recommended way: describe by mechanisms
 
-Os cenários do catálogo partem do caso legado (`Case.params()` chama
-`Params.legado()`), por isso o exemplo abaixo pode usar `omega_0 = 0,22`.
-Escrever `off=("dissolucao_mineral", "inventario_de_finos")` diz o que o
-cenário **investiga**. Escrever `c_e=0, sigma_ai=0` diz apenas o que ele
-**configura**. A diferença aparece quando alguém volta ao caso meses depois, ou
-quando um mecanismo passa a ser controlado por outro parâmetro.
+The catalogue scenarios start from the legacy case (`Case.params()` calls
+`Params.legado()`), which is why the example below can use `omega_0 = 0.22`.
+Writing `off=("dissolucao_mineral", "inventario_de_finos")` says what the
+scenario **investigates**. Writing `c_e=0, sigma_ai=0` only says what it
+**configures**. The difference shows when someone comes back to the case
+months later, or when a mechanism becomes controlled by another parameter.
 
 ```python
 from saltfines import cases, physics
 
 meu = cases.Case(
     name="salmoura_concentrada",
-    doc="Aquífero perto da saturação, para ver se o dano satura junto "
-        "com o inventário de sal disponível.",
-    off=("dissolucao_mineral", "inventario_de_finos"),   # sem finos
+    doc="Aquifer close to saturation, to see whether the damage saturates "
+        "together with the available salt inventory.",
+    off=("dissolucao_mineral", "inventario_de_finos"),   # no fines
     overrides={"omega_0": 0.22, "mesh_cells": 1200},
     pvi=0.5,
     checks=(
-        cases.Check("há sal retido e há dano",
+        cases.Check("there is retained salt and there is damage",
                     lambda r: r.totals["Sa"] > 0 and r.minimum["kappa"] < 1),
-        cases.Check("nenhum fino aparece",
+        cases.Check("no fines appear",
                     lambda r: r.totals["Sf"] == 0.0),
     ),
 )
 
 r = cases.run(meu)
 print(r.summary())
-print(r.failures())        # invariantes que não passaram, vazio se tudo bem
+print(r.failures())        # invariants that did not pass, empty if all is well
 ```
 
-`physics.disable(*nomes)` devolve os overrides correspondentes, e levanta se
-dois mecanismos discordarem sobre o mesmo parâmetro. `physics.only(*nomes)` faz
-o contrário: deixa ligados **somente** os que você pedir.
+`physics.disable(*nomes)` returns the corresponding overrides, and raises if
+two mechanisms disagree about the same parameter. `physics.only(*nomes)` does
+the opposite: it keeps **only** the ones you ask for switched on.
 
 ```python
 from saltfines import Params, physics
 
-# só a precipitação de sal, sem nenhum canal de finos
+# salt precipitation only, with no fines channel at all
 p = Params(**physics.only("evaporacao", "precipitacao_de_sal",
                           "encalhe", "filtracao_de_sal", "dano_por_sal"))
 print(physics.active(p))
 ```
 
-### 4.3 As invariantes são o ponto
+### 4.3 The invariants are the point
 
-Um cenário sem `checks` roda, mas não afirma nada. As invariantes são o que
-transforma o cenário em documentação executável: se a física mudar e o cenário
-deixar de fazer o que o `doc` dele diz, o teste que falha aponta **qual
-afirmação caiu**.
+A scenario without `checks` runs, but asserts nothing. The invariants are what
+turn the scenario into executable documentation: if the physics changes and
+the scenario stops doing what its `doc` says, the failing test points to
+**which statement fell**.
 
-Escreva-as **qualitativas**: o que zera, o que aparece, qual sinal, qual ordem.
-Valores numéricos travados pertencem ao teste de regressão, que já existe em
-[`test_model.py`](tests/test_model.py) com tolerância de 1e-9.
+Write them **qualitatively**: what is zeroed, what appears, which sign, which
+order. Locked-in numerical values belong to the regression test, which already
+exists in [`test_model.py`](tests/test_model.py) with a tolerance of 1e-9.
 
-Para comparar cenários entre si, use `CrossCheck`:
+To compare scenarios with each other, use `CrossCheck`:
 
 ```python
 cases.CrossCheck(
-    doc="salmoura mais concentrada deposita mais sal",
+    doc="more concentrated brine deposits more salt",
     cases=("completo", "salmoura_concentrada"),
     test=lambda r: (r["salmoura_concentrada"].totals["Sa"]
                     > r["completo"].totals["Sa"]),
 )
 ```
 
-### 4.4 Rodar barato enquanto desenvolve
+### 4.4 Run cheaply while developing
 
-`Case.quick()` encolhe o domínio e o horizonte **mantendo `dx` constante**, o
-que preserva as escalas de comprimento da cinética e portanto as propriedades
-qualitativas. Os valores não são comparáveis entre os dois perfis; as
-invariantes são.
+`Case.quick()` shrinks the domain and the horizon **keeping `dx` constant**,
+which preserves the length scales of the kinetics and therefore the
+qualitative properties. The values are not comparable between the two
+profiles; the invariants are.
 
 ```bash
 python -m saltfines batch --quick --case completo --case calibrado
-python -m saltfines batch --csv resultados/lote.csv     # perfil completo
+python -m saltfines batch --csv resultados/lote.csv     # full profile
 ```
 
-### 4.5 Vazão imposta ou pressão limitada
+### 4.5 Imposed rate or limited pressure
 
-Por padrão a vazão é imposta (`u_darcy`), e o dano aparece como aumento de
-pressão no poço, sem limite. Um poço real opera com teto de pressão: atingido o
-teto, a pressão para de subir e a vazão cai. O interruptor
-`use_pressure_control` faz isso no modelo 1D.
+By default the rate is imposed (`u_darcy`), and the damage shows up as a
+pressure increase at the well, without limit. A real well operates with a
+pressure ceiling: once the ceiling is reached, the pressure stops rising and
+the rate drops. The `use_pressure_control` switch does this in the 1D model.
 
 ```bash
 python -m saltfines run --set use_pressure_control=true --set pressure_ceiling=1.5
@@ -246,58 +250,60 @@ obs = m.observables()
 print(obs["u_ratio"], obs["p_ratio"], m.t)
 ```
 
-- **O que muda.** Só a condição de contorno da entrada. A cada passo,
-  `u = min(u_darcy, u_darcy * pressure_ceiling / RD_ap)`, com o `RD_ap` do
-  estado no início do passo. As equações do transporte, as closures e a
-  discretização são as mesmas. `u` continua uniforme no espaço (H3) e passa a
-  variar no tempo.
-- **O teto.** `pressure_ceiling` é a sobrepressão máxima no poço em múltiplos da
-  inicial à vazão nominal: `(α p_frac − p_médio) / (p_w − p_médio)` no início da
-  injeção, com α ≈ 0,7–0,9. O valor depende do sítio, e o padrão 2,0 é só um
-  exemplo.
-- **O PVI deixa de ser proporcional ao tempo.** Use `m.pvi`, que acumula
-  `∫ u dt / (φ₀ L)`. `advance_to_pvi` fecha o alvo em PVI. `p.pvi_scale` vale só
-  à vazão nominal.
-- **Observáveis.** `u_ratio` é a vazão do último passo sobre a nominal, e
-  `p_ratio = u_ratio * RD_ap` é a sobrepressão relativa no poço. O histórico
-  CSV de `saltfines run` traz as duas no fim. Com vazão imposta, `u_ratio = 1`
-  e `p_ratio = RD_ap`.
-- **A defasagem.** `u` fica fixo durante o passo, então a sobrepressão ao fim
-  dele passa do teto pelo que `RD_ap` cresceu no passo, um erro O(Δt). No caso
-  legado com teto 1,3 o excesso é de cerca de 2,6 % com o `dt_max` padrão e de
-  0,75 % com `dt_max/4` (`test_controle_pressao.py`).
-- **O que esperar em 1D.** Com `u` uniforme, os perfis em função do PVI quase não
-  mudam. Mudam o tempo para injetar um dado volume e o peso relativo das
-  cinéticas (`tau_salt`, `tau_men`, dissolução), porque injetar mais devagar
-  equivale a cinética mais rápida. A realimentação espacial do dano no
-  escoamento existe só no five-spot.
-- **Só no 1D.** No five-spot a vazão do poço vem do solver de Darcy, e o modelo
-  recusa o interruptor (`NotImplementedError`).
+- **What changes.** Only the inlet boundary condition. At each step,
+  `u = min(u_darcy, u_darcy * pressure_ceiling / RD_ap)`, with `RD_ap` from the
+  state at the start of the step. The transport equations, the closures and
+  the discretization are the same. `u` remains uniform in space (H3) and now
+  varies in time.
+- **The ceiling.** `pressure_ceiling` is the maximum overpressure at the well
+  in multiples of the initial one at the nominal rate:
+  `(α p_frac − p_médio) / (p_w − p_médio)` at the start of injection, with
+  α ≈ 0.7–0.9. The value is site dependent, and the default 2.0 is only an
+  example.
+- **The PVI is no longer proportional to time.** Use `m.pvi`, which
+  accumulates `∫ u dt / (φ₀ L)`. `advance_to_pvi` lands on the target in PVI.
+  `p.pvi_scale` is valid only at the nominal rate.
+- **Observables.** `u_ratio` is the rate of the last step over the nominal
+  one, and `p_ratio = u_ratio * RD_ap` is the relative overpressure at the
+  well. The CSV history of `saltfines run` carries both at the end. With
+  imposed rate, `u_ratio = 1` and `p_ratio = RD_ap`.
+- **The lag.** `u` is fixed during the step, so the overpressure at its end
+  exceeds the ceiling by as much as `RD_ap` grew within the step, an O(Δt)
+  error. In the legacy case with ceiling 1.3 the excess is about 2.6 % with the
+  default `dt_max` and 0.75 % with `dt_max/4` (`test_controle_pressao.py`).
+- **What to expect in 1D.** With uniform `u`, the profiles as functions of PVI
+  barely change. What changes is the time to inject a given volume and the
+  relative weight of the kinetics (`tau_salt`, `tau_men`, dissolution),
+  because injecting more slowly is equivalent to faster kinetics. The spatial
+  feedback of damage on the flow exists only in the five-spot.
+- **1D only.** In the five-spot the well rate comes from the Darcy solver, and
+  the model rejects the switch (`NotImplementedError`).
 
 ---
 
-## 5. Outra geometria
+## 5. Other geometry
 
-### 5.1 Quarto de five-spot
+### 5.1 Quarter five-spot
 
 ```bash
 python -m saltfines fivespot --mesh saltfines/exemplos/fivespot.msh --pvi 0.3 \
     --params saltfines/exemplos/caso_legado.json
 ```
 
-O exemplo usa o caso legado: com o `c_w` físico do caso padrão, a 0,3 PVI o anel
-seco junto ao injetor ainda é mais fino que uma célula da malha.
+The example uses the legacy case: with the physical `c_w` of the default case,
+at 0.3 PVI the dry ring next to the injector is still thinner than one mesh
+cell.
 
-O modelo 2D é o mesmo, com a pressão acoplada por Darcy misto RT–DG0, que é o
-que preserva a conservação de máquina no transporte DG0. Detalhes e armadilhas
-(marcadores da malha, reescalonamento das constantes cinéticas) estão no README
-principal.
+The 2D model is the same, with the pressure coupled through RT–DG0 mixed
+Darcy, which is what preserves machine-precision conservation in the DG0
+transport. Details and pitfalls (mesh markers, rescaling of the kinetic
+constants) are in the main README.
 
-### 5.2 Sua própria malha
+### 5.2 Your own mesh
 
-`FiveSpotModel` espera marcadores para injetor e produtor; a parede é deduzida
-como complemento exato dos marcadores existentes, então a sua malha só precisa
-marcar os poços.
+`FiveSpotModel` expects markers for the injector and the producer; the wall is
+inferred as the exact complement of the existing markers, so your mesh only
+needs to mark the wells.
 
 ```python
 from saltfines import Params
@@ -308,146 +314,151 @@ m = FiveSpotModel(Params(porosidade=0.2), "minha_malha.msh",
 m.advance_to_pvi(0.3)
 ```
 
-Se a velocidade junto ao poço for muito maior que a média, deixe `courant` no
-padrão: o passo de tempo sai de `min(φh/|u|)` e evita que o Newton gaste em
-iterações o que se economizaria em passos.
+If the velocity next to the well is much higher than the average, leave
+`courant` at its default: the time step comes from `min(φh/|u|)` and keeps
+Newton from spending in iterations what would be saved in steps.
 
 ---
 
-## 6. Acrescentar física
+## 6. Adding physics
 
-### 6.1 Uma espécie nova
+### 6.1 A new species
 
-As nove leis de conservação são uma **tabela** em
-[`equations.py`](equations.py). Acrescentar uma espécie é acrescentar uma
-linha:
+The nine conservation laws are a **table** in
+[`equations.py`](equations.py). Adding a species means adding a row:
 
 ```python
 Equation(
-    "T", "tracador conservativo, por volume poroso",
-    accumulation="pore",      # "pore" para phi*X, "bulk" para X
-    carrier="psi_l",          # a fase que o transporta
-    inlet=lambda p: 1.0,      # o que entra no contorno
-    scale=lambda p: 1.0,      # ordem de grandeza, para o Newton
-    source=None,              # ou uma soma de taxas nomeadas de `Rates`
+    "T", "conservative tracer, per pore volume",
+    accumulation="pore",      # "pore" for phi*X, "bulk" for X
+    carrier="psi_l",          # the phase that transports it
+    inlet=lambda p: 1.0,      # what enters at the boundary
+    scale=lambda p: 1.0,      # order of magnitude, for Newton
+    source=None,              # or a sum of named rates from `Rates`
 )
 ```
 
-Os balanços de massa em [`observables.py`](observables.py) são derivados da
-mesma tabela, então o diagnóstico e o resíduo não têm como discordar.
+The mass balances in [`observables.py`](observables.py) are derived from the
+same table, so the diagnostics and the residual have no way to disagree.
 
-### 6.2 Um mecanismo novo
+### 6.2 A new mechanism
 
-1. Implemente a taxa em [`kinetics.py`](kinetics.py) e acrescente o campo
-   correspondente a `Rates`.
-2. Ligue-a na tabela de `equations.py`, como fonte de alguma linha.
-3. Acrescente o parâmetro que a controla em [`parameters.py`](parameters.py),
-   **com um valor padrão que preserve o comportamento atual**.
-4. Declare o mecanismo em [`physics.py`](physics.py), incluindo `off` e, quando
-   houver, `silences`.
-5. Rode `python -m pytest saltfines/tests -q`. O teste de regressão em
-   `test_model.py` confirma que o caso legado não mudou, e o contrato de
-   `test_physics.py` confirma que o interruptor faz o que promete.
+1. Implement the rate in [`kinetics.py`](kinetics.py) and add the
+   corresponding field to `Rates`.
+2. Wire it into the table of `equations.py`, as the source of some row.
+3. Add the parameter that controls it in [`parameters.py`](parameters.py),
+   **with a default value that preserves the current behaviour**.
+4. Declare the mechanism in [`physics.py`](physics.py), including `off` and,
+   when applicable, `silences`.
+5. Run `python -m pytest saltfines/tests -q`. The regression test in
+   `test_model.py` confirms that the legacy case did not change, and the
+   contract in `test_physics.py` confirms that the switch does what it
+   promises.
 
-O passo 4 não é burocracia: sem ele o mecanismo fica invisível para a CLI, para
-os cenários e para os testes, e volta a ser um valor mágico espalhado por
-scripts.
+Step 4 is not bureaucracy: without it the mechanism is invisible to the CLI,
+to the scenarios and to the tests, and becomes again a magic value scattered
+across scripts.
 
-### 6.3 Um interruptor que não existe ainda
+### 6.3 A switch that does not exist yet
 
-Nem todo mecanismo se desliga por um parâmetro que já existe. Dois precisaram
-de um booleano novo (`use_stranding`, `use_kozeny_carman`). O padrão é sempre
-`True`, de modo que nenhum dos dois casos de referência muda, e a mudança no
-código é uma linha:
+Not every mechanism can be switched off by a parameter that already exists.
+Two needed a new boolean (`use_stranding`, `use_kozeny_carman`). The default is
+always `True`, so neither reference case changes, and the change in the code
+is one line:
 
 ```python
-if not p.use_stranding:          # ramo de Python: ligado, o grafo UFL
-    return g_pore * filtracao    # e identico ao de antes do interruptor
+if not p.use_stranding:          # Python branch: when on, the UFL graph
+    return g_pore * filtracao    # is identical to the one before the switch
 ```
 
 ---
 
-## 7. Verificar o que você fez
+## 7. Checking what you did
 
 ```bash
 python -m pytest saltfines/tests -q              # ~5 min
-python -m pytest saltfines/tests -q --runslow    # inclui o lote e a convergência
-python -m saltfines verify --quick               # relatório de verificação
-python -m saltfines resolution --cells 300       # a malha resolve a cinética?
-python -m saltfines batch --quick                # o lote, com as invariantes
+python -m pytest saltfines/tests -q --runslow    # includes the batch and the convergence
+python -m saltfines verify --quick               # verification report
+python -m saltfines resolution --cells 300       # does the mesh resolve the kinetics?
+python -m saltfines batch --quick                # the batch, with the invariants
 ```
 
-`resolution` merece atenção. A precipitação **cinética** introduz escalas de
-comprimento que uma formulação com precipitação instantânea não tem: o cristal
-percorre `u·τ_s/φ₀` antes de nuclear e `1/λ` antes de ser capturado. Se a malha
-não resolver a menor delas (`dx ≤ ℓ/5`), os observáveis convergem de forma não
-monótona e a "ordem observada" sai negativa, o que não é uma ordem. O comando
-lista as escalas, aponta a limitante e sugere o número de células.
+`resolution` deserves attention. **Kinetic** precipitation introduces length
+scales that a formulation with instantaneous precipitation does not have: the
+crystal travels `u·τ_s/φ₀` before nucleating and `1/λ` before being captured.
+If the mesh does not resolve the smallest of them (`dx ≤ ℓ/5`), the
+observables converge non-monotonically and the "observed order" comes out
+negative, which is not an order. The command lists the scales, points out the
+limiting one and suggests the number of cells.
 
 ---
 
-## 8. Mapa dos arquivos
+## 8. File map
 
-| arquivo | o que tem |
+| file | what it holds |
 |---|---|
-| [`parameters.py`](parameters.py) | `Params`: o único ponto de configuração, validado na construção |
-| [`physics.py`](physics.py) | o catálogo de mecanismos e como desligar cada um |
-| [`cases.py`](cases.py) | cenários nomeados, invariantes e o executor do lote |
-| [`blackbox.py`](blackbox.py) | caixa preta para sensibilidade: caso em JSON, matriz de ensaios, tabela CSV |
-| [`state.py`](state.py) | flash gás–salmoura, mobilidades e portadores, sem ramos |
-| [`kinetics.py`](kinetics.py) | as taxas: cristalização, captura, dissolução, destacamento |
-| [`equations.py`](equations.py) | as nove leis de conservação como tabela, e o resíduo |
-| [`observables.py`](observables.py) | dano, skin e balanços, derivados da mesma tabela |
-| [`flow.py`](flow.py) | velocidade total: uniforme (1D) ou Darcy misto RT–DG0 (2D) |
-| [`model.py`](model.py) | malha, solver e marcha adaptativa |
-| [`fivespot.py`](fivespot.py) | o mesmo modelo em 2D, com pressão acoplada |
-| [`chemistry/`](chemistry/README.md) | calibração das constantes de equilíbrio pelo PHREEQC |
-| [`verification.py`](verification.py) | testes que devolvem dados, não texto |
-| [`cli.py`](cli.py) | toda a formatação e a linha de comando |
+| [`parameters.py`](parameters.py) | `Params`: the single configuration point, validated on construction |
+| [`physics.py`](physics.py) | the mechanism catalogue and how to switch each one off |
+| [`cases.py`](cases.py) | named scenarios, invariants and the batch runner |
+| [`blackbox.py`](blackbox.py) | black box for sensitivity: JSON case, run matrix, CSV table |
+| [`state.py`](state.py) | gas–brine flash, mobilities and carriers, branch-free |
+| [`kinetics.py`](kinetics.py) | the rates: crystallization, capture, dissolution, detachment |
+| [`equations.py`](equations.py) | the nine conservation laws as a table, and the residual |
+| [`observables.py`](observables.py) | damage, skin and balances, derived from the same table |
+| [`flow.py`](flow.py) | total velocity: uniform (1D) or RT–DG0 mixed Darcy (2D) |
+| [`model.py`](model.py) | mesh, solver and adaptive time marching |
+| [`fivespot.py`](fivespot.py) | the same model in 2D, with coupled pressure |
+| [`chemistry/`](chemistry/README.md) | calibration of the equilibrium constants with PHREEQC |
+| [`verification.py`](verification.py) | tests that return data, not text |
+| [`cli.py`](cli.py) | all the formatting and the command line |
 
-A física não imprime nada e não escreve arquivos. A verificação devolve
-dataclasses. A formatação vive só em `cli.py`. É o que permite usar o mesmo
-resultado num relatório, numa asserção de `pytest` e numa tabela da
-dissertação.
+The physics prints nothing and writes no files. The verification returns
+dataclasses. Formatting lives only in `cli.py`. This is what allows the same
+result to be used in a report, in a `pytest` assertion and in a table of the
+dissertation.
 
 ---
 
-## 9. Armadilhas conhecidas
+## 9. Known pitfalls
 
-**No caso legado, `omega_0` e `c_s` estão em base mássica.** O artigo que
-originou o modelo declara isso explicitamente, mas as equações de porosidade e
-de volume de poro exigem volumes. O legado foi mantido sem correção, para
-reproduzir os resultados já publicados; `python -m saltfines chemistry` mostra o
-tamanho do efeito (fator ≈ 2 no sal depositado). Detalhes em
-[`chemistry/README.md`](chemistry/README.md). O caso padrão não tem esse
-problema: suas constantes estão nas bases de volume, com `omega_0` na salmoura
-sem CO₂ e `c_s` na salmoura saturada em CO₂ (ver o docstring de `Params`).
+**In the legacy case, `omega_0` and `c_s` are on a mass basis.** The paper the
+model originated from states this explicitly, but the porosity and pore-volume
+equations require volumes. The legacy case was kept uncorrected, to reproduce
+the results already published; `python -m saltfines chemistry` shows the size
+of the effect (factor ≈ 2 in the deposited salt). Details in
+[`chemistry/README.md`](chemistry/README.md). The default case does not have
+this problem: its constants are on the volume bases, with `omega_0` in the
+CO₂-free brine and `c_s` in the CO₂-saturated brine (see the `Params`
+docstring).
 
-**Os números medidos deste guia são do caso legado.** Os skins do lote, os
-efeitos da dissolução e do menisco abaixo e a ordem de convergência foram
-medidos sobre o legado. No caso padrão, com `c_e` 13 vezes menor e a secagem
-51 vezes mais lenta, os valores mudam e ainda precisam ser medidos.
+**The measured numbers in this guide are from the legacy case.** The batch
+skins, the dissolution and meniscus effects below and the convergence order
+were measured on the legacy case. In the default case, with `c_e` 13 times
+smaller and drying 51 times slower, the values change and still have to be
+measured.
 
-**`beta_a` e `beta_f` são provisórios.** Estão declarados como tal em
-`parameters.py` e como *mock* na Tabela 1 do artigo. Como o dano entra por
-`R = 1 + beta_a·Sa + beta_f·Sf`, só o produto tem significado enquanto nenhum
-dos dois estiver calibrado contra core-flood.
+**`beta_a` and `beta_f` are provisional.** They are declared as such in
+`parameters.py` and as a *mock* in Table 1 of the paper. Since the damage
+enters through `R = 1 + beta_a·Sa + beta_f·Sf`, only the product is meaningful
+as long as neither of the two is calibrated against core-flood data.
 
-**Dissolver a rocha *reduz* o dano.** Medido: o skin cai de 76,7 para 72,6 ao
-ligar `dissolucao_mineral` sozinha, porque abrir poro compensa. O efeito
-líquido da dissolução só vira dano pelos finos que ela solta.
+**Dissolving the rock *reduces* the damage.** Measured: the skin drops from
+76.7 to 72.6 when `dissolucao_mineral` is switched on alone, because opening
+pore space compensates. The net effect of dissolution only turns into damage
+through the fines it releases.
 
-**O menisco domina o canal dos finos.** Os finos liberados pela dissolução
-depositam `Sf = 0,006`; com o destacamento por menisco ligado, `Sf = 0,159`,
-vinte e sete vezes mais. Se você desligar `destacamento_por_menisco`, o canal
-dos finos praticamente some.
+**The meniscus dominates the fines channel.** The fines released by
+dissolution deposit `Sf = 0.006`; with meniscus detachment on, `Sf = 0.159`,
+twenty-seven times more. If you switch off `destacamento_por_menisco`, the
+fines channel practically vanishes.
 
-**A ordem de convergência é 0,5, não 1.** É o limite de Kuznetsov para esquemas
-monótonos de primeira ordem em soluções com choque, e não um defeito de
-implementação. Para segunda ordem seria preciso DG1 com limitador de
-inclinação, que o resíduo já admite sem reescrita.
+**The convergence order is 0.5, not 1.** This is Kuznetsov's limit for
+first-order monotone schemes on solutions with shocks, not an implementation
+defect. Second order would require DG1 with a slope limiter, which the
+residual already admits without rewriting.
 
-**O balanço de água não fecha, e isso é de propósito.** Em 1D a velocidade
-total é uniforme, e o defeito do balanço de água *mede* essa hipótese: é
-exatamente o volume que as reações criam ou consomem e que um `u` uniforme não
-acomoda. Sal e finos, esses sim, fecham na precisão da máquina.
+**The water balance does not close, and this is on purpose.** In 1D the total
+velocity is uniform, and the water-balance defect *measures* this hypothesis:
+it is exactly the volume that the reactions create or consume and that a
+uniform `u` cannot accommodate. Salt and fines, on the other hand, do close to
+machine precision.

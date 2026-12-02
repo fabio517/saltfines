@@ -1,4 +1,4 @@
-"""Ponto de entrada: python -m saltfines ..."""
+"""Entry point: python -m saltfines ..."""
 
 from .cli import main
 

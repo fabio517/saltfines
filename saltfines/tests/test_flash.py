@@ -1,8 +1,8 @@
-"""Flash gas-salmoura: a identidade que dispensa os ramos condicionais.
+"""Gas-brine flash: the identity that removes the conditional branches.
 
-O teste principal avalia o codigo REAL (`state.phase_state`, em UFL, sobre uma
-malha) e nao uma reimplementacao. Isso importa: uma copia em numpy verificaria
-apenas que a copia concorda consigo mesma.
+The main test evaluates the REAL code (`state.phase_state`, in UFL, on a
+mesh) and not a reimplementation. This matters: a numpy copy would only
+verify that the copy agrees with itself.
 """
 
 import firedrake as fd
@@ -21,7 +21,7 @@ def malha_dg0():
 
 
 def _estado_sorteado(V, n, seed=1):
-    """Campos que varrem os tres regimes: liquido, bifasico e dry-out."""
+    """Fields that sweep the three regimes: liquid, two-phase and dry-out."""
     rng = np.random.default_rng(seed)
     q = rng.uniform(0.6, 1.0, n)
     C = rng.uniform(0.0, 1.0, n) * q
@@ -32,15 +32,15 @@ def _estado_sorteado(V, n, seed=1):
         campos[nome] = f
     for nome in ("Y", "M", "Sa", "Sf", "D", "N"):
         campos[nome] = fd.Function(V)
-    # A e P ocupam poro: q = 1 - A - P. Sorteia-os para que o teste cubra
-    # tambem o caso em que os solidos suspensos reduzem o volume de fluido.
+    # A and P occupy pore space: q = 1 - A - P. Draw them so that the test
+    # also covers the case where suspended solids reduce the fluid volume.
     campos["A"].dat.data[:] = (1.0 - q) * 0.5
     campos["P"].dat.data[:] = (1.0 - q) * 0.5
     return campos, C
 
 
 def test_identidade_do_flash_na_implementacao_ufl(malha_dg0):
-    """S_g (1 - w_g) + S_l chi == C nos tres regimes, na precisao da maquina."""
+    """S_g (1 - w_g) + S_l chi == C in all three regimes, to machine eps."""
     mesh, V, n = malha_dg0
     campos, C = _estado_sorteado(V, n)
     k = Constants.from_params(Params())
@@ -52,7 +52,7 @@ def test_identidade_do_flash_na_implementacao_ufl(malha_dg0):
 
 
 def test_saturacoes_particionam_o_poro(malha_dg0):
-    """S_g + S_l + A + P = 1, que e a definicao de q."""
+    """S_g + S_l + A + P = 1, which is the definition of q."""
     mesh, V, n = malha_dg0
     campos, _ = _estado_sorteado(V, n, seed=3)
     k = Constants.from_params(Params())
@@ -63,7 +63,7 @@ def test_saturacoes_particionam_o_poro(malha_dg0):
 
 
 def test_regimes_extremos(malha_dg0):
-    """Sem CO2 nao ha gas; com CO2 puro nao ha salmoura."""
+    """Without CO2 there is no gas; with pure CO2 there is no brine."""
     mesh, V, n = malha_dg0
     k = Constants.from_params(Params())
     for valor_C, s_esperado in ((0.0, 0.0), (1.0, 1.0)):
@@ -76,5 +76,5 @@ def test_regimes_extremos(malha_dg0):
 
 
 def test_versao_numpy_concorda_com_a_referencia():
-    """A reimplementacao usada nos relatorios tem o mesmo erro nulo."""
+    """The reimplementation used in the reports has the same zero error."""
     assert flash_identity_error(n=5000) < 1.0e-14

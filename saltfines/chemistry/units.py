@@ -1,29 +1,30 @@
-"""Conversao entre as bases massica, molal e volumetrica.
+"""Conversion between the mass, molal and volume bases.
 
-O modelo de transporte trabalha em fracoes VOLUMETRICAS. A quimica de solucao
-trabalha em molalidade, e a literatura de salmoura reporta fracao MASSICA. As
-tres coincidem no limite diluido e divergem por mais de um fator de dois na
-salmoura saturada, que e exatamente onde o nosso problema acontece.
+The transport model works in VOLUME fractions. Solution chemistry works in
+molality, and the brine literature reports MASS fraction. The three coincide
+in the dilute limit and differ by more than a factor of two in saturated
+brine, which is exactly where our problem takes place.
 
-Este modulo isola essa algebra por dois motivos. Ele fica testavel sem o
-PHREEQC, e a CONVENCAO de volume fica declarada num unico lugar.
+This module isolates that algebra for two reasons. It stays testable without
+PHREEQC, and the volume CONVENTION is declared in a single place.
 
-A convencao de volume
+The volume convention
 ---------------------
-Ha duas maneiras de atribuir um volume a um soluto dissolvido. A primeira usa o
-volume do cristal, M/rho_cristal. A segunda usa o volume APARENTE, definido por
+There are two ways to assign a volume to a dissolved solute. The first uses
+the crystal volume, M/rho_crystal. The second uses the APPARENT volume, defined
+by
 
-    V_ap = (V_solucao - V_solvente_puro) / n_soluto,
+    V_ap = (V_solution - V_pure_solvent) / n_solute,
 
-que satisfaz  V_solucao = V_solvente + n V_ap  por construcao. A segunda e a
-unica compativel com um modelo composicional volumetrico, no qual o volume de
-fluido precisa ser a soma dos volumes dos componentes. Usamos essa.
+which satisfies  V_solution = V_solvent + n V_ap  by construction. The second
+is the only one compatible with a volumetric compositional model, in which the
+fluid volume must be the sum of the component volumes. We use that one.
 
-A diferenca entre as duas nao e um detalhe de contabilidade: e justamente o que
-o modelo precisa saber ao cristalizar. Uma mole de NaCl ocupa cerca de 22 cm3
-dissolvida e 27 cm3 como halita, de modo que precipitar AUMENTA o volume solido
-em cerca de 20%. Um modelo que move volume 1:1 do dissolvido para o cristal
-perde esse fator.
+The difference between the two is not a bookkeeping detail: it is precisely
+what the model needs to know when crystallizing. One mole of NaCl occupies
+about 22 cm3 dissolved and 27 cm3 as halite, so precipitation INCREASES the
+solid volume by about 20%. A model that moves volume 1:1 from dissolved to
+crystal loses that factor.
 """
 
 import cmath
@@ -31,38 +32,38 @@ import math
 from dataclasses import dataclass
 from typing import Tuple
 
-# ---- massas molares (g/mol) e densidades (g/cm3) --------------------------
+# ---- molar masses (g/mol) and densities (g/cm3) ---------------------------
 M_NACL = 58.4428
 M_H2O = 18.0153
 M_CO2 = 44.0095
-RHO_HALITA = 2.1650             # halita a 25 C, 1 bar
+RHO_HALITA = 2.1650             # halite at 25 C, 1 bar
 
-# volume molar da halita cristalina, cm3/mol
+# molar volume of crystalline halite, cm3/mol
 V_HALITA = M_NACL / RHO_HALITA
 
-# constante dos gases em cm3 bar / (mol K)
+# gas constant in cm3 bar / (mol K)
 R_GAS = 83.14462618
 
-# CO2 puro: constantes criticas e fator acentrico (Span e Wagner, 1996)
+# pure CO2: critical constants and acentric factor (Span and Wagner, 1996)
 CO2_TC = 304.1282               # K
 CO2_PC = 73.773                 # bar
 CO2_OMEGA = 0.22394
 
 
 # ---------------------------------------------------------------------------
-# Massa e molalidade
+# Mass and molality
 # ---------------------------------------------------------------------------
 def molality_from_mass_fraction(w: float, molar_mass: float = M_NACL) -> float:
-    """Molalidade (mol por kg de AGUA) de um soluto de fracao massica `w`."""
+    """Molality (mol per kg of WATER) of a solute with mass fraction `w`."""
     if not 0.0 <= w < 1.0:
-        raise ValueError(f"fracao massica fora de [0, 1): {w}")
+        raise ValueError(f"mass fraction outside [0, 1): {w}")
     return 1000.0 * w / (molar_mass * (1.0 - w))
 
 
 def mass_fraction_from_molality(m: float, molar_mass: float = M_NACL) -> float:
-    """Inversa de `molality_from_mass_fraction`."""
+    """Inverse of `molality_from_mass_fraction`."""
     if m < 0.0:
-        raise ValueError(f"molalidade negativa: {m}")
+        raise ValueError(f"negative molality: {m}")
     return m * molar_mass / (1000.0 + m * molar_mass)
 
 
@@ -71,15 +72,15 @@ def mass_fraction_from_molality(m: float, molar_mass: float = M_NACL) -> float:
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class SoluteVolume:
-    """Reparticao de volume de um soluto numa base de 1 kg de agua.
+    """Volume partition of a solute on a basis of 1 kg of water.
 
-    Todos os volumes em cm3, as densidades em g/cm3.
+    All volumes in cm3, densities in g/cm3.
     """
 
     molality: float
     molar_mass: float
     solution_density: float
-    solvent_volume: float           # cm3 de agua pura na mesma T e P
+    solvent_volume: float           # cm3 of pure water at the same T and P
 
     @property
     def solution_mass(self) -> float:
@@ -95,45 +96,46 @@ class SoluteVolume:
 
     @property
     def apparent_molar_volume(self) -> float:
-        """V_ap = (V_solucao - V_solvente) / n. Indefinido a diluicao nula."""
+        """V_ap = (V_solution - V_solvent) / n. Undefined at zero concentration."""
         if self.molality <= 0.0:
             return float("nan")
         return (self.solution_volume - self.solvent_volume) / self.molality
 
     @property
     def volume_fraction(self) -> float:
-        """Fracao do volume de SOLUCAO ocupada pelo soluto, na convencao
-        aparente. Esta e a grandeza que o modelo chama de `omega` e `c_s`."""
+        """Fraction of the SOLUTION volume occupied by the solute, in the
+        apparent convention. This is the quantity the model calls `omega` and
+        `c_s`."""
         return (self.solution_volume - self.solvent_volume) / self.solution_volume
 
 
 def crystal_volume_ratio(apparent_molar_volume: float,
                          crystal_molar_volume: float = V_HALITA) -> float:
-    """Quanto o volume solido CRESCE ao cristalizar, por unidade de volume
-    que o soluto ocupava em solucao.
+    """How much the solid volume GROWS on crystallization, per unit volume
+    the solute occupied in solution.
 
-    E o fator que falta em `Psi = phi (Y - c_s S_l)`, que converte volume
-    dissolvido em volume de cristal na razao 1:1.
+    It is the factor missing from `Psi = phi (Y - c_s S_l)`, which converts
+    dissolved volume into crystal volume at a 1:1 ratio.
     """
     if apparent_molar_volume <= 0.0:
-        raise ValueError("volume molar aparente nao positivo")
+        raise ValueError("non-positive apparent molar volume")
     return crystal_molar_volume / apparent_molar_volume
 
 
 # ---------------------------------------------------------------------------
-# Fugacidade do CO2 puro
+# Fugacity of pure CO2
 # ---------------------------------------------------------------------------
 def peng_robinson_fugacity_coefficient(
         temperature_c: float, pressure_bar: float,
         tc: float = CO2_TC, pc: float = CO2_PC,
         acentric: float = CO2_OMEGA) -> float:
-    """Coeficiente de fugacidade de um gas puro por Peng-Robinson (1976).
+    """Fugacity coefficient of a pure gas from Peng-Robinson (1976).
 
-    Serve para converter a pressao do reservatorio na FUGACIDADE que o PHREEQC
-    espera em `EQUILIBRIUM_PHASES CO2(g)`. Nas condicoes de armazenamento o
-    CO2 esta longe do gas ideal (phi da ordem de 0.5 a 50 C e 150 bar), e usar
-    a pressao parcial no lugar da fugacidade e uma das fontes de discrepancia
-    que Rosenqvist et al. (2012) identificaram entre codigos.
+    Used to convert the reservoir pressure into the FUGACITY that PHREEQC
+    expects in `EQUILIBRIUM_PHASES CO2(g)`. At storage conditions CO2 is far
+    from an ideal gas (phi of order 0.5 at 50 C and 150 bar), and using the
+    partial pressure in place of the fugacity is one of the sources of
+    discrepancy between codes that Rosenqvist et al. (2012) identified.
     """
     t = temperature_c + 273.15
     tr = t / tc
@@ -156,43 +158,43 @@ def peng_robinson_fugacity_coefficient(
 
 
 def log10_fugacity_co2(temperature_c: float, pressure_bar: float) -> float:
-    """log10 da fugacidade do CO2 puro, em bar. Entrada direta do PHREEQC."""
+    """log10 of the fugacity of pure CO2, in bar. Direct PHREEQC input."""
     phi = peng_robinson_fugacity_coefficient(temperature_c, pressure_bar)
     return math.log10(phi * pressure_bar)
 
 
 def _largest_real_root(a3: float, a2: float, a1: float, a0: float) -> float:
-    """Maior raiz real de uma cubica, por Cardano.
+    """Largest real root of a cubic, by Cardano.
 
-    A raiz maior e a da fase vapor ou supercritica, que e a que interessa. Um
-    solver polinomial generico traria uma dependencia de numpy neste modulo,
-    que de resto e aritmetica pura.
+    The largest root is that of the vapour or supercritical phase, which is the
+    one of interest. A generic polynomial solver would bring a numpy dependency
+    into this module, which is otherwise pure arithmetic.
     """
     b, c, d = a2 / a3, a1 / a3, a0 / a3
     p = c - b ** 2 / 3.0
     q = 2.0 * b ** 3 / 27.0 - b * c / 3.0 + d
     disc = (q / 2.0) ** 2 + (p / 3.0) ** 3
-    if p == 0.0:                          # raiz tripla, ou cubica pura
+    if p == 0.0:                          # triple root, or pure cubic
         return math.copysign(abs(q) ** (1.0 / 3.0), -q) - b / 3.0
 
-    # O discriminante e a SOMA de duas parcelas que quase se cancelam perto de
-    # uma raiz dupla, entao compara-lo exatamente com zero e errado: um zero
-    # duplo costuma dar disc da ordem de +1e-17 e cairia no ramo de raiz unica,
-    # que devolveria a raiz SIMPLES em vez da dupla (que e a maior). A banda
-    # ruim nao e de um ULP: o cancelamento estraga disc para separacoes de raiz
-    # da ordem de sqrt(eps). Dentro do ruido usamos o ramo trigonometrico, que
-    # trata corretamente raizes coincidentes ou quase coincidentes. Ali p < 0
-    # necessariamente, porque com p > 0 as duas parcelas sao positivas e nao ha
-    # cancelamento possivel.
+    # The discriminant is the SUM of two terms that nearly cancel near a double
+    # root, so comparing it exactly with zero is wrong: a double zero usually
+    # gives disc of order +1e-17 and would fall into the single-root branch,
+    # which would return the SIMPLE root instead of the double one (which is
+    # the largest). The bad band is not one ULP wide: cancellation spoils disc
+    # for root separations of order sqrt(eps). Within the noise we use the
+    # trigonometric branch, which correctly handles coincident or nearly
+    # coincident roots. There p < 0 necessarily, because with p > 0 both terms
+    # are positive and no cancellation is possible.
     ruido = 1.0e-12 * max((q / 2.0) ** 2, abs(p / 3.0) ** 3)
-    if disc > ruido:                      # uma unica raiz real
+    if disc > ruido:                      # a single real root
         raiz = math.sqrt(disc)
         u = math.copysign(abs(-q / 2.0 + raiz) ** (1.0 / 3.0), -q / 2.0 + raiz)
         v = math.copysign(abs(-q / 2.0 - raiz) ** (1.0 / 3.0), -q / 2.0 - raiz)
         return u + v - b / 3.0
-    # Tres raizes reais, eventualmente coincidentes. A forma trigonometrica
-    # devolve as tres; a de Cardano devolveria so uma delas, e nao
-    # necessariamente a maior (o caso de raiz dupla e o contraexemplo).
+    # Three real roots, possibly coincident. The trigonometric form returns
+    # all three; Cardano's would return only one of them, and not necessarily
+    # the largest (the double-root case is the counterexample).
     raizes = []
     for k in range(3):
         z = 2.0 * cmath.sqrt(-p / 3.0) * cmath.cos(
@@ -203,17 +205,17 @@ def _largest_real_root(a3: float, a2: float, a1: float, a0: float) -> float:
 
 
 # ---------------------------------------------------------------------------
-# Reparticao gas-salmoura
+# Gas-brine partitioning
 # ---------------------------------------------------------------------------
 def mole_to_mass_fraction(y: float, molar_mass: float,
                           other_molar_mass: float) -> float:
-    """Fracao massica de um binario a partir da fracao molar."""
+    """Mass fraction of a binary mixture from the mole fraction."""
     return y * molar_mass / (y * molar_mass + (1.0 - y) * other_molar_mass)
 
 
 def basis_ratio(declared: float, mass_basis: float,
                 volume_basis: float) -> Tuple[float, float]:
-    """Razoes entre o valor declarado e os dois valores fisicos possiveis."""
+    """Ratios between the declared value and the two possible physical values."""
     def razao(referencia: float) -> float:
         return declared / referencia if referencia > 0.0 else float("inf")
     return razao(mass_basis), razao(volume_basis)

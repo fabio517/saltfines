@@ -1,19 +1,19 @@
-"""Controle de injecao por pressao (`Params.use_pressure_control`).
+"""Pressure-controlled injection (`Params.use_pressure_control`).
 
-Com o interruptor desligado, que e o padrao, nada muda: a vazao e imposta. Os
-testes que simulam usam o caso LEGADO em 100 celulas, onde a zona seca e o
-dano aparecem ja em PVI 0.1 e um teto de 1.3 passa a valer cedo (RD_ap chega
-a cerca de 2 em PVI 0.15); cada um leva alguns segundos.
+With the switch off, which is the default, nothing changes: the rate is
+imposed. The tests that simulate use the LEGACY case on 100 cells, where the
+dry zone and the damage already appear at PVI 0.1 and a ceiling of 1.3 kicks
+in early (RD_ap reaches about 2 at PVI 0.15); each one takes a few seconds.
 
-O que se testa e a lei de controle e o que ela nao pode estragar:
+What is tested is the control law and what it must not break:
 
-* com teto inatingivel, o resultado e o da vazao imposta;
-* no inicio de cada passo, u = min(u_nom, u_nom Pi / RD_ap);
-* o PVI e a integral de u dt, e a marcha fecha o alvo em PVI;
-* sal e finos continuam conservados na precisao da maquina;
-* a sobrepressao ao fim do passo passa do teto so pelo erro do acoplamento
-  defasado, que cai com o passo de tempo;
-* tabelas de campanha gravadas antes do interruptor continuam retomaveis.
+* with an unreachable ceiling, the result is that of the imposed rate;
+* at the start of each step, u = min(u_nom, u_nom Pi / RD_ap);
+* the PVI is the integral of u dt, and the marching lands on the PVI target;
+* salt and fines remain conserved to machine precision;
+* the overpressure at the end of the step exceeds the ceiling only by the
+  error of the lagged coupling, which decreases with the time step;
+* campaign tables written before the switch existed can still be resumed.
 """
 
 from dataclasses import fields, replace
@@ -41,7 +41,7 @@ def _controlado(**kw):
                          **kw))
 
 
-# ------------------------------------------------------- parametros (puro)
+# ------------------------------------------------------- parameters (pure)
 def test_interruptor_desligado_por_padrao():
     assert Params().use_pressure_control is False
     assert Params.legado().use_pressure_control is False
@@ -62,7 +62,7 @@ def test_campos_novos_estao_no_grupo_injecao_com_o_valor_de_antes():
         assert getattr(Params(), nome) == valor, nome
 
 
-# -------------------------------------------- retomada de campanhas (puro)
+# --------------------------------------------- campaign resumption (pure)
 def _escreve(tmp_path, nome, texto):
     arquivo = tmp_path / nome
     arquivo.write_text(texto, encoding="utf-8")
@@ -78,10 +78,10 @@ def _avaliacao(valor):
 
 
 def _tabela_antiga(tmp_path):
-    """Tabela completa e o `.caso.json` que uma campanha gravava antes.
+    """Complete table and the `.caso.json` that a campaign used to write.
 
-    Os dois ensaios ja estao feitos, de modo que a retomada nao simula nada:
-    o que se testa e so a comparacao do caso gravado com o atual.
+    Both runs are already done, so resuming simulates nothing: what is tested
+    is only the comparison of the saved case with the current one.
     """
     caso = bb.CaseFile(parametros=dict(MINUSCULO), pvi=0.2,
                        fatores={"A": bb.Factor("beta_a")})
@@ -109,14 +109,14 @@ def test_retomada_recusa_tabela_antiga_com_o_controle_ligado(tmp_path):
     caso, matriz = _tabela_antiga(tmp_path)
     ligado = replace(caso, parametros={**caso.parametros,
                                        "use_pressure_control": True})
-    with pytest.raises(ValueError, match="outro caso"):
+    with pytest.raises(ValueError, match="another case"):
         bb.run_campaign(ligado, matriz, tmp_path / "r.csv")
 
 
-# ------------------------------------------------------------- simulando
+# ------------------------------------------------------------ simulating
 @pytest.fixture(scope="module")
 def controlado():
-    """Caso legado com teto 1.3, levado a PVI 0.15 pela marcha em PVI."""
+    """Legacy case with ceiling 1.3, taken to PVI 0.15 by PVI marching."""
     m = _controlado()
     m.advance_to_pvi(ALVO)
     return m
@@ -155,7 +155,7 @@ def test_lei_de_controle_vale_no_inicio_de_cada_passo():
     por_tempo = 1.0 / (m.p.porosidade * m.p.domain_length)
     integral, amarrados, pior_excesso = 0.0, 0, 0.0
     while m.pvi < 0.1:
-        rd = m.diag.apparent_damage_ratio()          # estado do inicio
+        rd = m.diag.apparent_damage_ratio()          # state at the start
         dt = m.step()
         esperado = min(m.u_nominal, m.u_nominal * TETO / rd)
         assert m.u == pytest.approx(esperado, rel=1e-14)
@@ -163,10 +163,11 @@ def test_lei_de_controle_vale_no_inicio_de_cada_passo():
         integral += m.u * dt * por_tempo
         p_fim = m.u / m.u_nominal * m.diag.apparent_damage_ratio()
         pior_excesso = max(pior_excesso, p_fim / TETO - 1.0)
-    assert amarrados > 0, "o teto nunca valeu: o teste passaria por vacuidade"
+    assert amarrados > 0, "ceiling never active: the test would pass vacuously"
     assert m.pvi == pytest.approx(integral, rel=1e-12)
-    # A defasagem deixa a sobrepressao passar do teto pelo que RD_ap cresce
-    # num passo: cerca de 2,6 % com o dt_max padrao, 0,75 % com dt_max / 4.
+    # The lag lets the overpressure exceed the ceiling by as much as RD_ap
+    # grows in one step: about 2.6 % with the default dt_max, 0.75 % with
+    # dt_max / 4.
     assert pior_excesso < 0.05
 
 
@@ -175,12 +176,12 @@ def test_marcha_fecha_o_alvo_em_pvi_e_leva_mais_tempo(controlado):
     assert m.pvi == pytest.approx(ALVO, abs=1.0e-9)
     assert m.observables()["pvi"] == m.pvi
     assert m.u < m.u_nominal
-    # com a vazao reduzida, o mesmo volume leva mais tempo para entrar
+    # with the reduced rate, the same volume takes longer to enter
     assert m.t > 1.1 * ALVO / m.p.pvi_scale
 
 
 def test_conservacao_com_vazao_variavel(controlado):
-    """Sal e finos fecham na precisao da maquina tambem com u variando."""
+    """Salt and fines close to machine precision also with varying u."""
     erros = controlado.balance_errors()
     assert abs(erros["salt_err"]) < 1.0e-10
     assert abs(erros["fines_err"]) < 1.0e-10
@@ -194,7 +195,7 @@ def test_sobrepressao_relatada_fica_no_teto(controlado):
 
 
 def test_controle_exige_a_velocidade_uniforme_do_1d():
-    """No five-spot a vazao vem do solver de Darcy: o modo nao se aplica."""
+    """In the five-spot the rate comes from Darcy: the mode does not apply."""
     import firedrake as fd
     from saltfines import Model
     from saltfines.flow import Flow
@@ -208,8 +209,8 @@ def test_controle_exige_a_velocidade_uniforme_do_1d():
 
 @pytest.mark.slow
 def test_defasagem_cai_com_o_passo_de_tempo():
-    """O excesso sobre o teto ao fim do passo e o erro do acoplamento
-    defasado: com dt_max quatro vezes menor ele cai a menos da metade."""
+    """The excess over the ceiling at the end of the step is the error of the
+    lagged coupling: with dt_max four times smaller it drops below half."""
     def pior_excesso(dt_max):
         m = _controlado(dt_max=dt_max)
         pior = 0.0

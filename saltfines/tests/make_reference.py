@@ -1,23 +1,24 @@
-"""Regenera as referencias dos testes de regressao.
+"""Regenerates the references of the regression tests.
 
-    python -m saltfines.tests.make_reference                 # caso legado
-    python -m saltfines.tests.make_reference --caso padrao   # caso padrao
-    python -m saltfines.tests.make_reference --check         # so compara, nao grava
+    python -m saltfines.tests.make_reference                 # legacy case
+    python -m saltfines.tests.make_reference --caso padrao   # default case
+    python -m saltfines.tests.make_reference --check         # compare only, do not write
 
-Regenerar uma referencia e uma decisao, nao uma rotina: so faz sentido depois
-de uma mudanca DELIBERADA na fisica, e o commit que a regenera deve dizer qual
-foi. Os testes de regressao de `test_model.py` explicam o que cada
-regeneracao anterior significou.
+Regenerating a reference is a decision, not a routine: it only makes sense
+after a DELIBERATE change in the physics, and the commit that regenerates it
+must say which one. The regression tests in `test_model.py` explain what each
+previous regeneration meant.
 
-Duas referencias, o mesmo perfil curto (200 celulas, PVI 0.1):
+Two references, the same short profile (200 cells, PVI 0.1):
 
-    reference_v3.json      caso LEGADO (`Params.legado()`), o caso padrao ate
-                           16/10/2026; guarda a implementacao desde o refactor
-    reference_padrao.json  caso PADRAO (`Params()`), termodinamicamente
-                           consistente; gerada em 20/10/2026, na primeira
-                           rodada do caso. Em PVI 0.1 ainda nao ha sal no caso
-                           padrao: ela trava o escoamento, os finos e as
-                           constantes de equilibrio, nao o deposito de sal
+    reference_v3.json      LEGACY case (`Params.legado()`), the default case
+                           until 16/10/2026; guards the implementation since
+                           the refactor
+    reference_padrao.json  DEFAULT case (`Params()`), thermodynamically
+                           consistent; generated on 20/10/2026, in the first
+                           run of the case. At PVI 0.1 there is still no salt
+                           in the default case: it locks the flow, the fines
+                           and the equilibrium constants, not the salt deposit
 """
 
 import argparse
@@ -32,7 +33,7 @@ CAMPOS = ("S_g", "S_l", "A", "Sa", "P", "Sf", "N", "phi", "kappa")
 
 
 def caso(nome: str):
-    """`Params` do perfil curto de cada referencia."""
+    """`Params` of the short profile of each reference."""
     from saltfines import Params
 
     return (Params.legado(mesh_cells=200) if nome == "legado"
@@ -59,9 +60,9 @@ def compute(nome: str = "legado") -> dict:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--caso", choices=tuple(REFERENCIAS), default="legado",
-                    help="qual referencia (padrao: a do caso legado)")
+                    help="which reference (default: the legacy case one)")
     ap.add_argument("--check", action="store_true",
-                    help="compara com o arquivo existente em vez de gravar")
+                    help="compare with the existing file instead of writing")
     args = ap.parse_args(argv)
 
     destino = REFERENCIAS[args.caso]
@@ -70,12 +71,12 @@ def main(argv=None) -> None:
         antigo = json.loads(destino.read_text(encoding="utf-8"))
         for chave in sorted(novo):
             a, b = antigo.get(chave), novo[chave]
-            marca = "" if a == b else "   <-- difere"
+            marca = "" if a == b else "   <-- differs"
             print(f"{chave:12s} {a!r:>26} {b!r:>26}{marca}")
         return
     destino.write_text(json.dumps(novo, indent=1, sort_keys=True) + "\n",
                        encoding="utf-8")
-    print(f"[referencia] gravada em {destino} ({novo['n_steps']} passos, "
+    print(f"[reference] written to {destino} ({novo['n_steps']} steps, "
           f"skin_k = {novo['skin_k']:.6f}, k_glob = {novo['k_glob']:.6f})")
 
 
