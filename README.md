@@ -12,6 +12,11 @@ monolithic semismooth Newton method over nine fields, written in
 [Firedrake](https://www.firedrakeproject.org). The same residual also runs in a
 2D quarter five-spot with a mixed Darcy pressure solver that sees the damage.
 
+<p align="center">
+  <img src="docs/media/plume-3d.gif" width="720"
+       alt="Schematic 3D block of a saline aquifer: the CO2 displacement front and the dry-out front grow from the injection well">
+</p>
+
 This repository is the code and data availability companion of the manuscript
 *Salt and fines near CO₂ injection wells: a coupled model with PHREEQC
 chemistry, verified against MRST* (see [Citation](#citation)).
@@ -44,6 +49,16 @@ three values changed: `sigma_ai = 0.004`, `visc_gas = 0.060` and
 reproducibility of earlier results and for fast tests (see
 [docs/USAGE.md](docs/USAGE.md#default-case-and-legacy-case)).
 
+<p align="center">
+  <img src="docs/media/mechanism.gif" width="900"
+       alt="Animation of the article's base case: brine saturation, the two fronts, retained salt and fines, and permeability near the well from 0 to 10 PVI">
+</p>
+
+The animation above is the article's base case read from the stored results:
+dry CO₂ displaces the brine, evaporates the residual brine near the well, and
+leaves halite and fines behind the slow evaporation front. More pictures, with
+explanations, are in the **[visual guide](docs/GALLERY.md)**.
+
 ## Repository layout
 
 | path | contents |
@@ -56,6 +71,7 @@ reproducibility of earlier results and for fast tests (see
 | [`reproducibility/`](reproducibility/) | scripts and stored results that regenerate the numbers, tables and figures of the article ([README](reproducibility/README.md)) |
 | [`docs/INSTALL.md`](docs/INSTALL.md) | installation and troubleshooting |
 | [`docs/USAGE.md`](docs/USAGE.md) | CLI reference, Python API, outputs |
+| [`docs/GALLERY.md`](docs/GALLERY.md), [`docs/media/`](docs/media/) | visual guide: images and animations of the problem, the model and the base case, with the scripts that make them |
 | `pyproject.toml` | package metadata (`saltfines` 3.1.0) |
 
 ## Installation (short version)
