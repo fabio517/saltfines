@@ -1,5 +1,7 @@
 # saltfines
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24792339.svg)](https://doi.org/10.5281/zenodo.24792339)
+
 **saltfines** simulates the injection of CO₂ into a saline aquifer with
 coupled **kinetic salt (halite) precipitation** and **fines migration**, and
 reports the resulting formation damage as a skin factor at the injection well.
@@ -233,8 +235,8 @@ Of the skipped tests, 61 are convergence studies that need
 
 ## Citation
 
-If you use saltfines, please cite the article and, once available, the
-archived software release. Citation metadata is in
+If you use saltfines, please cite the article and the archived software
+release. Citation metadata is in
 [`CITATION.cff`](CITATION.cff).
 
 > Martins, F. F., dos Santos, T. D. Salt and fines near CO₂ injection wells:
@@ -242,8 +244,11 @@ archived software release. Citation metadata is in
 > *International Journal of Greenhouse Gas Control*.
 
 > Martins, F. F., dos Santos, T. D. saltfines, version 3.1.0.
-> https://github.com/fabio517/saltfines. Zenodo DOI: *to be assigned*
-> (`10.5281/zenodo.XXXXXXX`).
+> Zenodo. https://doi.org/10.5281/zenodo.24792340
+
+The DOI above is for version 3.1.0. The concept DOI
+[10.5281/zenodo.24792339](https://doi.org/10.5281/zenodo.24792339) always
+resolves to the latest archived version.
 
 ## Provenance
 

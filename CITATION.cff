@@ -7,9 +7,14 @@ title: "saltfines: CO2 injection into a saline aquifer with coupled kinetic salt
 version: 3.1.0
 license: MIT
 repository-code: "https://github.com/fabio517/saltfines"
-# identifiers:
-#   - type: doi
-#     value: 10.5281/zenodo.XXXXXXX   # Zenodo DOI, to be assigned on archiving
+doi: 10.5281/zenodo.24792340
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24792340
+    description: "Zenodo archive of this version (3.1.0)"
+  - type: doi
+    value: 10.5281/zenodo.24792339
+    description: "Zenodo concept DOI, resolves to the latest version"
 abstract: >-
   Python/Firedrake model of CO2 injection into a saline aquifer with coupled
   kinetic halite precipitation and fines migration: nine conservation laws
